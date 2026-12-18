@@ -46,7 +46,7 @@ Across rounds: never open below your own last number; concede in shrinking steps
 
 Needed before any price, counter or decline on a page whose value is mainly that AI answers cite it. A bare count is not enough.
 
-1. Score the **exact URL** that would hold the entry, not the domain (`list_ai_citations`, `list_ai_answers` filtered to its prompts). A seller's other pages, or a sister site of the same network, often carry the citations: check them, and buy the one cited on the brand's gap prompts, not the one pitched first.
+1. Score the **exact URL** that would hold the entry, not the domain (`list_ai_visibility_citations`, `list_ai_visibility_answers` filtered to its prompts). A seller's other pages, or a sister site of the same network, often carry the citations: check them, and buy the one cited on the brand's gap prompts, not the one pitched first.
 2. Per prompt that cites the page: citations, engines, first and last date, and the brand's named share on that prompt over 28 days per engine (engines that answer without web search excluded).
 3. Verdict: cited on prompts where the brand is weak (named in 20% of answers or fewer) and cited in the last 7 days: worth up to about 3 times its tier. Cited only on prompts the brand already wins (named 40%+): its tier, no more. Cited by one engine only, last cited over a week ago, or first cited days ago: say it plainly; a "lifetime" offer on a page cited for days is a bet.
 4. Position is part of the price: AI answers quote the first entries and the opening line of each entry. Ask for a top-5 spot, or a numbered entry rather than an intro sentence; pay a little more for it when the price difference is small. A bottom slot on a list of 30+ is worth little.

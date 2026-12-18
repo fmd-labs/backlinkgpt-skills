@@ -4,9 +4,9 @@ The agent never pays. It finds invoices, checks them, gets them corrected, and h
 
 ## Find every open invoice
 
-- Link-deal invoices usually arrive as a reply in the outreach thread (a hosted invoice link or an attachment), not as a separate notification. For every deal that is agreed but not paid (`list_deals` with `unpaidOnly: true`), read the last message of its thread (`get_conversation_thread`).
+- Link-deal invoices usually arrive as a reply in the outreach thread (a hosted invoice link or an attachment), not as a separate notification. For every deal that is agreed but not paid (`list_deals` with `unpaidOnly: true`), read the last message of its thread (`get_conversation`).
 - Match an invoice to its deal by the line item (page, position, term), not the sender's name: invoices often come from a person or an agency, not the site.
-- Do this in every daily run, not only when asked. Record each one on its deal (`update_deal` with `invoiceRef` and `payLink`; `set_deal_stage` invoice_received).
+- Do this in every daily run, not only when asked. Record each one on its deal (`update_deal` with `invoiceRef`, `payLink` and `stage` invoice_received).
 - Something that isn't a link deal is flagged for the user, never dropped.
 
 ## Check each one
@@ -45,6 +45,6 @@ Hosted invoice links often carry access tokens: share them only in the private r
 ## After the user pays
 
 - Proof is the paid stamp on the invoice or the bank debit, not anyone's word.
-- `set_deal_stage` paid with `price` and `paidOn`. BacklinkGPT then checks placement 2, 5 and 10 days later.
+- `update_deal` with `stage` paid, `paid` (amount and currency) and `paidOn`. BacklinkGPT then checks placement 2, 5 and 10 days later.
 - One line in the seller's thread, in the same thread: "Invoice #X is paid, thanks." Platform replies are text only: never write "attached".
 - `update_backlink` with the real cost once the link is recorded, so cost per link in the report is real.

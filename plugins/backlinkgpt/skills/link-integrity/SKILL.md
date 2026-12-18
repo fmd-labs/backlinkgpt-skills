@@ -1,9 +1,9 @@
 ---
 name: link-integrity
-description: Verify won links before they are recorded or paid, and keep checking them. Use when a publisher says "it's live", before mark_link_acquired or any payment, for the weekly sweep of won links, when a link was lost, removed or turned nofollow, or when auditing links someone else placed. Reads the exact page for a followed link to the target, records with mark_link_acquired or record_won_backlink, re-checks with check_backlink_live, reads monitoring with list_backlinks, and reports lost or changed links with what was paid for them.
+description: Verify won links before they are recorded or paid, and keep checking them. Use when a publisher says "it's live", before verify_link_placement or any payment, for the weekly sweep of won links, when a link was lost, removed or turned nofollow, or when auditing links someone else placed. Reads the exact page for a followed link to the target, records with verify_link_placement or create_backlink, re-checks with check_backlink, reads monitoring with list_backlinks, and reports lost or changed links with what was paid for them.
 metadata:
-  version: "1.0.0"
-  updated: "2026-12-17"
+  version: "1.1.0"
+  updated: "2026-12-18"
 ---
 
 # Link integrity
@@ -17,7 +17,7 @@ When a publisher says the link is live, or a placement reminder comes due:
 1. Fetch the exact page (your own fetch with a browser user agent, or `read_page`, metered). Find every `<a href>` pointing at the user's site, with its `rel`. `noopener` and `noreferrer` are fine; `nofollow`, `ugc` and `sponsored` are not (unless agreed).
 2. Check: the href is the agreed target URL; the page is not noindex; the page did not redirect to a different article (a redirect to another article counts as removed); the entry sits where agreed (count the headings for a list position).
 3. Blocked (403, a bot challenge, very little text on a page that should be long): that is "couldn't check", never "missing". Try another way to read it; never click through a challenge. If nothing works, say so and ask the publisher for a screenshot.
-4. Then record: `mark_link_acquired` on the conversation (`valueExchangeTypeName`: earned, payment, guest_post_fee, link_swap, guest_post_swap, product_trial, affiliate, other; the price paid if any; `placementUrl` when the link sits on another page than the one pitched). It checks the placement again; a link it finds nofollow or on a noindex page is tracked as a mention and the deal stays open. A link won outside a tracked thread: `record_won_backlink` with the contact, so later outreach sees the relationship.
+4. Then record: `verify_link_placement` on the conversation (`valueExchangeTypeName`: earned, payment, guest_post_fee, link_swap, guest_post_swap, product_trial, affiliate, other; the price paid if any; `placementUrl` when the link sits on another page than the one pitched). It checks the placement again; a link it finds nofollow or on a noindex page is tracked as a mention and the deal stays open. A link won outside a tracked thread: `create_backlink` with the contact, so later outreach sees the relationship.
 5. Reply with one line of thanks, and only write "just checked" after you did.
 
 Only after this is an invoice for the link ready to pay (`replies-and-deals`).
@@ -25,7 +25,7 @@ Only after this is an invoice for the link ready to pay (`replies-and-deals`).
 ## Weekly sweep (Mondays)
 
 1. `list_backlinks` with `view: "won"`: every won link and its daily live status (live, rechecking, lost, unreachable). `view: "lost"` for the lost ones.
-2. `check_backlink_live` (metered) on links won in the last week, on every paid link, and on any link not checked in 30 days. `unreachable` means the page could not be read: not lost, never reported as lost.
+2. `check_backlink` (metered) on links won in the last week, on every paid link, and on any link not checked in 30 days. `unreachable` means the page could not be read: not lost, never reported as lost.
 3. Also check the pages of agreed but unpaid deals (`list_deals`) and open swaps (`list_link_swaps`).
 4. Classify each: OK, NOFOLLOW (where followed was agreed), MISSING, GONE (the page is 404 or 410 in a real read), BLOCKED.
 5. Report only what changed since last week, plus who owes what. Nothing new: nothing to report.
@@ -49,6 +49,6 @@ Then the move, as a numbered item for the user: a restore ask in the same thread
 For a batch delivered by an agency, a marketplace or a link builder, before paying:
 
 1. Check every "live" page as above; a fetch failure is not a missing link.
-2. Compare the domain rating at placement with today's (`get_seo_metrics`). A drop of 15 points or more means the authority was borrowed (a subdomain blog, an inflated site): the link was never worth a price based on that number.
+2. Compare the domain rating at placement with today's (`get_site_metrics`). A drop of 15 points or more means the authority was borrowed (a subdomain blog, an inflated site): the link was never worth a price based on that number.
 3. Flag: paid and gone, pending payment on a domain that collapsed, the same article billed twice, overlaps with the user's own pipeline (a domain already live or promised elsewhere).
 4. Count rows and unique domains separately. State what couldn't be checked. Recommend holding problem rows out of the invoice; the user decides.

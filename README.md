@@ -2,17 +2,17 @@
 
 Official [BacklinkGPT](https://backlinkgpt.com) plugin and skills for AI agents: Claude, ChatGPT, Claude Code, Codex, Cursor, Hermes, or anything else that speaks MCP or REST. One install connects your agent to the BacklinkGPT MCP server and gives it ten skills that teach it link building end to end, the way we run it for our own sites: from onboarding and a scheduled daily routine to replies, deals, swaps, link checks and AI visibility.
 
-BacklinkGPT runs link building in four autopilot stages: **find sites**, **judge pages**, **write outreach** and **suggest replies**. Each is on by default. Switch any of them off (`set_autopilot_stages`, or the Playbook in the app) and your agent does that part with these skills; switch all four off and your agent runs the whole loop. Whatever the split, BacklinkGPT is the rails underneath:
+Your agent does the link building: it finds the pages, judges them, writes every message and answers every reply, guided by these skills and run on your own platform's schedule. BacklinkGPT is the rails underneath:
 
 - **Memory.** Every prospect, verdict, contact, message and deal, so nothing is pitched twice.
 - **SEO data tools.** Domain rating and traffic, any site's backlinks, referring domains and anchors, competitor link intersection, SERP reads, page reads, email finding and verification. Metered per call, from the workspace's balance or in credits. Without credits your agent brings its own SEO data, and the skills tell it how.
-- **Search Console and Bing.** Connected in the app, they steer BacklinkGPT's own target pages and sourcing, and your agent reads the synced data too: query and page data for your site, and the movement on pages that won links (`get_search_console_overview`, `list_search_console_queries`, `list_search_console_pages`, `get_link_impact`, `get_bing_overview`, `list_bing_queries`, `list_bing_pages`). Read-only and free.
+- **Search Console and Bing.** Connected in the app (or through a one-time link your agent creates), your agent reads the synced data: query and page data for your site, and the movement on pages that won links (`get_search_console_overview`, `list_search_console_queries`, `list_search_console_pages`, `list_search_console_link_impacts`, `get_bing_overview`, `list_bing_queries`, `list_bing_pages`). Read-only and free.
 - **Sending with safety rails.** Your agent queues a first message and its follow-up steps; BacklinkGPT sends each one as written from your Gmail, Outlook or IMAP inbox inside your send window, with caps, pacing, suppression lists and dead-page checks.
 - **Draft checks.** `check_draft` runs your agent's copy through the checks the send queue applies, before anything is queued. Free.
 - **Reply detection.** Any human reply stops the sequence and fires an event.
 - **Events and webhooks.** Your agent polls `list_events` or subscribes its own endpoint to signed webhooks (`create_event_subscription`, then `update_event_subscription` to change, pause, test or redeliver them).
 
-For the stages your agent takes over, the quality of the pitches and the deals is the quality of your agent's model and these skills.
+BacklinkGPT never finds, judges, writes or answers on its own, so the quality of the pitches and the deals is the quality of your agent's model and these skills.
 
 ## The skills
 
@@ -165,23 +165,23 @@ One connection or key is bound to one workspace. One workspace is one site.
 
 ## Costs
 
-BacklinkGPT is free to start: the app, the MCP server, the REST API, API keys, memory (prospects, contacts, messages, deals), contact policies, events and webhooks, `check_draft`, logging messages you sent elsewhere (`record_manual_touch`), Search Console and Bing, and these skills cost nothing. You pay per use for what costs us money: the SEO data tools, AI visibility answers, and connected senders, from the workspace's balance (`get_balance`). Every paid tool quotes first over MCP and runs only when called again with `confirm: true`; with an empty balance it is refused and nothing is charged. Prices are at [backlinkgpt.com/pricing](https://backlinkgpt.com/pricing). Workspaces on an older subscription keep their plan and pay in credits.
+BacklinkGPT is free to start: the app, the MCP server, the REST API, API keys, memory (prospects, contacts, messages, deals), contact policies, events and webhooks, `check_draft`, logging messages you sent elsewhere (`log_manual_touch`), Search Console and Bing, and these skills cost nothing. You pay per use for what costs us money: the SEO data tools, AI visibility answers, and connected senders, from the workspace's balance (`get_balance`). Every paid tool quotes first over MCP and runs only when called again with `confirm: true`; with an empty balance it is refused and nothing is charged. Prices are at [backlinkgpt.com/pricing](https://backlinkgpt.com/pricing). Workspaces on an older subscription keep their plan and pay in credits.
 
 These tools are metered: in dollars from the workspace's balance, or in credits on an older subscription:
 
 | Tool | Balance | Credits |
 | --- | --- | --- |
-| `get_seo_metrics` | $0.02 per read | 2 per read; both free for a bare domain this workspace already measured in the last 30 days (unless `fresh: true`); a URL with a path always costs one read |
+| `get_site_metrics` | $0.02 per read | 2 per read; both free for a bare domain this workspace already measured in the last 30 days (unless `fresh: true`); a URL with a path always costs one read |
 | `search_serp` | $0.01 per results page | 1 per results page |
 | `read_page` | $0.01 per page | 1 per page |
 | `find_link_intersection` | $0.20 per 1,000 rows, rounded up | 25 per 1,000 rows, rounded up |
 | `get_site_backlink_profile` | $0.07 per profile | 3 per profile |
 | `list_site_backlinks`, `list_site_referring_domains`, `list_site_anchors` | $0.08 per started 100 rows returned | 3 per started 100 rows |
 | `find_contacts` | the hunt on the site's own pages is free; $0.02 per person the people search returns | 1 per person |
-| `verify_email` | $0.01 per address | 1 per address |
-| `check_backlink_live` | $0.01 per check | free |
-| `research_keywords`, `get_domain_keywords`, `get_domain_top_pages` | $0.07 per started 100 rows returned | 3 per started 100 rows |
-| `check_ai_overview` | $0.008 per keyword that shows an AI Overview (none: free), billed when the check finishes; `get_ai_overview_check` is free | 1 per keyword with an overview |
+| `verify_emails` | $0.01 per address | 1 per address |
+| `check_backlink` | $0.01 per check | free |
+| `research_keywords`, `list_site_keywords`, `list_site_top_pages` | $0.07 per started 100 rows returned | 3 per started 100 rows |
+| `create_ai_overview_check` | $0.008 per keyword that shows an AI Overview (none: free), billed when the check finishes; `get_ai_overview_check` is free | 1 per keyword with an overview |
 | `map_site` | $0.01 per site map | 1 per site map |
 
 A read of the backlink index, the keyword database or a site map is reused for 7 days and billed each time it answers.
@@ -190,9 +190,8 @@ On an older subscription these research tools also use credits (pay as you go do
 
 | Tool | Credits |
 | --- | --- |
-| `import_prospects`, `research_prospect` | per page BacklinkGPT reads (and judges) |
-| `scan_competitor_gap` | 25 per 1,000 pages the scan returns (nothing if it finds none), plus up to 3 per page it evaluates; the quote, 100 by default, is the most it can cost |
-| `trigger_sourcing_run` | what the run's search reads and page verdicts cost (admins only) |
+| `import_prospects`, `research_prospect` | per page BacklinkGPT reads into the ledger (the verdict is your agent's) |
+| `scan_competitor_gap` | 25 per 1,000 pages the scan returns (nothing if it finds none), plus up to 3 per page it reads; the quote, 100 by default, is the most it can cost |
 
 Reading and writing your own data (Search Console and Bing included), `check_draft`, events and sending are not metered. On MCP a credit tool first returns a quote and spends nothing; the agent calls it again with `confirm: true`. Without balance or credits the data tools are refused and nothing is charged: the skills fall back to your agent's own web search, page fetch and SEO data (an Ahrefs or Semrush MCP server, open-seo, an export).
 

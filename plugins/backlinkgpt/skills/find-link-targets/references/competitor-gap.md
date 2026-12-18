@@ -6,11 +6,11 @@ The method: find pages that link to several competitors and not the user, keep t
 
 ## 1. Choose the competitors
 
-Start from `get_competitor_policy`. Every listed competitor can be mined whatever its role (`no_contact` competitors are mined as seeds, never contacted).
+Start from `list_competitors`. Every listed competitor can be mined whatever its role (`no_contact` competitors are mined as seeds, never contacted).
 
 Add the vendors that actually win the user's searches:
 
-- The target pages' Search Console queries (`list_search_console_queries`, free: the site's top queries over the last 28 days, not split by page; or an export from the user when Search Console isn't connected), then `search_serp` (metered) on the five most valuable queries. Vendors in the top 10 are competitors for links, even when the user did not list them. Propose new ones to the user before classifying them (`set_competitor_role`).
+- The target pages' Search Console queries (`list_search_console_queries`, free: the site's top queries over the last 28 days, not split by page; or an export from the user when Search Console isn't connected), then `search_serp` (metered) on the five most valuable queries. Vendors in the top 10 are competitors for links, even when the user did not list them. Propose new ones to the user before classifying them (`create_competitor`).
 
 Pick three to five per run:
 
@@ -63,7 +63,7 @@ Write the user's tasks into the run's summary; only outreach rows go on.
 
 ## 5. Read the domains that matter
 
-For high-value domains (DR 50+, or the ones linking to three or more competitors), check the authority is real before spending outreach on them. `get_seo_metrics` (metered) gives DR, traffic and referring domains:
+For high-value domains (DR 50+, or the ones linking to three or more competitors), check the authority is real before spending outreach on them. `get_site_metrics` (metered) gives DR, traffic and referring domains:
 
 - **clean**: real editorial citations, topical sites, natural anchors
 - **mixed**: some junk around a real core
@@ -74,9 +74,9 @@ Inflated and sketchy domains are worth a free ask at most, never money. A clean 
 
 ## 6. Judge, dedupe, record
 
-1. `search_prospects` by URL and domain. Skip anything already in memory.
+1. `list_prospects` by URL and domain. Skip anything already in memory.
 2. Judge each outreach row with `judge-link-targets`. Links to competitors raise placement and win odds in the score (each competitor linked with a followed link, up to three).
-3. Record keeps with `register_prospect`: source `competitor_intersection` and notes in the rationale, naming the competitors linked and the mechanism, for example `links toggl.com, harvestapp.com (followed) in "Best time trackers" list, entry format: name + one line`.
+3. Record keeps with `create_prospect`: source `competitor_intersection` and notes in the rationale, naming the competitors linked and the mechanism, for example `links toggl.com, harvestapp.com (followed) in "Best time trackers" list, entry format: name + one line`.
 
 ## 7. Mine by yield
 

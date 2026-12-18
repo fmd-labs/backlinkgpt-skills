@@ -2,7 +2,7 @@
 
 ## 1. Pages AI answers cite
 
-Needs AI visibility running (`ai-visibility` skill). `list_ai_citation_targets` lists pages AI answers cite for prompts that rarely name the brand (named in 10% of answers or fewer over the last 7 days), that don't name the brand themselves, aren't home pages, and are cited by at least 2 such answers on several days. Reading it costs nothing.
+Needs AI visibility running (`ai-visibility` skill). `list_ai_visibility_targets` lists pages AI answers cite for prompts that rarely name the brand (named in 10% of answers or fewer over the last 7 days), that don't name the brand themselves, aren't home pages, and are cited by at least 2 such answers on several days. Reading it costs nothing.
 
 - **Class first.** `publisher` is the realistic ask. `rival` is a competitor's own roundup: never a normal pitch (an ask-first competitor may trade, see `link-swaps`). `skip`: docs, support, government. Open the homepage before deciding: a site that sells a competing product, or runs its own program for the same buyer, is a rival. Expect most cited gap pages to be rivals' content; a few real publishers a week is normal.
 - **Persistence.** Sources churn daily: "best X" citations swap most of their pages from one day to the next. Pitch pages cited on at least 4 of the last 9 days. With less history, require 3 or more gap answers or 2 or more engines. A page with a big total and nothing in the last 9 days has gone cold.
@@ -10,10 +10,10 @@ Needs AI visibility running (`ai-visibility` skill). `list_ai_citation_targets` 
 - **Already listed?** Fetch the page and search it for the brand. A tiny response means a bot wall: mark it unknown, not missing.
 - **Own pages first when the theme is empty.** Answers that cite one of the user's own pages name the brand far more often (typically 80 to 100% against 5 to 20%). If no own page is cited for a gap theme, the fix is content on the user's site, not more links: say so.
 - **Yield.** Roughly one pitchable page per six unworked pages that pass the 4-of-9 test: most drop for having no listed address, being competitor content, or a prior thread.
-- Record with `register_prospect`; the target's `status` turns `registered`.
+- Record with `create_prospect`; the target's `status` turns `registered`.
 - Never tell the publisher their page is cited by AI in a first message: it raises the price. Citation numbers stay internal (one exception in `replies-and-deals`, price counters).
 
-Without AI visibility, Google's AI Overviews can still be read per search: `check_ai_overview` (metered, up to 10 keywords a call, billed only for keywords that show an overview) on the buyer searches of source 3. It starts a check; read it with `get_ai_overview_check` (free) after 2 to 4 minutes. Each keyword returns whether an overview shows, the pages and sites it cites, and whether the user's site is among them. Cited pages that leave the user out are the targets; run the same keywords again on another day before calling a page persistent.
+Without AI visibility, Google's AI Overviews can still be read per search: `create_ai_overview_check` (metered, up to 10 keywords a call, billed only for keywords that show an overview) on the buyer searches of source 3. It starts a check; read it with `get_ai_overview_check` (free) after 2 to 4 minutes. Each keyword returns whether an overview shows, the pages and sites it cites, and whether the user's site is among them. Cited pages that leave the user out are the targets; run the same keywords again on another day before calling a page persistent.
 
 Without either: write 20 to 40 prompts a buyer would ask an assistant ("best <category> for <audience>", "<competitor> alternatives", "how do I <job>"), ask them in the engines you can reach with web search, twice each, and keep the cited URLs per prompt and engine.
 
@@ -36,7 +36,7 @@ Pick the queries with `research_keywords` (metered: a seed such as `best <catego
 
 `find_link_intersection` with two to five competitors, pages linking at least two of them and not the user. Start with 200 to 500 rows; widen only if the first batch yields keeps. Keep the replicable kinds (an article citing a competitor in context, a roundup, a resource page, an editorial directory). Drop footer credits ("Website by"), link farms, scraped stat pages, domain-info sites, Blogspot networks. A page linking three competitors is a stronger pitch than one linking one.
 
-Where a competitor's traffic comes from: `get_domain_top_pages` (metered) lists its pages by estimated organic traffic, and `get_domain_keywords` (with `maxPosition: 10`) the keywords they win. Read the backlinks of its two or three strongest pages first (`list_site_backlinks` on the page URL): those links are why the pages rank, and the same editors cover the user's topic.
+Where a competitor's traffic comes from: `list_site_top_pages` (metered) lists its pages by estimated organic traffic, and `list_site_keywords` (with `maxPosition: 10`) the keywords they win. Read the backlinks of its two or three strongest pages first (`list_site_backlinks` on the page URL): those links are why the pages rank, and the same editors cover the user's topic.
 
 One competitor's whole profile: `get_site_backlink_profile` for the totals, then `list_site_backlinks` (`followedOnly: true` for followed links), `list_site_referring_domains`, `list_site_anchors`, page by page with `nextCursor`. These are any site's links from the link index, not the user's won links (`list_backlinks`). The method for reading why each link exists: `competitor-gap.md`.
 

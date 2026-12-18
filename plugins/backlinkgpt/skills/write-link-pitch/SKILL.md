@@ -1,26 +1,26 @@
 ---
 name: write-link-pitch
-description: Write the first outreach message and follow-ups for a backlink request, check them, and queue or hand them to the user. Use when drafting a link pitch, an "add us to your list" email, a resource page or link insertion request, a nofollow upgrade, a data pitch to a journalist, a follow-up sequence, a LinkedIn note, or as the writing step of the daily routine. One checkable fact from their page as the opener, one ask, short plain text, no links in the first touch, no em dashes, a different skeleton for every message, snippets for reusable lines, check_draft or check_drafts before anything is queued, start_outreach or start_outreach_batch with follow-up steps. While the write outreach stage is on, BacklinkGPT drafts its own outreach.
+description: Write the first outreach message and follow-ups for a backlink request, check them, and queue or hand them to the user. Use when drafting a link pitch, an "add us to your list" email, a resource page or link insertion request, a nofollow upgrade, a data pitch to a journalist, a follow-up sequence, a LinkedIn note, or as the writing step of the daily routine. One checkable fact from their page as the opener, one ask, short plain text, no links in the first touch, no em dashes, a different skeleton for every message, snippets for reusable lines, check_draft or batch_check_drafts before anything is queued, create_engagement or batch_create_engagements with follow-up steps. BacklinkGPT never drafts, so every message is the agent's.
 metadata:
-  version: "3.0.0"
-  updated: "2026-12-17"
+  version: "3.1.0"
+  updated: "2026-12-18"
 ---
 
 # Write a link pitch
 
 The message that gets answered names something true and specific about their page, offers one thing that fits it, asks for one thing, and stops. In BacklinkGPT's outreach data, drafts with one concrete page detail, a plain paid line and short copy got replies from 14 to 27% of recipients; generic drafts got almost none.
 
-**Who writes.** `get_autopilot_stages`: with `writeOutreach` on, BacklinkGPT drafts every message, so you write only when the user asks, and always with your own `firstMessage` and `followUps: "agent"`. With it off, every message is yours.
+**Who writes.** You do. BacklinkGPT never drafts: `create_engagement` starts only with your own `firstMessage`, and the follow-ups are the `followUpSteps` you write. It checks, schedules and sends what you queue.
 
 Email first: prospects contacted on LinkedIn first won a link 0.2% of the time against 2.0% for email. LinkedIn only when there is no email route, or as a second route after a team inbox.
 
 ## 1. Gather
 
-- `get_prospect_verdict`: the ask, the target page and the notes from judging.
+- `get_prospect`: the ask, the target page and the notes from judging.
 - Their page, read today if the notes are thin or old (`read_page` or your own fetch). You may only state what the page shows.
 - The target page and the site positioning (`list_target_pages`). Describe it only from what it shows.
 - The contact (`get_contact`): byline author or not, a real first name or a role word.
-- History with this person (`get_outreach_history`, `get_conversation_thread`): never pitch twice, honor what they said before.
+- History with this person (`get_outreach_history`, `get_conversation`): never pitch twice, honor what they said before.
 - `get_workspace_profile`: sender, sign-off, voice, proof points, register per language, money rules. `list_snippets` for reusable lines.
 
 **Skip gate.** No specific, checkable fact about their page, no message. List the page as evaluate with the reason and move on.
@@ -57,7 +57,7 @@ Email first: prospects contacted on LinkedIn first won a link 0.2% of the time a
 
 1. **Claims.** Every statement about their page must be on the page you read. No absence claims in any language (missing, lacks, doesn't include, fehlt, manque): owners know their pages, and most such claims we audited were false. A named section must exist as a heading. Facts about the target page must match it. A failing claim: rewrite once with nothing beyond their title and topic; still failing: hold it for the user.
 2. **Style.** Now load `references/style-check.md` and check the draft against it (not before: reading banned phrases while writing primes them). Fix and check again, up to three rounds.
-3. **`check_draft`** (free, nothing stored) on the first message and the follow-ups, with `prospectUrl`, `targetPageUrl` and the contact; `check_drafts` for up to 25 at once. Fix every error; weigh the warnings. `asQueued` is the text exactly as it would go out, snippets filled in. Links allowed: the user's own pages, the prospect's own page, booking links; anything else is held.
+3. **`check_draft`** (free, nothing stored) on the first message and the follow-ups, with `prospectUrl`, `targetPageUrl` and the contact; `batch_check_drafts` for up to 25 at once. Fix every error; weigh the warnings. `asQueued` is the text exactly as it would go out, snippets filled in. Links allowed: the user's own pages, the prospect's own page, booking links; anything else is held.
 
 ## 4. Follow-ups
 
@@ -69,11 +69,11 @@ Write them now, as one sequence on the same thread; a human reply cancels every 
 
 ## 5. Queue or hand over
 
-**Sender connected**: `start_outreach` (or `start_outreach_batch`, up to 25) with `prospectUrl`, `targetPageUrl`, the contact, `firstMessage` (subject, body and its own `sendAt`, which goes inside `firstMessage`), `followUps: "agent"` and `followUpSteps`. Spread send times across the morning send window a few minutes apart; Monday to Thursday first. A refusal is an answer (do-not-contact, competitor, already engaged, cap, check findings): read the note and move on, never retry the same contact the same day. Queued means approved: in a chat show the exact text first; in a scheduled run only a standing approval in the workspace profile covers it, otherwise it is a numbered item.
+**Sender connected**: `create_engagement` (or `batch_create_engagements`, up to 25) with `prospectUrl`, `targetPageUrl`, the contact, `firstMessage` (subject, body and its own `sendAt`, which goes inside `firstMessage`) and `followUpSteps`. Spread send times across the morning send window a few minutes apart; Monday to Thursday first. A refusal is an answer (do-not-contact, competitor, already engaged, cap, check findings): read the note and move on, never retry the same contact the same day. Queued means approved: in a chat show the exact text first; in a scheduled run only a standing approval in the workspace profile covers it, otherwise it is a numbered item.
 
-Later: `set_follow_up_steps` to rewrite pending steps, `add_touch` / `add_touches` for one more message (an email follow-up replies in the thread: leave the subject out), `update_attempt` to fix a queued text or time, `reschedule_attempt`, `cancel_attempt`, `stop_engagement`.
+Later: `set_follow_up_steps` to rewrite pending steps, `queue_touch` / `batch_queue_touches` for one more message (an email follow-up replies in the thread: leave the subject out), `update_attempt` to fix a queued text or time, `reschedule_attempt`, `cancel_attempt`, `stop_engagement`.
 
-**No sender**: give the user the text (or a draft in their mailbox if your connector can), and once sent, log it with `record_manual_touch` (the contact must exist: `add_contact`). Put the follow-up date in a reminder (`create_reminder`).
+**No sender**: give the user the text (or a draft in their mailbox if your connector can), and once sent, log it with `log_manual_touch` (the contact must exist: `create_contact`). Put the follow-up date in a reminder (`create_reminder`).
 
 **LinkedIn**: the invite note never pitches: no ask, no link, no mention of the email, at most 200 characters (300 on a paid LinkedIn account). After they accept: "Thanks for connecting." without the name, then straight to the point with the page title, the ready-to-paste line and the ask.
 

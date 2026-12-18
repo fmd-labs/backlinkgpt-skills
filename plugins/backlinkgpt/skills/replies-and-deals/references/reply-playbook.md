@@ -119,7 +119,7 @@ Once it's live, send me the URL and the invoice, and the payment follows.
 Jane
 ```
 
-Then `update_deal` with the terms and `set_deal_stage` agreed, and a reminder for the placement check. "The payment follows" names no date. Add the invoice details from `get_workspace_profile` in the same message, so a yes needs no second round.
+Then `update_deal` with the terms and `stage` agreed, and a reminder for the placement check. "The payment follows" names no date. Add the invoice details from `get_workspace_profile` in the same message, so a yes needs no second round.
 
 ### Invoice before the link is live (small site)
 
@@ -154,7 +154,7 @@ and tell the user: "Institution asked for a fee. Paying is your call."
 They wrote: "It's up: https://example.com/time-tracking-apps".
 
 1. Read the page: link present, points to the target URL, no nofollow, sponsored or ugc, page not noindex.
-2. `mark_link_acquired` (see `link-integrity`).
+2. `verify_link_placement` (see `link-integrity`).
 3. Reply:
 
 ```text

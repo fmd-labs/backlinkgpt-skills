@@ -2,8 +2,8 @@
 name: link-swaps
 description: Offer, agree and complete link swaps (reciprocal links) safely, with both legs verified live. Use when a publisher asks for a link in return, proposes an exchange, when the user wants to offer a swap in a pitch, when an ask-first competitor answers, or when an agreed swap is still open. Picks what the user's own pages can offer (list_link_swaps), weighs both sides page by page, records the swap with create_link_swap so BacklinkGPT checks both links daily, and keeps swaps rare and topical.
 metadata:
-  version: "1.0.0"
-  updated: "2026-12-17"
+  version: "1.1.0"
+  updated: "2026-12-18"
 ---
 
 # Link swaps
@@ -43,7 +43,7 @@ From then on BacklinkGPT's daily swap check reads both pages: the user's page mu
 ## Following through
 
 - `list_link_swaps` each week: swaps agreed but not complete, and the user's open tasks.
-- `update_link_swap` `check` after the user updated their page; `mark_agreed` when the publisher said yes but it wasn't recorded; `cancel` when it's off.
+- `check_link_swap` after the user updated their page; `agree_link_swap` when the publisher said yes but it wasn't recorded; `cancel_link_swap` (with a short `reason`) when it's off.
 - Their link live but nofollow: one short ask to make it a normal link, before the user's side goes up.
 - Their link removed later while the user's stays: ask in the same thread to restore it, mentioning the user's link is still live, with its URL. Two short nudges a few working days apart, then a numbered item: the user decides whether to remove their side.
 - An inbound "please fix our name" or "link us too" request is a swap negotiation: check their claim on their own site, check whether they mention the user anywhere, and offer to update both pages at the same time.

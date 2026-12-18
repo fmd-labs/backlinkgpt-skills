@@ -1,9 +1,9 @@
 ---
 name: link-building-report
-description: Write a weekly or monthly link-building report from BacklinkGPT data. Use when the user asks "how is link building going", "weekly report", "what did we win", "what did we spend", "did our links help rankings or AI answers", "reply rate this month", or as the Monday job of the routine. Pulls get_outreach_kpis, list_backlinks, list_deals, get_authority_growth, get_source_breakdown, Search Console and Bing (get_link_impact), AI visibility (get_ai_visibility_overview, get_link_ai_impact), then compares sources and sets next week's plan.
+description: Write a weekly or monthly link-building report from BacklinkGPT data. Use when the user asks "how is link building going", "weekly report", "what did we win", "what did we spend", "did our links help rankings or AI answers", "reply rate this month", or as the Monday job of the routine. Pulls get_outreach_kpis, list_backlinks, list_deals, get_authority_growth, get_source_report, Search Console and Bing (list_search_console_link_impacts), AI visibility (get_ai_visibility_overview, list_ai_visibility_link_impacts), then compares sources and sets next week's plan.
 metadata:
-  version: "3.0.0"
-  updated: "2026-12-17"
+  version: "3.1.0"
+  updated: "2026-12-18"
 ---
 
 # Link-building report
@@ -16,18 +16,18 @@ Default window: the last 7 days against the 7 before. Monthly: the last 28 days 
 
 Reading your own data is free.
 
-- `get_agent_status`: the autopilot stages (who did what this week), the prospect pool, links won. `get_balance`: what the period's metered calls cost.
+- `get_workspace_status`: the prospect pool and links won. `get_balance`: what the period's metered calls cost.
 - `get_outreach_kpis` twice, once per window: messages sent, prospects contacted, replies, reply rate, bounces, engagements started, links won. LinkedIn adds invites sent and accepted; quote the accept rate as given.
 - `list_backlinks` with `view: "won"` and `sinceDays`: links won in the window; with `view: "won"` alone, every won link for the totals (DR, followed share, target page, price where recorded). Without a view it is the whole backlink profile, links the crawler found included.
 - `get_authority_growth`: domain rating, referring domains and organic traffic over the window, with the days won links went live.
-- `check_backlink_live` on links won in the window and on links not checked in the last 30 days. Report each as live, lost, or unreachable. Unreachable means the page could not be read (blocked); it is not a lost link.
-- `get_source_breakdown`: which sourcing channels BacklinkGPT's own hunt kept, contacted and won from.
-- `list_inbox` with the `inbox` view: anything still unanswered, with how long it has waited.
+- `check_backlink` on links won in the window and on links not checked in the last 30 days. Report each as live, lost, or unreachable. Unreachable means the page could not be read (blocked); it is not a lost link.
+- `get_source_report`: per sourcing channel, the prospects kept, contacted, replied and won. Its channels are coarser than the sources you note in each rationale, so the source split below comes from your rationales and agent state.
+- `list_inbox_items` with the `inbox` view: anything still unanswered, with how long it has waited.
 - `list_deals`: every deal and its stage (negotiating, agreed, invoice received, paid, awaiting placement, live), with the agreed and paid amounts. Spend comes from here, never from summing stored backlink costs (they can be empty or placeholders). `unpaidOnly` and `placementPending` give what is owed each way.
 - With a sender connected: `list_engagements` for live sequences, and `get_outreach_history` for what went out.
 - Search Console and Bing, from the tools below (or an export the user shares when they aren't connected). Without either, leave the Search section out and say why.
-- The Search Console and Bing tools (free). Only the site as a whole compares two windows: `get_search_console_overview` and `get_bing_overview` with `days` set to the window return it and the window before (the default window ends on the last day Search Console has finalized, `finalThrough`, or on Bing's newest stored day, since both run a few days behind; a Search Console site without recent impressions reads zeros, not an old busy period, and when the Bing overview has a `note`, pass it on: Bing has reported nothing for weeks). Pages come as their current numbers only: `list_search_console_pages` with `pageUrl` per target page (the stored last 28 days) and `list_bing_pages`. `list_search_console_queries` and `list_bing_queries` are the site's queries, not split by page: never present them as a target page's queries or a page's trend. The one per-page before and after is `get_link_impact`, for what each won link did to its target page. Quote its `reading` as given: `measured` and `baseline_clipped` (a shorter baseline that won't fill in) are settled, `partial` will still move, and `low_volume`, `not_enough_data`, `no_search_data`, `before_history`, `not_tracked` and `too_early` are not results. Not connected: they say so in `connection.message` or `note`; pass it on.
-- AI visibility, when set up: `get_ai_visibility_overview` for both windows (share of answers naming the brand, per engine, competitors' share), and `get_link_ai_impact` for what won links did to the answers citing their pages. Quote its `reading` as given; `too_early` and `low_volume` are not results. Answers without a live web search are reported apart.
+- The Search Console and Bing tools (free). Only the site as a whole compares two windows: `get_search_console_overview` and `get_bing_overview` with `days` set to the window return it and the window before (the default window ends on the last day Search Console has finalized, `finalThrough`, or on Bing's newest stored day, since both run a few days behind; a Search Console site without recent impressions reads zeros, not an old busy period, and when the Bing overview has a `note`, pass it on: Bing has reported nothing for weeks). Pages come as their current numbers only: `list_search_console_pages` with `pageUrl` per target page (the stored last 28 days) and `list_bing_pages`. `list_search_console_queries` and `list_bing_queries` are the site's queries, not split by page: never present them as a target page's queries or a page's trend. The one per-page before and after is `list_search_console_link_impacts`, for what each won link did to its target page. Quote its `reading` as given: `measured` and `baseline_clipped` (a shorter baseline that won't fill in) are settled, `partial` will still move, and `low_volume`, `not_enough_data`, `no_search_data`, `before_history`, `not_tracked` and `too_early` are not results. Not connected: they say so in `connection.message` or `note`; pass it on.
+- AI visibility, when set up: `get_ai_visibility_overview` for both windows (share of answers naming the brand, per engine, competitors' share), and `list_ai_visibility_link_impacts` for what won links did to the answers citing their pages. Quote its `reading` as given; `too_early` and `low_volume` are not results. Answers without a live web search are reported apart.
 - Agent state (`get_agent_state`, namespace `routine`, key `sources`): which source each contacted prospect came from, and spend per source.
 
 ## 2. Read the numbers honestly

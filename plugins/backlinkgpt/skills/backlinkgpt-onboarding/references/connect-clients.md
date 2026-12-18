@@ -12,7 +12,7 @@ Reading and writing the workspace's own data is free; metered tools are paid fro
 
 The same key works for the REST API at `https://backlinkgpt.com/api/v1` (`x-api-key` header, reference at https://backlinkgpt.com/api/v1/docs).
 
-After connecting, call `get_agent_status`. If it answers, the connection works.
+After connecting, call `get_workspace_status`. If it answers, the connection works.
 
 ## Claude (web and desktop)
 
@@ -99,7 +99,7 @@ mcp_servers:
     auth: oauth
 ```
 
-For cron jobs, a workspace API key in the profile's secret store is more robust than OAuth: send it as `Authorization: Bearer <key>` in the server's headers. Skills: `npx skills add fmd-labs/backlinkgpt-skills -g -a hermes-agent --skill '*' -y` (into `~/.hermes/skills`), or `hermes skills install` per skill. Restart the gateway so it picks up the server, then call `get_agent_status`.
+For cron jobs, a workspace API key in the profile's secret store is more robust than OAuth: send it as `Authorization: Bearer <key>` in the server's headers. Skills: `npx skills add fmd-labs/backlinkgpt-skills -g -a hermes-agent --skill '*' -y` (into `~/.hermes/skills`), or `hermes skills install` per skill. Restart the gateway so it picks up the server, then call `get_workspace_status`.
 
 ## OpenClaw
 

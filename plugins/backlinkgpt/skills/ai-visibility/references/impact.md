@@ -7,7 +7,7 @@ Before a link goes live (a swap, a paid entry, a new article), store a baseline 
 ## Weekly for four weeks
 
 - AI half: the last 7 days against the 7 before, per engine (engines without web search reported apart). The signal that matters is whether answers citing the partner page start naming or citing the user.
-- Search half: the target page's numbers for the last 7 days against the 7 before go-live (`list_search_console_pages`, `get_link_impact`). Rankings move slowly; a flat first week means nothing.
+- Search half: the target page's numbers for the last 7 days against the 7 before go-live (`list_search_console_pages`, `list_search_console_link_impacts`). Rankings move slowly; a flat first week means nothing.
 - Both links still live and followed (`link-integrity`). A missing link leads the update.
 - First fair read: one full week after go-live; a verdict only after about four. Split before and after at the exact go-live date.
 

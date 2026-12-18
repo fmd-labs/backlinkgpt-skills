@@ -67,7 +67,7 @@ The Code tab's sidebar has **Scheduled**: choose **Local** (runs on this machine
 
 - Skills: `~/.agents/skills/<name>/` (user) or `.agents/skills/` in the repo. Install with `npx skills add fmd-labs/backlinkgpt-skills -g -a codex --skill '*' -y`, or the Codex plugin (`codex plugin marketplace add https://github.com/fmd-labs/backlinkgpt-skills`, then `codex plugin add backlinkgpt@backlinkgpt-skills`).
 - **Automations** in the Codex app (the Automations tab, or ask in a thread "run this every weekday at 7"): a standalone automation starts a fresh run on its schedule; a custom schedule takes cron syntax. Refer to the skill in the prompt as `$daily-link-routine`. Project automations need the app running and the project on disk. Test the prompt once in a normal thread first.
-- Headless: `codex exec "<daily prompt>"` from cron or launchd, with the MCP server configured with `bearer_token_env_var = "BACKLINKGPT_API_KEY"` (see `connect-clients.md`). Unverified: how a given Codex version approves MCP write tools in exec mode; run once by hand and check that `start_outreach` and `reply_to_conversation` are not silently declined.
+- Headless: `codex exec "<daily prompt>"` from cron or launchd, with the MCP server configured with `bearer_token_env_var = "BACKLINKGPT_API_KEY"` (see `connect-clients.md`). Unverified: how a given Codex version approves MCP write tools in exec mode; run once by hand and check that `create_engagement` and `reply_to_conversation` are not silently declined.
 
 ### ChatGPT (partly verified)
 
@@ -119,6 +119,6 @@ Configure the MCP server once with a workspace API key from the environment (`cl
 
 ## Before turning a schedule on
 
-1. Run each prompt once by hand on the platform and check that the run can call `get_agent_status`. If it cannot, the BacklinkGPT connection is not available where the job runs.
+1. Run each prompt once by hand on the platform and check that the run can call `get_workspace_status`. If it cannot, the BacklinkGPT connection is not available where the job runs.
 2. Check that the report arrives where the user reads it.
 3. For the first week, keep new pitches as drafts for the user's yes, even where a standing approval would allow sending.

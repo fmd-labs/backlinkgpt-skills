@@ -24,9 +24,11 @@ Ask these once, in this order, and write the answers back in the user's own word
 | Who it serves | `brief.audience` |
 | Facts we may state | `brief.proofPoints` (up to 20, each with its meaning) |
 | Voice habits, register per language, sign-off | `brief.voice` |
-| Sender name, never-say list, limits, spend budget, stage split, where the report goes | `brief.notes` |
+| Sender name, never-say list, limits, spend budget, where the report goes | `brief.notes` |
 | "Just do it" decisions | `standingApprovals.add: [{ text, scope }]` |
 | Money rules | `pricePolicy` |
+| The most the workspace pays for one link, as a band (`free_only`, `up_to_100`, `100_to_300`, `over_300`) | `linkBudget` |
+| The workspace's name and website | `workspace` |
 | Invoice details | `billing` |
 
 ## Price policy

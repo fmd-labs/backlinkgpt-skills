@@ -14,7 +14,7 @@ Which person at a publisher gets the pitch. From BacklinkGPT's outreach data (en
 Two lessons:
 
 1. The free hunt on the publisher's own site beats the paid lookup. On a sample of 80 pages that had a paid lookup, the site's own pages had a usable address on 67 of them. Look on the site first; pay for `find_contacts` only when it comes up empty.
-2. An unverified named address bounces one time in five. Verify it before using it (`verify_email`, or the user's own verifier). Bounces hurt the sender's reputation for every later message.
+2. An unverified named address bounces one time in five. Verify it before using it (`verify_emails`, or the user's own verifier). Bounces hurt the sender's reputation for every later message.
 
 ## Role second
 
@@ -61,7 +61,7 @@ Write the grade next to every address you pick, so the report can say how sure i
 - **A**: a direct professional address on the person's or the publisher's own page.
 - **B**: a current desk or role inbox that fits the topic (editor@, redaktion@, the desk the page names).
 - **C**: a central catch-all inbox (info@): use only when nothing better exists, and name the editor in the first line.
-- **N/A**: no reliable public address. Never derive one from a naming pattern without `verify_email`, and never use addresses found only in leaked data or page source the publisher did not show. A draft without a usable address is not sendable: leave the recipient empty and mark it blocked.
+- **N/A**: no reliable public address. Never derive one from a naming pattern without `verify_emails`, and never use addresses found only in leaked data or page source the publisher did not show. A draft without a usable address is not sendable: leave the recipient empty and mark it blocked.
 
 On a one-person site, the imprint address counts when the imprint names the same person as owner and editor. When the email went to a team inbox or an unverified address, a LinkedIn invite to the named editor the day after is a fair second route (`write-link-pitch`, LinkedIn).
 
@@ -77,7 +77,7 @@ For news and magazine pages (usually a data-only pitch, see `write-link-pitch`):
 
 ## Second contact on a good page gone quiet
 
-After a full sequence to a team inbox with no answer, a page worth it may get one more try with the decision owner (the author, a credited editor or reviewer, the founder), found by hand. Verify the address, `add_contact` with the prospect URL (adding sends nothing), and never write to them the same day the first contact got a follow-up. A second contact on a page with a live engagement is always the user's call.
+After a full sequence to a team inbox with no answer, a page worth it may get one more try with the decision owner (the author, a credited editor or reviewer, the founder), found by hand. Verify the address, `create_contact` with the prospect URL (adding sends nothing), and never write to them the same day the first contact got a follow-up. A second contact on a page with a live engagement is always the user's call.
 
 ## Saying who you checked
 
