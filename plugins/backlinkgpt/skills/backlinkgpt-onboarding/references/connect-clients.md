@@ -8,7 +8,7 @@ Three ways to connect:
 - **auth.md** (to sign the user up, or reach a workspace, without a browser on your side). Follow https://backlinkgpt.com/auth.md: you register with the user's email, the user opens the link you show, signs in or creates the account, enters your 6-digit code and picks or creates the workspace, and you receive a token for the MCP server. Its access token lasts 60 minutes and there is no refresh token: exchange the identity assertion auth.md returns for a fresh one. The assertion itself expires after 30 days, and then the user claims the connection again with a new code. For anything that runs on a schedule, switch to an API key once the workspace is set up.
 - **API key**. For agents that run unattended or must switch between several workspaces (one key per workspace). Owners and admins create keys at https://backlinkgpt.com/app/api/keys. Send it as `Authorization: Bearer <key>` or `x-api-key: <key>`. The key acts as the member who created it.
 
-Whichever you use, the workspace needs an active plan before the tools answer.
+Reading and writing the workspace's own data is free; metered tools are paid from the workspace's balance and quote first.
 
 The same key works for the REST API at `https://backlinkgpt.com/api/v1` (`x-api-key` header, reference at https://backlinkgpt.com/api/v1/docs).
 
@@ -32,7 +32,9 @@ Skills: ask ChatGPT to load them with `get_skill` ("use the BacklinkGPT setup sk
 claude mcp add --transport http backlinkgpt https://backlinkgpt.com/api/mcp
 ```
 
-Run `/mcp`, pick `backlinkgpt`, sign in. Or install the plugin, which brings the skills and the server config:
+Run `/mcp`, pick `backlinkgpt`, sign in. Then the skills: `npx skills add fmd-labs/backlinkgpt-skills -g -a claude-code --skill '*' -y` (into `~/.claude/skills`).
+
+Or, instead of both, install the plugin, which brings the skills and the server config. Pick one route: the plugin adds its own copy of the server, so with `claude mcp add` as well the agent sees two BacklinkGPT servers.
 
 ```bash
 claude plugin marketplace add https://github.com/fmd-labs/backlinkgpt-skills
@@ -75,11 +77,42 @@ url = "https://backlinkgpt.com/api/mcp"
 bearer_token_env_var = "BACKLINKGPT_API_KEY"
 ```
 
-Skills: `npx skills add fmd-labs/backlinkgpt-skills -a codex`.
+Skills: `npx skills add fmd-labs/backlinkgpt-skills -g -a codex --skill '*' -y` (into `~/.agents/skills`).
 
-## Hermes and other self-hosted agents
+## Gemini and Grok
 
-Use an API key: it keeps working until the user pauses or deletes it (or until the expiry date they gave it), which is what a scheduled agent needs. Add an HTTP MCP server named `backlinkgpt` with the MCP URL and the header `Authorization: Bearer <key>` in the agent's MCP config (Hermes: the `mcp_servers` section of its config). When the user has no account yet (or cannot create a key), sign in through https://backlinkgpt.com/auth.md first: give the user the link and the 6-digit code, and keep the identity assertion in the agent's secret store. An auth.md token does not belong in a static header: it lasts 60 minutes with no refresh, so exchange the assertion for a fresh token before each run, and the assertion expires after 30 days (then the user claims again). Once the workspace is set up, ask the user for an API key and switch to it. Load the credential from the agent's secret store. Copy the skill folders into the agent's skills directory. Restart the agent so it picks up the server, then call `get_agent_status`.
+Gemini app: Settings, Connected Apps, Add a custom app, paste the MCP URL, sign in. Grok: grok.com/connectors, New Connector, Custom, paste the MCP URL, sign in. Skills come through `get_skill`.
+
+## Hermes
+
+```bash
+hermes mcp add backlinkgpt --url https://backlinkgpt.com/api/mcp --auth oauth
+hermes mcp login backlinkgpt
+```
+
+Or in `~/.hermes/config.yaml` (per profile: the profile's own config):
+
+```yaml
+mcp_servers:
+  backlinkgpt:
+    url: https://backlinkgpt.com/api/mcp
+    auth: oauth
+```
+
+For cron jobs, a workspace API key in the profile's secret store is more robust than OAuth: send it as `Authorization: Bearer <key>` in the server's headers. Skills: `npx skills add fmd-labs/backlinkgpt-skills -g -a hermes-agent --skill '*' -y` (into `~/.hermes/skills`), or `hermes skills install` per skill. Restart the gateway so it picks up the server, then call `get_agent_status`.
+
+## OpenClaw
+
+```bash
+openclaw mcp add backlinkgpt --url https://backlinkgpt.com/api/mcp --transport streamable-http --auth oauth
+openclaw mcp login backlinkgpt
+```
+
+Skills: `npx skills add fmd-labs/backlinkgpt-skills -g -a openclaw --skill '*' -y` (into `~/.openclaw/skills`), then start a new session so the skills load.
+
+## Headless agents without a browser
+
+When the user has no account yet, or there is no browser on your side, sign in through https://backlinkgpt.com/auth.md: give the user the link and the 6-digit code and keep the identity assertion in the agent's secret store. An auth.md token does not belong in a static header: it lasts 60 minutes with no refresh (exchange the assertion for a fresh token before each run), and the assertion expires after 30 days (then the user claims again). Once the workspace is set up, ask the user for an API key and switch to it.
 
 ## Cursor, VS Code, others
 

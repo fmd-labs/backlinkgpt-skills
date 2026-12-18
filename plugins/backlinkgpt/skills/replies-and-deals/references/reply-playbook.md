@@ -19,7 +19,7 @@ From their latest message, before writing anything:
 Pick the smallest set that fits.
 
 0. **Several ways in** (free mention, swap, paid tiers): ask for the cheapest that still gets a link, and say which.
-1. **Answer their questions** with facts from the thread, the brief and the deal profile only.
+1. **Answer their questions** with facts from the thread and the workspace profile (`get_workspace_profile`) only.
 2. **Provide what they asked for** when you have it. Otherwise say it follows shortly. Never invent assets, stats or links.
 3. **Link details** when asked, or when the deal is agreed and that is all that is left: URL, one anchor, the section, a one or two sentence snippet in their style.
 3b. **A site worth $0** (no real audience, or the page does not show in Google) and they want a fee you never agreed: never accept it. If our earlier messages already offered to pay, make one low one-time offer of at most $50, justified by what comparable links cost. If we never offered, ask whether a free editorial mention works instead. Terms already agreed (an accepted price, an invoice for it, a live link) stand.
@@ -33,12 +33,12 @@ Pick the smallest set that fits.
 
 ## Counter math
 
-| Their quote vs fair price | Our opening number |
+| Their quote vs walk-away (`prices-and-counters.md`) | Our opening number |
 | --- | --- |
-| More than 10% above fair (high) | 40 to 50% of their ask, capped at fair |
-| Up to 10% above fair, ask about $100 or less | none: accept |
-| Up to 10% above fair, ask above $100 | about 15% below their ask, once |
-| Under half of fair (low) | none: accept quickly |
+| More than 10% above the walk-away (high) | 40 to 50% of their ask, capped at the walk-away |
+| Up to 10% above the walk-away, ask about $100 or less | none: accept |
+| Up to 10% above the walk-away, ask above $100 | about 15% below their ask, once |
+| Under half the walk-away (low) | none: accept quickly |
 | Recurring fee | one-time price for a permanent link, compared against one year of their fee |
 | Link worth $0 | none (move 3b allows one token offer only if we already offered to pay) |
 
@@ -48,7 +48,7 @@ Round to a clean number: nearest $5 under $100, nearest $10 above. Write it as o
 
 ### They quote a price above fair
 
-Their site: about 3k organic visits a month (fair: $120). They wrote: "Our fee for a link insertion is $300. Dofollow, permanent."
+The page: ranks for 30 keywords, about 3k organic visits a month on the site (walk-away: $120). They wrote: "Our fee for a link insertion is $300. Dofollow, permanent."
 
 ```text
 Hi Maya,
@@ -119,7 +119,7 @@ Once it's live, send me the URL and the invoice, and the payment follows.
 Jane
 ```
 
-Then note the deal as agreed in the routine's state. "The payment follows" names no date.
+Then `update_deal` with the terms and `set_deal_stage` agreed, and a reminder for the placement check. "The payment follows" names no date. Add the invoice details from `get_workspace_profile` in the same message, so a yes needs no second round.
 
 ### Invoice before the link is live (small site)
 
@@ -154,7 +154,7 @@ and tell the user: "Institution asked for a fee. Paying is your call."
 They wrote: "It's up: https://example.com/time-tracking-apps".
 
 1. Read the page: link present, points to the target URL, no nofollow, sponsored or ugc, page not noindex.
-2. `mark_link_acquired`.
+2. `mark_link_acquired` (see `link-integrity`).
 3. Reply:
 
 ```text

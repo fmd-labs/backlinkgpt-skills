@@ -179,3 +179,37 @@ Jane
 ```
 
 The register is du throughout, the possessive points at the company ("eure Liste") because Lena is not the byline author, and "Founder" in a signature would be "Gründerin".
+
+## Data-only pitch (journalist)
+
+Notes said: news article "Freelancers raise rates as costs climb" by Sam Ortiz, 3 weeks old, quotes a survey but no billing data.
+
+```text
+Subject: Billing data for your freelancer rates story
+
+Hi Sam,
+
+Your piece on freelancers raising rates asks whether higher prices actually stick.
+
+We publish anonymized billing data from about 4,000 freelancers: the median hourly rate billed rose 9% between January and October 2026, and 61% of those who raised rates kept all their clients (method and as-of date on the page).
+
+Happy to send the full table, or a cut by country, if it helps a follow-up.
+
+Jane
+```
+
+No link request, no money. Every figure comes from the published data with its date; a question the data can't answer gets "we don't have that cut", never an estimate.
+
+## With a stats line snippet
+
+`{{stats_line}}` set with `set_snippet` to "Trackly gets about 38,000 visits a month (own analytics, last 30 days)."
+
+```text
+...Trackly could sit there as a free option for people who bill by the hour.
+
+If a mention in our own "Getting paid" guide helps in return, it's yours. {{stats_line}}
+
+Want the link for it?
+```
+
+`check_draft` shows the line filled in (`asQueued`). Refresh the snippet monthly and every waiting message picks up the new number.

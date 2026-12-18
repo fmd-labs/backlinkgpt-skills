@@ -53,3 +53,32 @@ Shared inboxes a publisher lists for this kind of mail are trusted routes. Recog
 - Someone who left the company
 - A second live thread with the same person
 - A new automated pitch to someone who replied to an earlier thread in the last 90 days, or got a full sequence in the last 180 days, unless the user starts it themselves. When the user does, the message must acknowledge the earlier exchange.
+
+## Contactability grades
+
+Write the grade next to every address you pick, so the report can say how sure it is:
+
+- **A**: a direct professional address on the person's or the publisher's own page.
+- **B**: a current desk or role inbox that fits the topic (editor@, redaktion@, the desk the page names).
+- **C**: a central catch-all inbox (info@): use only when nothing better exists, and name the editor in the first line.
+- **N/A**: no reliable public address. Never derive one from a naming pattern without `verify_email`, and never use addresses found only in leaked data or page source the publisher did not show. A draft without a usable address is not sendable: leave the recipient empty and mark it blocked.
+
+On a one-person site, the imprint address counts when the imprint names the same person as owner and editor. When the email went to a team inbox or an unverified address, a LinkedIn invite to the named editor the day after is a fair second route (`write-link-pitch`, LinkedIn).
+
+## Journalists and press pages
+
+For news and magazine pages (usually a data-only pitch, see `write-link-pitch`):
+
+1. Prefer the author of a recent article on the exact topic over a famous editor with broad relevance. A reachable writer who covered the topic last month beats a wire service.
+2. Read the byline from the page's metadata (`author` meta tags, the article's structured data, the author page), not from search snippets, which misattribute.
+3. Check the current role on the author page or masthead; old titles go stale.
+4. One person per newsroom per wave; colleagues wait for a second wave. A co-written story gets one joint email, not near-identical copies.
+5. Never write to someone already in a conversation with the user on another channel.
+
+## Second contact on a good page gone quiet
+
+After a full sequence to a team inbox with no answer, a page worth it may get one more try with the decision owner (the author, a credited editor or reviewer, the founder), found by hand. Verify the address, `add_contact` with the prospect URL (adding sends nothing), and never write to them the same day the first contact got a follow-up. A second contact on a page with a live engagement is always the user's call.
+
+## Saying who you checked
+
+Write dedupe results in bounded words: "not in our tracked threads", "no live engagement". Never "never contacted": mail sent from someone's own mailbox is invisible until logged.

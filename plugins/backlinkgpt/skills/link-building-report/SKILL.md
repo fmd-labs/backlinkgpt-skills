@@ -1,30 +1,34 @@
 ---
 name: link-building-report
-description: Write a weekly (or monthly) link-building report from BacklinkGPT data. Use when the user asks "how is link building going", "weekly report", "what did we win", "did our backlinks help rankings", "reply rate this month", or as the Monday job of a link-building routine. Pulls get_agent_status, get_outreach_kpis, get_source_breakdown, list_backlinks, get_authority_growth, check_backlink_live, deal and reply status, and Search Console and Bing movement for target pages when the user has it, then compares sources and sets next week's plan. Covers what BacklinkGPT's autopilot did and what the agent did, by stage.
+description: Write a weekly or monthly link-building report from BacklinkGPT data. Use when the user asks "how is link building going", "weekly report", "what did we win", "what did we spend", "did our links help rankings or AI answers", "reply rate this month", or as the Monday job of the routine. Pulls get_outreach_kpis, list_backlinks, list_deals, get_authority_growth, get_source_breakdown, Search Console and Bing (get_link_impact), AI visibility (get_ai_visibility_overview, get_link_ai_impact), then compares sources and sets next week's plan.
+metadata:
+  version: "3.0.0"
+  updated: "2026-12-17"
 ---
 
 # Link-building report
 
-A report answers four questions in this order: what did we win, is the pipeline healthy, did any of it move search, and what changes next week. One screen, numbers first, no filler.
+A report answers five questions in this order: what did we win and what did it cost, is the pipeline healthy, did any of it move search, did it move AI answers, and what changes next week. One screen, numbers first, no filler. Every page named in the report carries its full metrics (domain rating, site and page organic traffic, AI citations of that exact URL), or "not measured".
 
 Default window: the last 7 days against the 7 before. Monthly: the last 28 days against the 28 before (Search Console works best on 28-day windows).
 
 ## 1. Gather
 
-Reading your own data costs no credits.
+Reading your own data is free.
 
-- `get_agent_status`: the autopilot stages (who did what this week), credits left this period, the prospect pool, links won.
+- `get_agent_status`: the autopilot stages (who did what this week), the prospect pool, links won. `get_balance`: what the period's metered calls cost.
 - `get_outreach_kpis` twice, once per window: messages sent, prospects contacted, replies, reply rate, bounces, engagements started, links won. LinkedIn adds invites sent and accepted; quote the accept rate as given.
-- `list_backlinks` with `view: "won"` and `sinceDays`: links won in the window; with `view: "won"` alone, every won link for the totals (DR, dofollow share, target page, price where recorded). Without a view it is the whole backlink profile, links the crawler found included.
+- `list_backlinks` with `view: "won"` and `sinceDays`: links won in the window; with `view: "won"` alone, every won link for the totals (DR, followed share, target page, price where recorded). Without a view it is the whole backlink profile, links the crawler found included.
 - `get_authority_growth`: domain rating, referring domains and organic traffic over the window, with the days won links went live.
 - `check_backlink_live` on links won in the window and on links not checked in the last 30 days. Report each as live, lost, or unreachable. Unreachable means the page could not be read (blocked); it is not a lost link.
 - `get_source_breakdown`: which sourcing channels BacklinkGPT's own hunt kept, contacted and won from.
 - `list_inbox` with the `inbox` view: anything still unanswered, with how long it has waited.
-- Deals: the threads that moved this week and their stage (negotiating, agreed, invoice received, paid, awaiting placement, live), from the routine's notes and `get_conversation_thread`.
+- `list_deals`: every deal and its stage (negotiating, agreed, invoice received, paid, awaiting placement, live), with the agreed and paid amounts. Spend comes from here, never from summing stored backlink costs (they can be empty or placeholders). `unpaidOnly` and `placementPending` give what is owed each way.
 - With a sender connected: `list_engagements` for live sequences, and `get_outreach_history` for what went out.
 - Search Console and Bing, from the tools below (or an export the user shares when they aren't connected). Without either, leave the Search section out and say why.
 - The Search Console and Bing tools (free). Only the site as a whole compares two windows: `get_search_console_overview` and `get_bing_overview` with `days` set to the window return it and the window before (the default window ends on the last day Search Console has finalized, `finalThrough`, or on Bing's newest stored day, since both run a few days behind; a Search Console site without recent impressions reads zeros, not an old busy period, and when the Bing overview has a `note`, pass it on: Bing has reported nothing for weeks). Pages come as their current numbers only: `list_search_console_pages` with `pageUrl` per target page (the stored last 28 days) and `list_bing_pages`. `list_search_console_queries` and `list_bing_queries` are the site's queries, not split by page: never present them as a target page's queries or a page's trend. The one per-page before and after is `get_link_impact`, for what each won link did to its target page. Quote its `reading` as given: `measured` and `baseline_clipped` (a shorter baseline that won't fill in) are settled, `partial` will still move, and `low_volume`, `not_enough_data`, `no_search_data`, `before_history`, `not_tracked` and `too_early` are not results. Not connected: they say so in `connection.message` or `note`; pass it on.
-- The brief's state: which source each prospect came from, credits spent per run.
+- AI visibility, when set up: `get_ai_visibility_overview` for both windows (share of answers naming the brand, per engine, competitors' share), and `get_link_ai_impact` for what won links did to the answers citing their pages. Quote its `reading` as given; `too_early` and `low_volume` are not results. Answers without a live web search are reported apart.
+- Agent state (`get_agent_state`, namespace `routine`, key `sources`): which source each contacted prospect came from, and spend per source.
 
 ## 2. Read the numbers honestly
 
@@ -35,17 +39,17 @@ Reading your own data costs no credits.
 
 ## 3. Compare sources
 
-Group the prospects contacted in the last 30 days by their source (`ai_citation`, `competitor_intersection`, `serp`, `resource_search`, `unlinked_mention`, `nofollow_upgrade`, `search_console`, `user`). For each: contacted, replied, won, credits spent. The source with the most replies and wins per credit gets more of next week's budget; a source with 20+ contacts and no replies gets less. Write the new mix into the brief's state.
+Group the prospects contacted in the last 30 days by their source (`ai_citation`, `competitor_intersection`, `serp`, `resource_search`, `unlinked_mention`, `nofollow_upgrade`, `search_console`, `user`). For each: contacted, replied, won, spend. The source with the most replies and wins per dollar spent gets more of next week's budget; a source with 20+ contacts and no replies gets less. Write the new mix back with `set_agent_state` (key `sources`).
 
 ## 4. Write the report
 
 ```markdown
 # Link building, <site>: week of <date>
 
-**Won**: <n> links (<n> dofollow), <n> live in total. **Replies**: <n> (<rate>% of <n> contacted, <up/down> from <rate>%). **Credits**: <used>, <left> left.
+**Won**: <n> links (<n> followed), <n> live in total. **Replies**: <n> (<rate>% of <n> contacted, <up/down> from <rate>%). **Spent**: <links paid> on links, <metered> on data.
 
 ## Wins
-| Page | DR | Target page | Dofollow | Price |
+| Page | DR | Site/mo | Page/mo | AI citations | Target page | Followed | How (paid, swap, earned) | Price |
 | ... |
 
 ## Pipeline
@@ -60,6 +64,9 @@ Site: <clicks> clicks (<vs prev>), <impressions> impressions, average position <
 | ... |
 <one sentence on what moved, with the lag caveat when relevant>
 
+## AI answers
+Brand named in <x>% of answers (<vs prev>), <engines>. Links with an AI reading: <page: reading, lift>.
+
 ## What worked
 <the source comparison in two lines>
 
@@ -67,11 +74,11 @@ Site: <clicks> clicks (<vs prev>), <impressions> impressions, average position <
 - <payments to make, institutions or fees to decide, lost paid links, competitors to classify>
 
 ## Next week
-- <sourcing mix, target pages to push, anything to change in the brief>
+- <sourcing mix, target pages to push, anything to change in the workspace profile>
 ```
 
 Keep it under a page. Leave a section out when it has nothing in it. Numbers as they come from the tools, rounded sensibly; no estimates presented as data.
 
 ## 5. Deliver
 
-In the chat, or by email to the user through their mail connector (only to the user, never to a third party). In a routine, the report is the run's summary. Update the brief's state with the source mix and the date of the report.
+In the chat, or by email to the user through their mail connector (only to the user, never to a third party). In a routine, the report is the run's summary. Save the source mix and the report date in agent state.

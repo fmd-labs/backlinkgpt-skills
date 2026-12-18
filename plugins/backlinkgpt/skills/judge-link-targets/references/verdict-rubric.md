@@ -2,6 +2,14 @@
 
 The full rules behind `judge-link-targets`. This is the BacklinkGPT verdict pipeline, written for an agent to apply by hand. Thresholds were tuned on a hand-labeled gold set of real prospect pages (October 2026): keep precision about 92%, recall of pages a human would keep about 91%.
 
+## 0. Page first
+
+The score below mixes domain authority and page strength, because a domain with real traffic makes a link on any of its pages more likely to be crawled and trusted. It never replaces the page check:
+
+- An **invisible** page (no ranking keyword, no organic visit, no AI citation, fewer than 20 linking sites) is never worth money or a swap, whatever the domain's numbers. It may get a free pitch when send slots are idle.
+- A page AI answers cite on the brand's weak prompts counts as visible, and its citations count as page strength (one step higher on a borderline page; say so in the notes).
+- When a page and its domain disagree, the page wins. Write both into the notes: `domain DR 71, 40k visits; page 0 keywords, not cited`.
+
 ## 1. Gate order
 
 The order matters where two gates disagree.
@@ -14,7 +22,7 @@ The order matters where two gates disagree.
 6. **Duplicate**: see section 5. Judge the original instead when the copy names it.
 7. **Spam**: see section 6.
 8. **Language**: see section 7.
-9. **Authority floor**: the minimum DR in the brief, if the user set one. Separately, a platform junk tier: DR 9 or lower AND under 100 organic visits a month goes to evaluate. A DR 1 blog with 4,000 visits survives on traffic alone.
+9. **Authority floor**: a minimum DR the user set in the workspace profile, if any. Separately, a platform junk tier: DR 9 or lower AND under 100 organic visits a month goes to evaluate. A DR 1 blog with 4,000 visits survives on traffic alone.
 
 Open gates pass facts to the judgment instead of a verdict:
 
@@ -191,7 +199,7 @@ Third-party spam scores (surface signals like TLD, thin pages, link ratios) miss
 | healthy | everything else | |
 | unknown | no traffic number | treat as mid-size, never as proof of quality |
 
-In BacklinkGPT's outreach data the two weak tiers held about a fifth of contacted sites and none of the wins. They are never worth money (see `handle-link-replies`).
+In BacklinkGPT's outreach data the two weak tiers held about a fifth of contacted sites and none of the wins. They are never worth money (see `replies-and-deals`).
 
 A clean DR 45 with real editorial mentions beats a noisy DR 56 built on agency footer credits. When a keep looks too good, sample its backlinks: "Website by" footer credits, many DR 0 to 5 sources, link-selling anchors and Blogspot networks mean inflated.
 

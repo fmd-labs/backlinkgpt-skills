@@ -1,0 +1,68 @@
+# Sources in detail
+
+## 1. Pages AI answers cite
+
+Needs AI visibility running (`ai-visibility` skill). `list_ai_citation_targets` lists pages AI answers cite for prompts that rarely name the brand (named in 10% of answers or fewer over the last 7 days), that don't name the brand themselves, aren't home pages, and are cited by at least 2 such answers on several days. Reading it costs nothing.
+
+- **Class first.** `publisher` is the realistic ask. `rival` is a competitor's own roundup: never a normal pitch (an ask-first competitor may trade, see `link-swaps`). `skip`: docs, support, government. Open the homepage before deciding: a site that sells a competing product, or runs its own program for the same buyer, is a rival. Expect most cited gap pages to be rivals' content; a few real publishers a week is normal.
+- **Persistence.** Sources churn daily: "best X" citations swap most of their pages from one day to the next. Pitch pages cited on at least 4 of the last 9 days. With less history, require 3 or more gap answers or 2 or more engines. A page with a big total and nothing in the last 9 days has gone cold.
+- **Rank** by citations on gap prompts, not by all citations, and not by DR: the most-cited lists are often small sites. A page cited 50 times on prompts the brand already wins is worth less than one cited 20 times on a gap prompt.
+- **Already listed?** Fetch the page and search it for the brand. A tiny response means a bot wall: mark it unknown, not missing.
+- **Own pages first when the theme is empty.** Answers that cite one of the user's own pages name the brand far more often (typically 80 to 100% against 5 to 20%). If no own page is cited for a gap theme, the fix is content on the user's site, not more links: say so.
+- **Yield.** Roughly one pitchable page per six unworked pages that pass the 4-of-9 test: most drop for having no listed address, being competitor content, or a prior thread.
+- Record with `register_prospect`; the target's `status` turns `registered`.
+- Never tell the publisher their page is cited by AI in a first message: it raises the price. Citation numbers stay internal (one exception in `replies-and-deals`, price counters).
+
+Without AI visibility: write 20 to 40 prompts a buyer would ask an assistant ("best <category> for <audience>", "<competitor> alternatives", "how do I <job>"), ask them in the engines you can reach with web search, twice each, and keep the cited URLs per prompt and engine.
+
+## 2. Search Console near page 1
+
+1. `list_search_console_pages` and `list_search_console_queries` (free; the stored last 28 days, queries are site-wide, not per page). Keep non-brand queries in positions 4 to 20 with real impressions (about 200 a month or more). Group them into the 3 or 4 topics that matter.
+2. Match each topic to the target page that should rank. A page at position 70 on its head term, or indexed with no impressions while the top 10 is all videos or lists, is a content problem: links won't fix it.
+3. `search_serp` on 3 or more wordings of each topic. Articles on page 1 that list or cite tools like the user's are candidates.
+4. Don't search a topic again within 14 days.
+
+## 3. Roundups and alternatives
+
+Queries in the site's own language and market: `best <category> tools`, `best <category> for <audience>`, `top <category> software <year>`, `<competitor> alternatives`, `<competitor> vs <competitor>`, `<category> apps for <use case>`. Rotate wordings; skip a query run in the last 30 days.
+
+- Positions 6 to 10 keep better than 1 to 5 (the top is giants and competitors). Read the whole first page.
+- Read page 2 only for a query whose page 1 already produced keepers.
+- Triage from title, URL and snippet before paying for `read_page`. Skip only clear junk: job boards, marketplaces, product or category pages, app store listings, dictionaries, another industry, a language you don't pitch in. When in doubt keep it for judging: a wrongly skipped page is gone, a wrongly read page costs one read.
+
+## 4. Competitor link gaps
+
+`find_link_intersection` with two to five competitors, pages linking at least two of them and not the user. Start with 200 to 500 rows; widen only if the first batch yields keeps. Keep the replicable kinds (an article citing a competitor in context, a roundup, a resource page, an editorial directory). Drop footer credits ("Website by"), link farms, scraped stat pages, domain-info sites, Blogspot networks. A page linking three competitors is a stronger pitch than one linking one.
+
+One competitor's whole profile: `get_site_backlink_profile` for the totals, then `list_site_backlinks` (`followedOnly: true` for followed links), `list_site_referring_domains`, `list_site_anchors`, page by page with `nextCursor`. These are any site's links from the link index, not the user's won links (`list_backlinks`). The method for reading why each link exists: `competitor-gap.md`.
+
+A dead competitor link on a page (the competitor shut down, or its link errors) is a strong opener: verify it yourself the day you send.
+
+## 5. Unlinked mentions and nofollow upgrades
+
+- Search for the brand without the user's own site (`"<brand>" -site:<domain>`) and keep pages that name it without linking. Ask: link the existing mention.
+- `list_backlinks` (the user's own profile): links with nofollow from a page an editor controls. Ask: make it a normal link.
+- Skip platforms where nofollow is sitewide policy: Medium, Reddit, GitHub, YouTube, LinkedIn, X, Substack, Wikipedia, Quora, Product Hunt, review sites and similar.
+- Every run, search once for new pages that mention the brand or one of its assets; a mention without a link gets a two-line request.
+
+## 6. Resource pages
+
+Queries: `<topic> resources`, `useful tools for <audience>`, `<topic> "recommended tools"`, `<niche> directory`. Curated directories count; pay-to-list directories and link farms don't.
+
+## Revisit pass (monthly)
+
+Past no's and parked pages against fresh data:
+
+| History | Verdict |
+| --- | --- |
+| They named a price and the thread closed | Reopen in the same thread with a concrete offer at the walk-away tier, if the page is visible |
+| We won a link on one of their pages, and AI now cites a different page of theirs | Ask in the won thread: the cheapest win |
+| Contact left, or a team inbox never answered | A new named contact or channel |
+| Three touches, no reply | Stays a no, unless it is now a top gap page: one last try to a different person |
+| They declined, or the domain is a rival | Stays a no |
+
+`customer_rejected` as a stop reason means we stopped it ourselves; only `prospect_declined` or their own "no" is a decline. Read the thread before calling anything a decline.
+
+## Briefing a helper agent
+
+When research runs through sub-agents, each brief is self-contained: the dedupe steps, the skip list, the spend cap, the exact fields to return, and "research only, send nothing". Re-check every candidate it returns yourself (`list_engagements` with `search`, the page date, noindex, sponsored labels).
