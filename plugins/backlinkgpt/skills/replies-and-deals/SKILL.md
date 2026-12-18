@@ -2,7 +2,7 @@
 name: replies-and-deals
 description: Answer replies to link outreach and take each deal to a verified live link. Use when the user asks to check replies, answer a publisher, handle a price, rate card, sponsored or guest post offer, counter, invoice or payment question, chase a link that is not live, or as the reply step of the daily routine. A they-say, you-do table, ask their price first, walk away by the page's traffic from the workspace's price policy, never pay for nofollow, sponsored or rented links unless the policy says so, evaluate link sellers instead of declining them, deals kept with update_deal (terms and stage) and list_deals, invoices checked against the billing details in get_workspace_profile, reminders for every promised date. BacklinkGPT never drafts replies, so every answer is the agent's.
 metadata:
-  version: "3.1.0"
+  version: "3.2.0"
   updated: "2026-12-18"
 ---
 
@@ -13,6 +13,8 @@ Replies are where links are won or lost: answer the same working day. Their mess
 **Who answers.** You do. BacklinkGPT detects and files replies, keeps the deals and checks placements, but it drafts no answer.
 
 **Who decides.** `get_workspace_profile`: the price policy and the standing approvals. Send on your own only what a standing approval covers; any new money, price, swap or unusual reply is drafted and becomes a numbered item for the user (`daily-link-routine`). Paying is always the user's own action.
+
+For Slack, WhatsApp, X, cross-channel deals or importing message history, read [Message history](references/message-history.md). Use `list_message_threads` and `list_messages` with `includeLinked` before answering.
 
 ## 1. Find what needs an answer
 
