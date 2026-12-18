@@ -161,7 +161,7 @@ Point the client at `https://backlinkgpt.com/api/mcp` with streamable HTTP and O
 | Webhooks | https://backlinkgpt.com/app/api/webhooks |
 | Search Console, Bing | https://backlinkgpt.com/app/connected-accounts |
 
-One connection or key is bound to one workspace. One workspace is one site.
+Confirm the active workspace before any write. An owner’s parent API key or OAuth connection with child access can select a direct child with `organizationId` on MCP calls or `x-organization-id` on REST requests. Repeat the selector on confirmations.
 
 ## Costs
 
@@ -179,7 +179,7 @@ These tools are metered: in dollars from the workspace's balance, or in credits 
 | `list_site_backlinks`, `list_site_referring_domains`, `list_site_anchors` | $0.08 per started 100 rows returned | 3 per started 100 rows |
 | `find_contacts` | the hunt on the site's own pages is free; $0.02 per person the people search returns | 1 per person |
 | `verify_emails` | $0.01 per address | 1 per address |
-| `check_backlink` | $0.01 per check | free |
+| `check_backlink`, `batch_check_backlinks` | $0.01 per distinct matching link, up to 100 IDs in a batch | free |
 | `research_keywords`, `list_site_keywords`, `list_site_top_pages` | $0.07 per started 100 rows returned | 3 per started 100 rows |
 | `create_ai_overview_check` | $0.008 per keyword that shows an AI Overview (none: free), billed when the check finishes; `get_ai_overview_check` is free | 1 per keyword with an overview |
 | `map_site` | $0.01 per site map | 1 per site map |
@@ -190,16 +190,16 @@ On an older subscription these research tools also use credits (pay as you go do
 
 | Tool | Credits |
 | --- | --- |
-| `import_prospects`, `research_prospect` | per page BacklinkGPT reads into the ledger (the verdict is your agent's) |
+| `import_prospects`, `research_prospect` | budget 3 per queued or requeued page |
 | `scan_competitor_gap` | 25 per 1,000 pages the scan returns (nothing if it finds none), plus up to 3 per page it reads; the quote, 100 by default, is the most it can cost |
 
 Reading and writing your own data (Search Console and Bing included), `check_draft`, events and sending are not metered. On MCP a credit tool first returns a quote and spends nothing; the agent calls it again with `confirm: true`. Without balance or credits the data tools are refused and nothing is charged: the skills fall back to your agent's own web search, page fetch and SEO data (an Ahrefs or Semrush MCP server, open-seo, an export).
 
 ## Auth and security
 
-- OAuth is the default. During consent you pick one workspace, and the grant stays bound to it. Review or revoke authorized clients at [backlinkgpt.com/app/settings/security](https://backlinkgpt.com/app/settings/security).
-- API keys are for agents that run unattended or must switch between workspaces (one key per workspace). Pause or delete a key when an agent retires.
-- An agent that signed up through auth.md holds a token bound to the one workspace the user picked; the user sees and revokes it under Settings, Security, MCP Clients.
+- OAuth is the default. Consent selects the default workspace. An owner can enable child access for an individual connection in Security. Review or revoke authorized clients at [backlinkgpt.com/app/settings/security](https://backlinkgpt.com/app/settings/security).
+- API keys support unattended agents. Child access is off by default. Pause or delete a key when an agent retires.
+- An agent that signed up through auth.md starts in the workspace the user picked. Revoke that token under Settings → Security → MCP Clients.
 - This repository contains no secrets and never will. It only ships public configuration pointing at the BacklinkGPT endpoint; credentials are issued at runtime, through OAuth in your own browser, through auth.md (you confirm with a code in your own browser), or as a key you create in the app.
 - Anything your agent queues counts as approved. The queueing tools are marked destructive, so Claude and ChatGPT ask you before they run. In an unattended routine, the standing approvals in your workspace profile are the approval; everything else comes to you as a numbered item.
 - Caps, pacing, the send window, do-not-contact lists and dead-page checks apply to every send, whatever the agent asked for. A human reply stops the sequence.

@@ -2,7 +2,7 @@
 name: backlinkgpt-onboarding
 description: Set up BacklinkGPT so an agent can run link building for a site, end to end, and schedule the daily routine. Use when the user says "set me up", "connect BacklinkGPT", "start link building for my site", "get BacklinkGPT working in Claude, ChatGPT, Codex, Hermes or OpenClaw", or when get_workspace_status shows onboarding not done (onboarding.status not_started or in_progress). Verifies the connection, reads the site and the free first AI check, settles niche, competitors and target pages, writes the workspace profile (brief, standing approvals, price policy), snippets, connects Search Console and Bing with a one-time link, optional AI visibility, agrees what the agent does on its own and what waits for the user, schedules the daily-link-routine on the user's platform, and marks each step done.
 metadata:
-  version: "3.3.0"
+  version: "3.3.1"
   updated: "2026-12-18"
 ---
 
@@ -23,7 +23,7 @@ Labels in every BacklinkGPT skill: **(metered)** costs money from the workspace'
 3. Read the status back in three lines: site, balance, senders.
 4. The free first AI check: setup asked ChatGPT, Google AI Overviews, AI Mode and Gemini ten questions the site's buyers ask, on the house. `get_ai_visibility_overview` (`totals.namedShare`, `shareOfVoice`, `foundBrands`) and `list_ai_visibility_targets` show what came back. Lead with it: how often the answers named the site, which brands they named instead, and how many of the pages they cite could link to it. That is why link building matters here. No answers yet: it is still running (about 15 minutes after setup), mention it and move on.
 
-One connection is bound to one workspace, and one workspace is one site. Never sign in, consent or switch workspaces on the user's behalf.
+Each workspace represents one site. Never sign in or consent on the user's behalf. A connection defaults to the workspace chosen at consent. For a requested child site, an owner with child access enabled can use `list_organizations` on the parent. Pass the selected `organizationId` on every child call, including quotes and confirmations. Stop on denied access or ambiguity. Never retry against the parent. Only use `create_organization` after the owner approves the domain and understands that the child will use the parent's balance.
 
 ## 2. Read the site
 

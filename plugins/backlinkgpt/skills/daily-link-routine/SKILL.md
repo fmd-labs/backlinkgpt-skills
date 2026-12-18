@@ -2,7 +2,7 @@
 name: daily-link-routine
 description: The daily link-building run for an agent working on a schedule or on request. Use at the start of every scheduled BacklinkGPT run, or when the user says "run my link building", "do today's outreach", "check replies", "what needs me today". Health check, the user's answers to the last report, replies first, due agent follow-ups, the review queue, deals and reminders, new pitches within the daily limit and spend budget (found, judged and written by the agent), link verification, then one report in the approval-by-number format. Keeps all state in BacklinkGPT (agent state, reminders, notes, tags, deals), so it runs anywhere without a disk.
 metadata:
-  version: "3.1.0"
+  version: "3.1.1"
   updated: "2026-12-18"
 ---
 
@@ -41,11 +41,11 @@ Follow `replies-and-deals` for each thread in `list_conversations` (newest first
 
 ## 3. Follow-ups
 
-`list_engagements` with `dueForFollowUp: true`: engagements whose touch gap has passed and nothing is queued. Read each engagement (`get_engagement`: the real send times and touch count beat any note) and follow the sequence in `write-link-pitch`: one bump after 4 to 5 days, one last touch about 10 days after the first message, then stop (`stop_engagement`). Steps queued earlier with `followUpSteps` or `set_follow_up_steps` send by themselves. An older engagement whose `followUpMode` still reads `autopilot` (from before BacklinkGPT stopped writing outreach) is taken over with `take_over_engagement` before you set its steps. Check every follow-up with `batch_check_drafts`, then `batch_queue_touches` (up to 25 at once). Covered by a standing approval: send. Otherwise: numbered items.
+`list_engagements` with `dueForFollowUp: true`: engagements whose touch gap has passed and nothing is queued. Read full histories together with `batch_get_engagements` (up to 50 `engagementIds`, or `get_engagement` for one). Use actual send times and touch counts and follow the sequence in `write-link-pitch`: one bump after 4 to 5 days, one last touch about 10 days after the first message, then stop (`stop_engagement`). Steps queued earlier with `followUpSteps` or `set_follow_up_steps` send by themselves. An older engagement whose `followUpMode` still reads `autopilot` (from before BacklinkGPT stopped writing outreach) is taken over with `take_over_engagement` before you set its steps. Check every follow-up with `batch_check_drafts`, then `batch_queue_touches` (up to 25 at once). Covered by a standing approval: send. Otherwise: numbered items.
 
 ## 4. Review queue
 
-`list_inbox_items` with `mailbox: "review"`: drafts held for a person (first messages to ask-first competitors, copy the output check flagged, threads pinned to approval). For each: approve (`approve_attempt`, then `reschedule_attempt` to the intended time, because approval otherwise sends in the next window), fix (`update_attempt`, then approve), or reject (`reject_attempt`). Ask-first competitors and anything with money are numbered items, never approved on your own.
+`list_inbox_items` with `mailbox: "review"`: drafts held for a person (first messages to ask-first competitors, copy the output check flagged, threads pinned to approval). Show the exact draft and get approval first. Pass the approved edits (`subject`, `body`) and intended `scheduledAt` together in `approve_attempt`. Check the returned send time. Use `update_attempt` only for messages already queued. Reject with `reject_attempt`. Ask-first competitors and anything with money are numbered items, never approved on your own.
 
 ## 5. Deals and reminders
 
@@ -55,12 +55,12 @@ Follow `replies-and-deals` for each thread in `list_conversations` (newest first
 
 ## 6. New pitches
 
-Count the pipeline: first messages queued for the next 5 send days (`list_inbox_items` with `mailbox: "queue"`, paged with `cursor` until `hasMore` is false; a first message is `isFirstTouch`). Target: the brief's daily limit on every send day. Below it, refill, at most the daily limit per run:
+For totals across all mailboxes use `get_inbox_counts` once. For the pipeline, count only first messages queued for the next 5 send days (`list_inbox_items` with `mailbox: "queue"`, paged with `cursor` until `hasMore` is false; a first message is `isFirstTouch`). Target: the brief's daily limit on every send day. Below it, refill, at most the daily limit per run:
 
 1. **Find**: `find-link-targets`, best sources first, until the shortfall is covered or the spend budget is used. One source running dry is no reason to stop; an empty pool after all sources is reported per day, never padded with weak pages.
 2. **Judge**: `judge-link-targets` on every new page, and on every page read into the ledger that still waits for a verdict. Record every verdict.
 3. **Write**: `write-link-pitch` for the best keeps. One pitch per person and per site per run; no two pitches in a batch with the same first sentence.
-4. **Check and queue**: `batch_check_drafts` on the batch, then `batch_create_engagements` (each with your own `firstMessage` including its `sendAt`, and its `followUpSteps`). Spread send times over the morning window, a few minutes apart, Monday to Thursday preferred.
+4. **Check and queue**: `batch_check_drafts` with `checks`, then `batch_create_engagements` with `starts` (each with your own `firstMessage` including its `sendAt`, and its `followUpSteps`). Match results by `index`, inspect each refusal or error, and never replay a whole batch after partial success. Spread send times over the morning window, a few minutes apart, Monday to Thursday preferred.
 
 New pitches go out on their own only when a standing approval says so; otherwise they are numbered items with the full draft. In the first week, always numbered items.
 

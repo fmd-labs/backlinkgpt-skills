@@ -50,7 +50,7 @@ Leave out an empty section. No items for the user: drop "Needs you" and the repl
 ## How the user answers
 
 - By number: `LB1 yes`, `LB2 skip`, `LB3 counter 80`, `LB4 park`, `LB5 send with "Hi Anna"`. `LB 1` means LB1.
-- `yes` / `send` / `ok`: run `check_draft` again, then execute (`reply_to_conversation`, `approve_attempt` and `reschedule_attempt`, `create_engagement`, `queue_touch`).
+- `yes` / `send` / `ok`: run `check_draft` again, then execute (`reply_to_conversation`, `approve_attempt` with the agreed `scheduledAt` and edits, `create_engagement`, `queue_touch`).
 - A change plus a go ("LB2 make it 100, send"): apply it to the stored draft, `check_draft`, send.
 - `redraft` or a change without a go: apply it, show the new draft with its full header, send nothing.
 - `skip` / `no`: send nothing; `set_reply_state` done if it was a reply.

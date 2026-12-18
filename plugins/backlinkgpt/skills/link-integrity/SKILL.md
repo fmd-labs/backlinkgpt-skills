@@ -2,7 +2,7 @@
 name: link-integrity
 description: Verify won links before they are recorded or paid, and keep checking them. Use when a publisher says "it's live", before verify_link_placement or any payment, for the weekly sweep of won links, when a link was lost, removed or turned nofollow, or when auditing links someone else placed. Reads the exact page for a followed link to the target, records with verify_link_placement or create_backlink, re-checks with check_backlink, reads monitoring with list_backlinks, and reports lost or changed links with what was paid for them.
 metadata:
-  version: "1.1.0"
+  version: "1.1.3"
   updated: "2026-12-18"
 ---
 
@@ -25,7 +25,7 @@ Only after this is an invoice for the link ready to pay (`replies-and-deals`).
 ## Weekly sweep (Mondays)
 
 1. `list_backlinks` with `view: "won"`: every won link and its daily live status (live, rechecking, lost, unreachable). `view: "lost"` for the lost ones.
-2. `check_backlink` (metered) on links won in the last week, on every paid link, and on any link not checked in 30 days. `unreachable` means the page could not be read: not lost, never reported as lost.
+2. Group links won in the last week, paid links and links not checked in 30 days. Use `batch_check_backlinks` with up to 100 distinct `ids` from the ledger. Match results by `index`. Use `check_backlink` for one link. The batch reads each page once without rendering JavaScript. Recheck every `missing` result with `check_backlink` before reporting a removal or drafting a restore request. If the recheck is outside budget or inconclusive, leave the link unverified and take no action. Record the start time before sending a batch. If it times out, do not retry automatically. Wait at least a minute, then use `list_backlinks` to skip links with `lastLiveCheckAt` at or after the start time. The daily monitor also updates this field, and the original batch may still be running. For stale or empty timestamps, ask for approval before risking a second charge. Omit `confirm` first. A free check runs immediately. For a metered check, review the quote and confirm only within the approved budget. `unreachable` means the page could not be read: not lost, never reported as lost.
 3. Also check the pages of agreed but unpaid deals (`list_deals`) and open swaps (`list_link_swaps`).
 4. Classify each: OK, NOFOLLOW (where followed was agreed), MISSING, GONE (the page is 404 or 410 in a real read), BLOCKED.
 5. Report only what changed since last week, plus who owes what. Nothing new: nothing to report.
