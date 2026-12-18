@@ -180,8 +180,11 @@ These tools are metered: in dollars from the workspace's balance, or in credits 
 | `find_contacts` | the hunt on the site's own pages is free; $0.02 per person the people search returns | 1 per person |
 | `verify_email` | $0.01 per address | 1 per address |
 | `check_backlink_live` | $0.01 per check | free |
+| `research_keywords`, `get_domain_keywords`, `get_domain_top_pages` | $0.07 per started 100 rows returned | 3 per started 100 rows |
+| `check_ai_overview` | $0.008 per keyword that shows an AI Overview (none: free), billed when the check finishes; `get_ai_overview_check` is free | 1 per keyword with an overview |
+| `map_site` | $0.01 per site map | 1 per site map |
 
-A read of the backlink index is reused for 7 days and billed each time it answers.
+A read of the backlink index, the keyword database or a site map is reused for 7 days and billed each time it answers.
 
 On an older subscription these research tools also use credits (pay as you go doesn't run them):
 

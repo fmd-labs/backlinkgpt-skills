@@ -13,7 +13,9 @@ Needs AI visibility running (`ai-visibility` skill). `list_ai_citation_targets` 
 - Record with `register_prospect`; the target's `status` turns `registered`.
 - Never tell the publisher their page is cited by AI in a first message: it raises the price. Citation numbers stay internal (one exception in `replies-and-deals`, price counters).
 
-Without AI visibility: write 20 to 40 prompts a buyer would ask an assistant ("best <category> for <audience>", "<competitor> alternatives", "how do I <job>"), ask them in the engines you can reach with web search, twice each, and keep the cited URLs per prompt and engine.
+Without AI visibility, Google's AI Overviews can still be read per search: `check_ai_overview` (metered, up to 10 keywords a call, billed only for keywords that show an overview) on the buyer searches of source 3. It starts a check; read it with `get_ai_overview_check` (free) after 2 to 4 minutes. Each keyword returns whether an overview shows, the pages and sites it cites, and whether the user's site is among them. Cited pages that leave the user out are the targets; run the same keywords again on another day before calling a page persistent.
+
+Without either: write 20 to 40 prompts a buyer would ask an assistant ("best <category> for <audience>", "<competitor> alternatives", "how do I <job>"), ask them in the engines you can reach with web search, twice each, and keep the cited URLs per prompt and engine.
 
 ## 2. Search Console near page 1
 
@@ -24,7 +26,7 @@ Without AI visibility: write 20 to 40 prompts a buyer would ask an assistant ("b
 
 ## 3. Roundups and alternatives
 
-Queries in the site's own language and market: `best <category> tools`, `best <category> for <audience>`, `top <category> software <year>`, `<competitor> alternatives`, `<competitor> vs <competitor>`, `<category> apps for <use case>`. Rotate wordings; skip a query run in the last 30 days.
+Pick the queries with `research_keywords` (metered: a seed such as `best <category>` or `<competitor> alternatives`, match `phrase`, the user's market): keep commercial and informational ones with real volume, highest first, and skip the ones the user's own Search Console already covers. Queries in the site's own language and market: `best <category> tools`, `best <category> for <audience>`, `top <category> software <year>`, `<competitor> alternatives`, `<competitor> vs <competitor>`, `<category> apps for <use case>`. Rotate wordings; skip a query run in the last 30 days.
 
 - Positions 6 to 10 keep better than 1 to 5 (the top is giants and competitors). Read the whole first page.
 - Read page 2 only for a query whose page 1 already produced keepers.
@@ -33,6 +35,8 @@ Queries in the site's own language and market: `best <category> tools`, `best <c
 ## 4. Competitor link gaps
 
 `find_link_intersection` with two to five competitors, pages linking at least two of them and not the user. Start with 200 to 500 rows; widen only if the first batch yields keeps. Keep the replicable kinds (an article citing a competitor in context, a roundup, a resource page, an editorial directory). Drop footer credits ("Website by"), link farms, scraped stat pages, domain-info sites, Blogspot networks. A page linking three competitors is a stronger pitch than one linking one.
+
+Where a competitor's traffic comes from: `get_domain_top_pages` (metered) lists its pages by estimated organic traffic, and `get_domain_keywords` (with `maxPosition: 10`) the keywords they win. Read the backlinks of its two or three strongest pages first (`list_site_backlinks` on the page URL): those links are why the pages rank, and the same editors cover the user's topic.
 
 One competitor's whole profile: `get_site_backlink_profile` for the totals, then `list_site_backlinks` (`followedOnly: true` for followed links), `list_site_referring_domains`, `list_site_anchors`, page by page with `nextCursor`. These are any site's links from the link index, not the user's won links (`list_backlinks`). The method for reading why each link exists: `competitor-gap.md`.
 
@@ -47,7 +51,7 @@ A dead competitor link on a page (the competitor shut down, or its link errors) 
 
 ## 6. Resource pages
 
-Queries: `<topic> resources`, `useful tools for <audience>`, `<topic> "recommended tools"`, `<niche> directory`. Curated directories count; pay-to-list directories and link farms don't.
+On a prospect site worth working, `map_site` (metered, one call per site, `search: "resources"` or `"write for us"`) lists its URLs with titles, so you find its resource and contributor pages without reading the site page by page. Queries: `<topic> resources`, `useful tools for <audience>`, `<topic> "recommended tools"`, `<niche> directory`. Curated directories count; pay-to-list directories and link farms don't.
 
 ## Revisit pass (monthly)
 

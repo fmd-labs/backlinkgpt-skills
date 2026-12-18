@@ -1,9 +1,9 @@
 ---
 name: judge-link-targets
-description: Decide whether a prospect page is worth a link pitch, what to ask for, and who to contact. Use after sourcing, when the user asks "is this a good link target", "review these prospects", "is this link seller worth it", "who should I email at this site", or in the daily routine before writing pitches. Judges the page, not the domain (the visibility rule, AI citations and their persistence, code gates, spam, language, duplicates, value times win odds), with read_page and get_seo_metrics or your own data, records keep or drop with register_prospect and set_prospect_verdict, and picks and verifies one contact with find_contacts and verify_email. While the judge pages stage is on, BacklinkGPT judges new pages itself.
+description: Decide whether a prospect page is worth a link pitch, what to ask for, and who to contact. Use after sourcing, when the user asks "is this a good link target", "review these prospects", "is this link seller worth it", "who should I email at this site", or in the daily routine before writing pitches. Judges the page, not the domain (the visibility rule, AI citations and their persistence, code gates, spam, language, duplicates, value times win odds), with read_page, get_seo_metrics and get_domain_keywords or your own data, records keep or drop with register_prospect and set_prospect_verdict, and picks and verifies one contact with find_contacts and verify_email. While the judge pages stage is on, BacklinkGPT judges new pages itself.
 metadata:
-  version: "3.0.0"
-  updated: "2026-12-17"
+  version: "3.1.0"
+  updated: "2026-12-18"
 ---
 
 # Judge link targets
@@ -37,7 +37,7 @@ So: visible pages go first; invisible pages may get a free pitch only to fill an
 3. **Content gates.** Gone (404, 410, not-found page, redirect home): drop. Already links to the user, followed, indexed: drop (note the link). Thin, a copy (staging host, foreign canonical, syndication notice), page spam (sells engagement, leaked AI text, gambling or adult density), a language no target page has (try its hreflang alternate first): drop. Nofollow link to the user: ask `follow_upgrade`. Brand named without a link: ask `link_existing_mention`.
 4. **Judge.** Page type, a real list or not, publisher type, direct competitor or not, editorial quality, quality flags, the one best target page and its fit, win likelihood, the ask. Definitions in the rubric.
 5. **Disqualifiers.** A quality flag, spam, a self-promotional page, no target page fits, a forum thread, a product or category page without a list: drop. An unlisted direct competitor: evaluate, and ask the user to classify it (`set_competitor_role`).
-6. **Metrics (metered).** Only for survivors: `get_seo_metrics` on the exact URL (page traffic, keywords, linking sites) and the domain (traffic, DR, referring domains). DR 25+ with under 2,000 visits and under 0.3 visits per referring domain is **inflated**; under 50 visits and 25 keywords is **no audience**. Both are worth a free ask at most.
+6. **Metrics (metered).** Only for survivors: `get_seo_metrics` on the exact URL (page traffic, keywords, linking sites) and the domain (traffic, DR, referring domains). DR 25+ with under 2,000 visits and under 0.3 visits per referring domain is **inflated**; under 50 visits and 25 keywords is **no audience**. Both are worth a free ask at most. For the visibility rule on a page, `get_domain_keywords` (metered) on the page URL lists the keywords it actually ranks for, with position: a page ranking for real searches in the user's topic is visible; one ranking only for its own title or nothing is not. A page with a big AI Overview presence can be checked with `check_ai_overview` on its two or three main keywords.
 7. **Score and decide** with the rubric (value x win odds, minus the cost of one sequence).
 
 ## Link sellers: evaluate, never auto-decline

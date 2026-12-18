@@ -1,9 +1,9 @@
 ---
 name: find-link-targets
-description: Find real pages that could link to the user's site and save them to BacklinkGPT's prospect memory. Use for "find link opportunities", "find backlink targets", "who links to my competitors but not me", "which pages do AI answers cite for my category", "find best X lists to get on", or as the sourcing step of the daily routine. Covers pages AI answers cite (list_ai_citation_targets), competitor link gaps (find_link_intersection, list_site_backlinks), roundups and alternatives pages (search_serp), Search Console queries near page 1, unlinked mentions and nofollow upgrades, dedupe, and saving with register_prospect or import_prospects. Works with the user's own SEO data when the workspace runs no metered tools. While the find sites stage is on, BacklinkGPT hunts by itself.
+description: Find real pages that could link to the user's site and save them to BacklinkGPT's prospect memory. Use for "find link opportunities", "find backlink targets", "who links to my competitors but not me", "which pages do AI answers cite for my category", "find best X lists to get on", or as the sourcing step of the daily routine. Covers pages AI answers cite (list_ai_citation_targets, or check_ai_overview for Google's AI Overviews), competitor link gaps (find_link_intersection, list_site_backlinks, get_domain_top_pages), roundups and alternatives pages (research_keywords to pick the queries, search_serp), Search Console queries near page 1, unlinked mentions and nofollow upgrades, dedupe, and saving with register_prospect or import_prospects. Works with the user's own SEO data when the workspace runs no metered tools. While the find sites stage is on, BacklinkGPT hunts by itself.
 metadata:
-  version: "3.0.0"
-  updated: "2026-12-17"
+  version: "3.1.0"
+  updated: "2026-12-18"
 ---
 
 # Find link targets
@@ -22,10 +22,10 @@ Goal: a short list of real pages, each with an editor who could add one entry or
 
 | # | Source | Tool | Why |
 | --- | --- | --- | --- |
-| 1 | Pages AI answers cite on prompts where the brand is rarely named | `list_ai_citation_targets` (free once AI visibility runs) | They shape the answers buyers read, and their editors maintain them |
+| 1 | Pages AI answers cite on prompts where the brand is rarely named | `list_ai_citation_targets` (free once AI visibility runs), or `check_ai_overview` (metered) on buyer searches | They shape the answers buyers read, and their editors maintain them |
 | 2 | Search Console queries in positions 4 to 20 | `list_search_console_queries`, then `search_serp` | Links help most where the user almost ranks; the pages ranking there are the targets |
-| 3 | "Best X" and alternatives roundups | `search_serp` (metered) | One more entry fits; read the whole first page |
-| 4 | Competitor link gaps, pages linking two or more competitors | `find_link_intersection` (metered) | A list in all but name; replied about twice as often as keyword finds in BacklinkGPT's data |
+| 3 | "Best X" and alternatives roundups | `research_keywords` to pick the queries, then `search_serp` (both metered) | One more entry fits; read the whole first page |
+| 4 | Competitor link gaps, pages linking two or more competitors | `find_link_intersection` (metered); `get_domain_top_pages` for a competitor's strongest pages | A list in all but name; replied about twice as often as keyword finds in BacklinkGPT's data |
 | 5 | Unlinked mentions and nofollow links to the user | your search, `list_backlinks` | Warmest asks: about 1.6 times the win odds of a cold page |
 | 6 | Resource pages and curated directories | `search_serp` | Smaller stream, decent odds |
 
