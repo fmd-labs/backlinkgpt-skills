@@ -1,0 +1,10 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.fmd-labs/backlinkgpt",
+  "title": "BacklinkGPT",
+  "description": "Research link prospects, manage outreach, verify backlinks and measure search performance.",
+  "repository": {"url":"https://github.com/fmd-labs/backlinkgpt-skills","source":"github"},
+  "websiteUrl": "https://backlinkgpt.com/docs/mcp-server",
+  "version": "1.0.0",
+  "remotes": [{"type":"streamable-http","url":"https://backlinkgpt.com/api/mcp"}]
+}
