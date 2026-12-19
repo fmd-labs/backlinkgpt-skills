@@ -4,7 +4,7 @@
   "icon": "./.claude-plugin/icon.png",
   "supportUrl": "https://backlinkgpt.com/docs/mcp-server",
   "privacyPolicyUrl": "https://backlinkgpt.com/legal/privacy",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "description": "Connect BacklinkGPT to your agent: OAuth MCP server for prospect memory, SEO data, sending, reply detection and AI visibility, plus ten link-building skills: onboarding and scheduling, the daily routine, finding and judging link targets, writing pitches, replies and deals, link swaps, link checks, AI visibility and the weekly report.",
   "author": {
     "name": "FMD Labs",
