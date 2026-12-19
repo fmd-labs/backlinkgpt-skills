@@ -213,6 +213,9 @@ Reading and writing your own data (Search Console and Bing included), `check_dra
 | `.claude-plugin/marketplace.json` | Claude Code marketplace catalog for this repo |
 | `.agents/plugins/marketplace.json` | Codex marketplace catalog for this repo |
 | `plugins/backlinkgpt/` | The BacklinkGPT plugin: shared MCP server config and the ten skills, with manifests for Claude Code and Codex |
+| `plugins/backlinkgpt/README.md` | Installation, permissions and examples |
+| `plugins/backlinkgpt/LICENSE` | MIT license included in the plugin |
+| `plugins/backlinkgpt/.claude-plugin/icon.png` | Claude directory icon |
 | `plugins/backlinkgpt/.mcp.json` | The MCP server (`https://backlinkgpt.com/api/mcp`) |
 | `plugins/backlinkgpt/skills/<skill>/SKILL.md` | One skill per folder, `name` and `description` in frontmatter |
 | `plugins/backlinkgpt/skills/<skill>/references/` | Longer material a skill loads when it needs it |
