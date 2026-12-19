@@ -2,8 +2,8 @@
 name: replies-and-deals
 description: Answer replies to link outreach and take each deal to a verified live link. Use when the user asks to check replies, answer a publisher, handle a price, rate card, sponsored or guest post offer, counter, invoice or payment question, chase a link that is not live, or as the reply step of the daily routine. A they-say, you-do table, ask their price first, walk away by the page's traffic from the workspace's price policy, never pay for nofollow, sponsored or rented links unless the policy says so, evaluate link sellers instead of declining them, deals kept with update_deal (terms and stage) and list_deals, invoices checked against the billing details in get_workspace_profile, reminders for every promised date. BacklinkGPT never drafts replies, so every answer is the agent's.
 metadata:
-  version: "3.2.0"
-  updated: "2026-12-18"
+  version: "3.2.1"
+  updated: "2026-12-19"
 ---
 
 # Replies and deals
@@ -82,6 +82,7 @@ Answer what they asked, in their order. Under 120 words (longer only to hand ove
 ## 8. Send
 
 - **Sender connected**: `reply_to_conversation` sends immediately, outside the send window, with no undo. Show the exact text first in a chat; in a scheduled run only what a standing approval covers.
+- Omit `connectedAccountId` for an assigned thread. A different ID or a disconnected original sender returns 400. Never retry with another account. After deletion, only a connected mailbox matching the saved From address can resume email replies. Use the original app for LinkedIn or if the address is unknown. Ask the user to restore the original connection or reply in the original app.
 - **No sender, or a thread in the user's own mailbox**: the user replies from there; log both sides with `log_manual_touch`.
 - Afterwards: `set_reply_state` (done, or later with a date), a reminder for any promised date, the deal updated.
 
