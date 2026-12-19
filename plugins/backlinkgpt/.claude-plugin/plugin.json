@@ -1,0 +1,18 @@
+{
+  "name": "backlinkgpt",
+  "displayName": "BacklinkGPT",
+  "icon": "./.claude-plugin/icon.png",
+  "supportUrl": "https://backlinkgpt.com/docs/mcp-server",
+  "privacyPolicyUrl": "https://backlinkgpt.com/legal/privacy",
+  "version": "0.4.0",
+  "description": "Read saved backlink wins, compare search traffic around link placements and summarize outreach and AI visibility trends for one BacklinkGPT workspace.",
+  "author": {
+    "name": "FMD Labs",
+    "url": "https://backlinkgpt.com"
+  },
+  "homepage": "https://backlinkgpt.com/docs/mcp-server",
+  "repository": "https://github.com/fmd-labs/backlinkgpt-skills",
+  "license": "MIT",
+  "keywords": ["backlinks", "seo", "search-console", "analytics"],
+  "mcpServers": "./.mcp.json"
+}
