@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "backlinkgpt",
+  "version": "0.3.5",
+  "description": "Ten link-building skills for Hermes. Connect the BacklinkGPT server separately with hermes mcp add and OAuth.",
+  "author": {
+    "name": "FMD Labs",
+    "url": "https://backlinkgpt.com"
+  },
+  "homepage": "https://backlinkgpt.com/docs/mcp-server",
+  "repository": "https://github.com/fmd-labs/backlinkgpt-skills",
+  "license": "MIT",
+  "keywords": [
+    "backlinkgpt",
+    "mcp",
+    "link-building",
+    "backlinks",
+    "seo",
+    "outreach",
+    "search-console"
+  ]
+}

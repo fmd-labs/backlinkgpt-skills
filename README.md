@@ -95,12 +95,21 @@ Or add to `.vscode/mcp.json`:
 { "servers": { "backlinkgpt": { "type": "http", "url": "https://backlinkgpt.com/api/mcp" } } }
 ```
 
+### Grok Bot
+
+On desktop, open **Connect apps**, choose **Add a custom connector**, then **Remote HTTPS**. Enter `https://backlinkgpt.com/api/mcp`, leave the OAuth client ID empty and choose **Add plugin**. Sign in and select a workspace. Ask “What was our reply rate over the last 30 days?” to test the connection without sending anything. [Grok Bot MCP guide](https://docs.grok.com/grok-bot/mcp).
+
 ### Hermes
 
+Install the ten skills as a portable Hermes plugin, then connect the server through Hermes OAuth. Skip the plugin install if you already installed these skills with the skills CLI. Skip the server setup if this profile already has BacklinkGPT.
+
 ```bash
+hermes plugins install https://github.com/fmd-labs/backlinkgpt-skills/tree/main/plugins/backlinkgpt --enable
 hermes mcp add backlinkgpt --url https://backlinkgpt.com/api/mcp --auth oauth
 hermes mcp login backlinkgpt
 ```
+
+Start a new session in that profile and ask for the workspace status. The portable plugin contains skills only. Hermes manages the OAuth connection separately.
 
 See the [scheduling guide](plugins/backlinkgpt/skills/backlinkgpt-onboarding/references/scheduling.md) for prompts and example times. Confirm the profile and time zone before enabling a job.
 
@@ -187,7 +196,7 @@ Reading and writing your own data (Search Console and Bing included), `check_dra
 | --- | --- |
 | `.claude-plugin/marketplace.json` | Claude Code marketplace catalog for this repo |
 | `.agents/plugins/marketplace.json` | Codex marketplace catalog for this repo |
-| `plugins/backlinkgpt/` | The BacklinkGPT plugin: shared MCP server config and the ten skills, with manifests for Claude Code and Codex |
+| `plugins/backlinkgpt/` | The BacklinkGPT plugin: shared MCP server config and the ten skills, with manifests for Claude Code, Codex and Hermes (skills only) |
 | `plugins/backlinkgpt/README.md` | Installation, permissions and examples |
 | `plugins/backlinkgpt/LICENSE` | MIT license included in the plugin |
 | `plugins/backlinkgpt/.claude-plugin/icon.png` | Claude directory icon |

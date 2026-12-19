@@ -4,7 +4,7 @@ Connect Claude to your BacklinkGPT workspace to research link opportunities, rev
 
 ## Connect
 
-In Claude on the web or desktop, open BacklinkGPT in the plugin directory and choose Connect. Sign in to BacklinkGPT and select the workspace you want Claude to access.
+This is the full integration. The separate Claude Directory edition provides read-only reports and two reporting skills.
 
 In Claude Code, use the [BacklinkGPT setup guide](https://backlinkgpt.com/docs/mcp-server) to choose your installation method. If you already have this plugin, open `/mcp`, choose BacklinkGPT and sign in. The plugin includes the remote server and all ten skills. Adding the same server twice can duplicate tools.
 
@@ -16,7 +16,7 @@ In Claude Code, use the [BacklinkGPT setup guide](https://backlinkgpt.com/docs/m
 
 ## Permissions and costs
 
-Access follows your workspace permissions. Sending and scheduling can reach real people through connected accounts. Metered research uses your workspace balance or credits. Review the tool’s quote before confirming paid work.
+Access follows your workspace permissions. The full server can change sending policies and workspace access, create and delete records, import conversations, and queue and send email and LinkedIn messages through connected accounts. Sending and scheduling can reach real people through connected accounts. Metered research uses your workspace balance or credits. Review the tool’s quote before confirming paid work.
 
 ## Business contacts and removal requests
 
