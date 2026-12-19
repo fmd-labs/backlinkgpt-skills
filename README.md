@@ -29,41 +29,21 @@ BacklinkGPT never finds, judges, writes or answers on its own, so the quality of
 | [`ai-visibility`](plugins/backlinkgpt/skills/ai-visibility/SKILL.md) | Which AI answers name you, which pages they cite, cited pages as link targets, and what won links did to AI answers. |
 | [`link-building-report`](plugins/backlinkgpt/skills/link-building-report/SKILL.md) | Weekly report: wins and spend, pipeline, Search Console and Bing movement, AI answers, sources compared, next week's plan. |
 
-The MCP server serves the same skills (`list_skills`, `get_skill`), always the latest version, so agents that can't install folders (ChatGPT, Claude chat, Gemini, Grok) load them on demand. Older names still resolve there: `backlinkgpt-setup`, `handle-link-replies`, `outreach-routine`, `link-negotiation`, `ai-citation-sourcing` and `competitor-gap-deep-dive` map onto the skills above.
+Clients without local skill folders can load the latest skills on demand with `list_skills` and `get_skill`. Older names still resolve there: `backlinkgpt-setup`, `handle-link-replies`, `outreach-routine`, `link-negotiation`, `ai-citation-sourcing` and `competitor-gap-deep-dive` map onto the skills above.
 
 The MCP server lives at `https://backlinkgpt.com/api/mcp` (streamable HTTP, OAuth or API key). You need a BacklinkGPT account with a workspace for your site: sign up at [backlinkgpt.com](https://backlinkgpt.com), or let a headless agent sign you up through [auth.md](https://backlinkgpt.com/auth.md) (below).
 
 ## Install
 
-### Skills CLI (skills.sh: Claude Code, Codex, Hermes, OpenClaw, Cursor, Gemini CLI and others)
+The plugin includes all ten skills and the MCP server. If you already have the plugin, sign in with your client and check the workspace with `get_workspace_status`. Skip the installation steps below.
 
-```bash
-npx skills add fmd-labs/backlinkgpt-skills --list
-npx skills add fmd-labs/backlinkgpt-skills -g -a claude-code --skill '*' -y
-npx skills add fmd-labs/backlinkgpt-skills -g -a codex --skill '*' -y
-npx skills add fmd-labs/backlinkgpt-skills -g -a hermes-agent --skill '*' -y
-npx skills add fmd-labs/backlinkgpt-skills -g -a openclaw --skill '*' -y
-npx skills add fmd-labs/backlinkgpt-skills --skill write-link-pitch -a cursor
-```
-
-Pass `-a` for the agents you use. Without it the CLI may link the skills into every agent folder it knows. Add `-g` to install for your user instead of the current project. `npx skills update` pulls the latest version later. The skills CLI installs the skills only: connect the MCP server too (below).
+For a new connection, choose one method in the [setup guide](https://backlinkgpt.com/docs/mcp-server). The commands below are optional steps for you to run yourself. Connected clients can use `list_skills` and `get_skill` without installing folders.
 
 ### Claude Code
 
-The plugin bundles the skills and the MCP server config.
+Open `/plugin` and add the marketplace using `https://github.com/fmd-labs/backlinkgpt-skills`. The HTTPS URL works without GitHub SSH keys. Select BacklinkGPT, review its permissions and open `/mcp` to sign in.
 
-```bash
-claude plugin marketplace add https://github.com/fmd-labs/backlinkgpt-skills
-claude plugin install backlinkgpt@backlinkgpt-skills
-```
-
-Or interactively: `/plugin marketplace add https://github.com/fmd-labs/backlinkgpt-skills`, then `/plugin install backlinkgpt@backlinkgpt-skills`. Afterwards run `/mcp`, pick `backlinkgpt`, and sign in in the browser. The plugin brings its own server config: don't also add the server with `claude mcp add`, or the agent sees it twice. The `fmd-labs/backlinkgpt-skills` shorthand also works if you have GitHub SSH access.
-
-Only the MCP server, without the plugin:
-
-```bash
-claude mcp add --transport http backlinkgpt https://backlinkgpt.com/api/mcp
-```
+The plugin includes the MCP server. Adding the same URL manually can make every tool appear twice. If you only want the server, skip the plugin and follow the [connection guide](https://backlinkgpt.com/docs/mcp-server).
 
 ### Claude (web and desktop)
 
@@ -77,7 +57,7 @@ https://backlinkgpt.com/api/mcp
 
 ### ChatGPT
 
-Install the BacklinkGPT app from the ChatGPT apps directory once it is listed, or create a connector with the MCP URL (Settings, Apps and Connectors, Developer mode, Create, OAuth, client ID and secret empty). The skills come through the server's `get_skill` tool.
+Install [BacklinkGPT from ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6ac4a6e83ac08191978ac0536c0dbb6f), or create a connector with the MCP URL (Settings, Apps and Connectors, Developer mode, Create, OAuth, client ID and secret empty). The ChatGPT plugin includes ten skills. A standalone connector can load them with `get_skill`.
 
 ### Codex
 
@@ -93,7 +73,6 @@ Only the MCP server, without the plugin:
 ```bash
 codex mcp add backlinkgpt --url https://backlinkgpt.com/api/mcp
 codex mcp login backlinkgpt
-npx skills add fmd-labs/backlinkgpt-skills -a codex
 ```
 
 ### Cursor
@@ -105,8 +84,6 @@ Or add to `.cursor/mcp.json`:
 ```json
 { "mcpServers": { "backlinkgpt": { "type": "http", "url": "https://backlinkgpt.com/api/mcp" } } }
 ```
-
-Then `npx skills add fmd-labs/backlinkgpt-skills -a cursor` for the skills.
 
 ### VS Code
 
@@ -123,31 +100,29 @@ Or add to `.vscode/mcp.json`:
 ```bash
 hermes mcp add backlinkgpt --url https://backlinkgpt.com/api/mcp --auth oauth
 hermes mcp login backlinkgpt
-npx skills add fmd-labs/backlinkgpt-skills -g -a hermes-agent --skill '*' -y
 ```
 
-The skills land in `~/.hermes/skills`. Schedule the routine with `hermes cron create` (recipes in [`scheduling.md`](plugins/backlinkgpt/skills/backlinkgpt-onboarding/references/scheduling.md)).
+See the [scheduling guide](plugins/backlinkgpt/skills/backlinkgpt-onboarding/references/scheduling.md) for prompts and example times. Confirm the profile and time zone before enabling a job.
 
 ### OpenClaw
 
 ```bash
 openclaw mcp add backlinkgpt --url https://backlinkgpt.com/api/mcp --transport streamable-http --auth oauth
 openclaw mcp login backlinkgpt
-npx skills add fmd-labs/backlinkgpt-skills -g -a openclaw --skill '*' -y
 ```
 
-The skills land in `~/.openclaw/skills`; start a new session so they load. Schedule with `openclaw cron add` (see `scheduling.md`).
+Use the [scheduling guide](plugins/backlinkgpt/skills/backlinkgpt-onboarding/references/scheduling.md) to choose which jobs to enable in this profile.
 
 ### Headless agents and scheduled jobs
 
 - **A workspace API key** is the credential for an agent that runs on a schedule: it keeps working until you pause or delete it (or until the expiry date you gave it). Owners and admins create keys at [backlinkgpt.com/app/api/keys](https://backlinkgpt.com/app/api/keys). Send it as `Authorization: Bearer <key>` or `x-api-key: <key>` to the MCP URL, or call the REST API directly. Keep the key in the agent's secret store, never in a prompt or a repo.
 - **auth.md** signs the user up, or reaches a workspace, without a browser on the agent's side (no account or key needed yet): point the agent at `https://backlinkgpt.com/auth.md`. It registers with the user's email and shows them a link and a 6-digit code; the user signs in (or creates the account), enters the code and picks or creates the workspace, and the agent receives its own token for the MCP server. That token lasts 60 minutes with no refresh token (the agent exchanges its identity assertion for a new one), and the assertion expires after 30 days (then the user claims again), so it does not belong in a static config header: once the workspace is set up, switch the routine to an API key. The connection shows up under Settings, Security, MCP Clients and is revoked there.
 
-Then install the skills with the skills CLI, or copy the folders from `plugins/backlinkgpt/skills/` into the agent's skills directory. Skill folders per platform: Claude Code `~/.claude/skills`, Codex `~/.agents/skills`, Hermes `~/.hermes/skills`, OpenClaw `~/.openclaw/skills`, Gemini CLI `~/.gemini/skills`, Cursor `~/.cursor/skills`.
+For local skills, copy the folders from `plugins/backlinkgpt/skills/` into the agent's skills directory. Skill folders per platform: Claude Code `~/.claude/skills`, Codex `~/.agents/skills`, Hermes `~/.hermes/skills`, OpenClaw `~/.openclaw/skills`, Gemini CLI `~/.gemini/skills`, Cursor `~/.cursor/skills`.
 
 ### Any other MCP client
 
-Point the client at `https://backlinkgpt.com/api/mcp` with streamable HTTP and OAuth. The server publishes standard OAuth discovery metadata and supports dynamic client registration, so no pre-shared credentials are needed. Clients without OAuth can bridge with `npx mcp-remote https://backlinkgpt.com/api/mcp`, or send an API key as a header.
+Point the client at `https://backlinkgpt.com/api/mcp` with streamable HTTP and OAuth. The server publishes standard OAuth discovery metadata and supports dynamic client registration, so no pre-shared credentials are needed. Clients without OAuth can use a workspace API key from their secret store.
 
 ### Endpoints
 

@@ -2,7 +2,7 @@
 name: backlinkgpt-onboarding
 description: Set up BacklinkGPT so an agent can run link building for a site, end to end, and schedule the daily routine. Use when the user says "set me up", "connect BacklinkGPT", "start link building for my site", "get BacklinkGPT working in Claude, ChatGPT, Codex, Hermes or OpenClaw", or when get_workspace_status shows onboarding not done (onboarding.status not_started or in_progress). Verifies the connection, reads the site and the free first AI check, settles niche, competitors and target pages, writes the workspace profile (brief, standing approvals, price policy), snippets, connects Search Console and Bing with a one-time link, optional AI visibility, agrees what the agent does on its own and what waits for the user, schedules the daily-link-routine on the user's platform, and marks each step done.
 metadata:
-  version: "3.4.1"
+  version: "3.4.2"
   updated: "2026-12-19"
 ---
 
@@ -20,7 +20,7 @@ For Slack, WhatsApp, X or another app the agent can already read, offer to sync 
 
 ## 1. Connect and verify
 
-1. Call `get_workspace_status`. No BacklinkGPT tools yet: connect first (`references/connect-clients.md`: Claude, ChatGPT, Claude Code, Codex, Gemini, Grok, Hermes, OpenClaw, headless).
+1. Call `get_workspace_status`. If the tools are unavailable, ask the user to connect first. See `references/connect-clients.md` for sign-in steps and its linked setup guide for other clients and headless access.
 2. `get_balance`: what metered calls are paid from. `list_senders`: connected mailboxes and LinkedIn accounts, and whether any needs a reconnect.
 3. Read the status back in three lines: site, balance, senders.
 4. The free first AI check: setup asked ChatGPT, Google AI Overviews, AI Mode and Gemini ten questions the site's buyers ask, on the house. `get_ai_visibility_overview` (`totals.namedShare`, `shareOfVoice`, `foundBrands`) and `list_ai_visibility_targets` show what came back. Lead with it: how often the answers named the site, which brands they named instead, and how many of the pages they cite could link to it. That is why link building matters here. No answers yet: it is still running (about 15 minutes after setup), mention it and move on.
@@ -89,7 +89,7 @@ Recommend the strongest model the platform offers, with extended thinking on. Ju
 
 ## 12. Schedule the routine
 
-Install the skills where the platform supports it and schedule three jobs on the user's own platform. Recipes per platform (Hermes cron, Claude Code scheduled tasks, Claude desktop, Codex automations, ChatGPT scheduled tasks, OpenClaw cron, plain cron with a headless CLI) and where each keeps skills: `references/scheduling.md`.
+Use the bundled skills or the workspace's `get_skill` tool. Leave installation and account connections to the user. Agree on the jobs, time zone, permitted actions and report destination before scheduling anything. Offer the three jobs below and enable only the ones the user explicitly approves. See `references/scheduling.md` for platform guidance.
 
 | Job | When | Runs |
 | --- | --- | --- |
@@ -97,13 +97,13 @@ Install the skills where the platform supports it and schedule three jobs on the
 | Reply check | Midday and afternoon on working days | `daily-link-routine`, replies only |
 | Weekly report | Monday morning | `link-building-report` |
 
-A scheduled run has no one to click consent: use an API key (owners and admins create one in the app under API keys) or a connector the platform keeps signed in. Store the key in the platform's secret store, never in a prompt or a repo.
+Keep the platform's permission prompts enabled. If a scheduled task needs an unavailable permission, leave the action pending for the user. Never request a secret in chat.
 
-Once the jobs are scheduled: `set_onboarding_step` `schedule` done, with where they run ("Hermes cron, weekdays 7:30"). The workspace can't see the user's platform, so only this mark closes the step.
+Only mark `schedule` done with `set_onboarding_step` after the user confirms the selected jobs are active. Record where they run and when.
 
 ## 13. First run with the user watching
 
-Run `daily-link-routine` once live. Show every draft, queue nothing until the user approves a batch, and turn each correction into the brief or a standing approval. Then turn the schedule on. For the first week, the daily report lists every message queued so the user can veto it.
+Run `daily-link-routine` once live. Show every draft, queue nothing until the user approves a batch, and turn each correction into the brief or a standing approval. Activate only the schedule the user approved. For the first week, the daily report lists every message queued so the user can veto it.
 
 ## Done when
 
@@ -117,4 +117,4 @@ Run `daily-link-routine` once live. Show every draft, queue nothing until the us
 - [ ] Search Console and Bing connected (`create_search_connect_link`), or the user chose not to (marked); AI visibility on or declined (marked)
 - [ ] What the agent does on its own agreed: standing approvals, daily limit and spend budget in the brief
 - [ ] Competitors with none to classify marked done; the competitors, target pages and profile steps otherwise read `state`
-- [ ] Skills installed or reachable with `get_skill`; three jobs scheduled and `schedule` marked; first batch reviewed by the user
+- [ ] Skills installed or reachable with `get_skill`; approved jobs active and `schedule` marked; first batch reviewed by the user

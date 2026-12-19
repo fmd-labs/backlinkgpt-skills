@@ -6,14 +6,7 @@ Connect Claude to your BacklinkGPT workspace to research link opportunities, rev
 
 In Claude on the web or desktop, open BacklinkGPT in the plugin directory and choose Connect. Sign in to BacklinkGPT and select the workspace you want Claude to access.
 
-To install directly in Claude Code, run these commands in your terminal.
-
-```bash
-claude plugin marketplace add https://github.com/fmd-labs/backlinkgpt-skills
-claude plugin install backlinkgpt@backlinkgpt-skills
-```
-
-Then run `/mcp` in Claude Code, choose BacklinkGPT and sign in. The plugin includes the remote server configuration. Adding the same URL manually is unnecessary.
+In Claude Code, use the [BacklinkGPT setup guide](https://backlinkgpt.com/docs/mcp-server) to choose your installation method. If you already have this plugin, open `/mcp`, choose BacklinkGPT and sign in. The plugin includes the remote server and all ten skills. Adding the same server twice can duplicate tools.
 
 ## Try it
 
