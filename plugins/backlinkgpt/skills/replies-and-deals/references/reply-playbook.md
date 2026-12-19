@@ -22,9 +22,9 @@ Pick the smallest set that fits.
 1. **Answer their questions** with facts from the thread and the workspace profile (`get_workspace_profile`) only.
 2. **Provide what they asked for** when you have it. Otherwise say it follows shortly. Never invent assets, stats or links.
 3. **Link details** when asked, or when the deal is agreed and that is all that is left: URL, one anchor, the section, a one or two sentence snippet in their style.
-3b. **A site worth $0** (no real audience, or the page does not show in Google) and they want a fee you never agreed: never accept it. If our earlier messages already offered to pay, make one low one-time offer of at most $50, justified by what comparable links cost. If we never offered, ask whether a free editorial mention works instead. Terms already agreed (an accepted price, an invoice for it, a live link) stand.
-4. **Below market, or a price we countered and they accepted**, with dofollow and duration confirmed: take the deal. Acknowledge the exact terms in one clause and hand over everything they need. Do not re-ask what they stated.
-5. **Fair price**: no counter at about $100 or less; above that one light counter about 15% lower, "at that number we have a deal". Held firm before: take it.
+3b. **A site worth $0**. Ask for a free mention or pass, even if an earlier message offered payment.
+4. **Below market or previously accepted counter.** Recheck the price limit, complete terms and approval before confirming the deal. Apply the billing disclosure rule separately.
+5. **Fair price.** At or below the limit, propose acceptance or a lower counter, subject to approval. If they hold firm above the limit, pass.
 6. **Above market**: counter at the counter number with one clause of reason. Trade something non-monetary where natural (permanent, dofollow, a ready snippet, a quick yes). Direct and warm, never apologetic.
 7. **Incomplete terms**: ask only for what is missing, from: price, dofollow or sponsored, permanent or for how long, placement and anchor, roughly what traffic the page gets. Skip anything already answered.
 8. **Declined**: thank them in one line, no pushback.
@@ -33,32 +33,24 @@ Pick the smallest set that fits.
 
 ## Counter math
 
-| Their quote vs walk-away (`prices-and-counters.md`) | Our opening number |
-| --- | --- |
-| More than 10% above the walk-away (high) | 40 to 50% of their ask, capped at the walk-away |
-| Up to 10% above the walk-away, ask about $100 or less | none: accept |
-| Up to 10% above the walk-away, ask above $100 | about 15% below their ask, once |
-| Under half the walk-away (low) | none: accept quickly |
-| Recurring fee | one-time price for a permanent link, compared against one year of their fee |
-| Link worth $0 | none (move 3b allows one token offer only if we already offered to pay) |
-
+Use the price limit in the parent `SKILL.md` and the single decision table in `prices-and-counters.md` section 3. Recheck the limit after rounding.
 Round to a clean number: nearest $5 under $100, nearest $10 above. Write it as one payment in their currency: "$120 one-time", "100 € einmalig".
 
 ## Example replies
 
 ### They quote a price above fair
 
-The page: ranks for 30 keywords, about 3k organic visits a month on the site (walk-away: $120). They wrote: "Our fee for a link insertion is $300. Dofollow, permanent."
+The seller asks $300 for a permanent dofollow insertion. The page walk-away is $140 and the workspace maximum is $150, so the limit is $140.
 
 ```text
 Hi Maya,
 
-Thanks, dofollow and permanent works for us. For an insertion in an existing article we usually pay around $130 one-time, which is what comparable links cost. If that works, I'll send the snippet for the "Billing" section.
+Thanks, a permanent insertion works for us. Would $120 one-time work? If so, I can send the snippet for the "Billing" section.
 
 Jane
 ```
 
-Opening at 43% of the ask. Never "our budget is", never their traffic.
+The counter is 40% of $300 and stays below the $140 limit. Keep the limit private.
 
 ### They want a monthly fee
 
@@ -67,12 +59,12 @@ They wrote: "Sponsored listings are $80 per month."
 ```text
 Hi Maya,
 
-Thanks for the details. A monthly listing isn't something we'd pay for, but a permanent dofollow entry in the list for $120 one-time would work for us. Is that possible?
+Thanks for sharing the rates. We'll pass on this listing.
 
 Jane
 ```
 
-One payment, a permanent link, no policy talk ("we only...", "our policy is").
+Pass. The default policy excludes sponsored listings and $960 per year exceeds four times the $140 limit.
 
 ### Terms incomplete
 
@@ -119,7 +111,7 @@ Once it's live, send me the URL and the invoice, and the payment follows.
 Jane
 ```
 
-Then `update_deal` with the terms and `stage` agreed, and a reminder for the placement check. "The payment follows" names no date. Add the invoice details from `get_workspace_profile` in the same message, so a yes needs no second round.
+Record approved terms with `update_deal` and set a placement reminder. Apply the billing disclosure rule in the parent `SKILL.md` before including any billing fields.
 
 ### Invoice before the link is live (small site)
 

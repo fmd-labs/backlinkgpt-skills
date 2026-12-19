@@ -1,9 +1,9 @@
 ---
 name: daily-link-routine
-description: The daily link-building run for an agent working on a schedule or on request. Use at the start of every scheduled BacklinkGPT run, or when the user says "run my link building", "do today's outreach", "check replies", "what needs me today". Health check, the user's answers to the last report, replies first, due agent follow-ups, the review queue, deals and reminders, new pitches within the daily limit and spend budget (found, judged and written by the agent), link verification, then one report in the approval-by-number format. Keeps all state in BacklinkGPT (agent state, reminders, notes, tags, deals), so it runs anywhere without a disk.
+description: Run the daily BacklinkGPT link-building routine only on an explicitly configured BacklinkGPT schedule or a request to run link-building outreach for this workspace. Generic requests to check replies or tasks do not qualify. Review replies, due follow-ups, deals, new pitches and link verification within approved limits, then report items requiring approval.
 metadata:
-  version: "3.2.0"
-  updated: "2026-12-18"
+  version: "3.2.7"
+  updated: "2026-12-20"
 ---
 
 # Daily link routine
@@ -20,7 +20,10 @@ Check `list_message_threads` for newly synced publisher discussions. Use `list_m
 
 1. `get_workspace_status`, `list_senders`, `get_balance`. Note the senders' state and today's usage, the balance.
 2. `get_workspace_profile`: the brief, standing approvals and price policy. This is the approval for everything the run does on its own.
-3. Claim the run: `set_agent_state` namespace `routine`, key `run:<YYYY-MM-DD>:<mode>`, `expectedVersion: 0`. Refused: another run already holds today's slot, so do nothing and output exactly `[SILENT]`. A run the user started by hand in a chat skips this.
+3. Claim a scheduled run before acting. A manual chat run skips this claim.
+   - Use the original scheduled occurrence in the approved time zone if the scheduler supplies it, including on retries. Otherwise use the fixed days, HHmm and zone from the prompt. Fall back to a saved schedule only if the scheduler supplies the running job's ID or unique name, the job matches this workspace and mode, and its schedule has exactly one time. Never infer the job from a list of schedules. Without an original date, use today only on an approved local day at or after that time when the run is known to belong to today. Never use the actual start minute or guess between slots. A 12:00 job starting at 12:07 and retrying at 12:25 claims `replies:1200` both times.
+   - If the slot is missing, contains unfilled placeholders, conflicts with the schedule or is ambiguous, take no action and report one blocker: "Check the job schedule. Use one job per time and add Scheduled slot: <days> at <HHmm> in <zone> to each prompt. See https://backlinkgpt.com/docs/routines#the-prompts for examples."
+   - Before every scheduled claim, check the legacy `run:<YYYY-MM-DD>:<mode>` key in `routine` with `get_agent_state`. If it exists, skip that mode for that date to avoid repeating work. If the read fails, hold the run and report the error. Only when the key is absent, claim `run:<YYYY-MM-DD>:<mode>:<HHmm>` with `set_agent_state` in `routine`, `expectedVersion: 0`. On a version conflict another run owns the slot. For either skip, output exactly `[SILENT]`.
 4. `get_agent_state` namespace `routine`: `cursor` (for `list_events`), `needs-you` (the open items of the last report), `next-up` (what the last run left). State keys: `references/state.md`.
 5. Stop and report a blocker (one line, what the user must do) when:
    - the tools need a sign-in again: never complete a consent yourself or switch workspace
@@ -78,7 +81,7 @@ Every date the run creates becomes a reminder (`create_reminder` on the engageme
 
 One report per run, in the format of `references/approval-by-number.md`: what needs the user first, numbered, each with full page metrics and the full draft; then what was done; then the numbers. Write the numbered items to agent state (`needs-you`), with ids, so the user's answer can be executed by any later run. Nothing needs the user and nothing broke: output exactly `[SILENT]`.
 
-Spend: report what the run cost (`get_balance` before and after, or the quotes you confirmed) against the budget in the brief.
+Before returning a report or staying silent, finish the run key you claimed with `set_agent_state` and the version you read. Set `status: done` and record `spend` in USD from confirmed charges for completed calls. Record zero for no charges and null for uncertain cost. Report this amount against the approved budget. A balance change alone cannot identify this run's costs.
 
 ## Never on your own
 

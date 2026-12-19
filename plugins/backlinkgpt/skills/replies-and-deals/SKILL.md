@@ -1,9 +1,9 @@
 ---
 name: replies-and-deals
-description: Answer replies to link outreach and take each deal to a verified live link. Use when the user asks to check replies, answer a publisher, handle a price, rate card, sponsored or guest post offer, counter, invoice or payment question, chase a link that is not live, or as the reply step of the daily routine. A they-say, you-do table, ask their price first, walk away by the page's traffic from the workspace's price policy, never pay for nofollow, sponsored or rented links unless the policy says so, evaluate link sellers instead of declining them, deals kept with update_deal (terms and stage) and list_deals, invoices checked against the billing details in get_workspace_profile, reminders for every promised date. BacklinkGPT never drafts replies, so every answer is the agent's.
+description: Handle BacklinkGPT link outreach replies and placement deals only for a specific link-building request or the reply step of an authorized BacklinkGPT routine. Check publisher quotes against hard price limits, track deals and verify invoices. Sharing any billing details requires explicit approval for the recipient and fields.
 metadata:
-  version: "3.2.1"
-  updated: "2026-12-19"
+  version: "3.2.6"
+  updated: "2026-12-20"
 ---
 
 # Replies and deals
@@ -40,7 +40,7 @@ For Slack, WhatsApp, X, cross-channel deals or importing message history, read [
 | Open to paid, no price | Ask their price (section 5) |
 | A price, rate card, sponsored or guest post offer | Section 5: evaluate, never a reflex decline |
 | Wants product access or a commission deal instead | Numbered item; never promise access. A commission link is not the link: still ask for a followed one |
-| Agreed terms | Confirm the exact terms in one clause, hand over everything they need with the invoice details, `update_deal` with the terms and `stage` agreed, reminder for the placement |
+| Agreed terms | Confirm the terms, record them with `update_deal` and set a placement reminder. Share billing details only with separate approval. |
 | Invoice or payment details | `references/invoices.md` |
 | "It's live" | Verify with `link-integrity` before anything is recorded or paid |
 | "We'll get back to you", "forwarded it" | Nothing unless they asked something; `create_reminder` 5 days out (or their date) for one nudge |
@@ -60,12 +60,16 @@ Full rules, counter math, the seller and AI-citation reads and scripts: `referen
 1. **Ask their price first.** Never name a number before they do (with `askTheirPriceFirst` on, which is the default). A low opening number marks you as a buyer who isn't serious; their number is the anchor you counter from. When they explicitly ask for your budget, answer with a number (never bounce the question back): low, with one factual reason.
 2. **Walk away by the page.** The walk-away comes from the price policy's `walkAwayTiers` (by the organic visits of the exact page), capped by `maxPerLink`; without tiers, BacklinkGPT's `fairPriceTiers`. It is the most you accept, never the opening offer. An invisible page (no keyword, no visit, no citation) is worth no money.
 3. **Never pay for** what the policy's `neverPayFor` lists (by default nofollow, sponsored, ugc, rented and expiring links). One payment for a permanent followed link; answer a monthly fee with a one-time price, or pass.
-4. **Evaluate sellers.** A rate card is not a decline. Score the exact page (visibility, AI citations, indexed, followed outbound links); counter or recommend a pass. A page cited on the brand's weak AI prompts can justify more (up to about 3 times its tier) and, if the policy allows it, a sponsored label; never tell them why.
+4. **Evaluate sellers.** Check visibility and citations for the exact page. These signals can help prioritize a placement within the cap. They never increase the cap.
 5. **Terms complete** only when their own messages confirm the price (one-time), the link type (followed, or the label the policy accepts), the duration (permanent or a stated term), and the exact page and position. Before that, ask only for what is missing, and say yes to nothing.
 6. **No money ever** for universities, schools, libraries, hospitals, government bodies, charities, or ask-first competitors (`seed_only`: trade only).
 7. Every amount in a reply is their quote, your counter, or a number both sides named. Never say a price was agreed that they didn't accept, never say when a payment happens, never quote their DR or traffic back to them (one exception: numbers that push a price down, in a counter the user approved).
 
-Price replies are always numbered items unless a standing approval covers exactly that case (for example "accept quotes at or below the walk-away tier for visible pages").
+**Price limit.** Use the lower of the page walk-away and the workspace maximum. After currency conversion and rounding, no counter, acceptance or offer may exceed this limit. If either cap is zero, ask for a free mention or pass, even after earlier offers. If the cap or exchange rate is uncertain, ask before quoting. Apply this rule to every example and standing approval. Keep the limit private.
+
+**Billing disclosure.** Before sharing billing details externally, show the user the recipient, exact fields and values, and explain that the publisher will receive them. Require separate approval for that disclosure even with standing outreach approval. Omit unapproved details and hold any correction that needs them. In routines use the numbered disclosure in `daily-link-routine/references/approval-by-number.md`.
+
+Price replies are always numbered items unless a standing approval covers exactly that case (for example "accept quotes within the price limit for visible pages").
 
 ## 6. Deals
 

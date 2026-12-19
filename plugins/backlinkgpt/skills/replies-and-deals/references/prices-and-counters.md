@@ -17,7 +17,7 @@ In this order:
    - Guest post (a new article): x 1.5, judged on the domain. Expiring (12 or 36 months): x 0.4. "At least 24 months" counts as permanent.
 3. **Round**: to $5 under $100, to $10 above. In their currency.
 
-The walk-away is private. It is the most you accept, never your opening number.
+Apply the price limit in the parent `SKILL.md` to every move below, including examples.
 
 ## 2. Who names the first number
 
@@ -28,19 +28,17 @@ The walk-away is private. It is the most you accept, never your opening number.
 
 ## 3. Judge the quote
 
-Convert to USD roughly. A recurring fee counts as one year of it.
+For different currencies, use a dated central bank rate from an available web lookup or a user-confirmed rate. Show the source and date privately with the item. If uncertain, ask before quoting. For recurring fees compare one year of fees and propose only a one-time permanent placement or pass. A zero limit always means a free mention or pass. For a positive limit use this table, subject to approval and complete terms.
 
-| Their quote vs walk-away | Your move |
+| Quote relative to the limit | Proposed move |
 | --- | --- |
-| More than 10% above | Counter at 40 to 50% of their ask, never above the walk-away |
-| Within 10%, ask about $100 or less | Take it as quoted |
-| Within 10%, ask above $100 | One light counter about 15% below, "at that number we have a deal" |
-| Half the walk-away or less | Take it quickly |
-| Page worth $0 | No counter. If our earlier messages already offered to pay, one token offer of at most $50; otherwise ask whether a free mention works |
-| Recurring fee | A one-time price for a permanent link, or pass |
-| Far above (4x or more) | Recommend a pass, unless the AI-citation read (section 4) says the page is worth more |
+| At least 4 times the limit | Pass |
+| Above 110% but below 4 times the limit | Propose 40 to 50% of the quote. If that reaches the limit, counter below the limit or pass |
+| Above 100% through 110% | Counter below the limit or pass |
+| Above 50% through 100% | Consider accepting or counter below the quote |
+| At most 50% | Recommend accepting promptly |
 
-Across rounds: never open below your own last number; concede in shrinking steps, never twice in a row without gaining something (permanent instead of 12 months, followed, a better position, a fast yes); a fair price they hold firm on, take; above the walk-away, state the number that works and leave the call to the user. Several options: the cheapest that still gets a followed link (free mention, then swap if allowed, then paid). A repeat seller gets a lower price, never a higher one.
+Choose the cheapest eligible option first, starting with a free mention, then an allowed swap, then a paid placement. Seek a lower price from a repeat seller and never exceed the previous comparable deal. Within one negotiation never undercut your own last offer. If that offer exceeds the current limit, stop and ask the user. Concede in shrinking steps only for better terms. If the seller holds firm, accept only within the limit and with approval. Otherwise pass.
 
 ## 4. Pages valued for AI citations
 
@@ -48,11 +46,11 @@ Needed before any price, counter or decline on a page whose value is mainly that
 
 1. Score the **exact URL** that would hold the entry, not the domain (`list_ai_visibility_citations`, `list_ai_visibility_answers` filtered to its prompts). A seller's other pages, or a sister site of the same network, often carry the citations: check them, and buy the one cited on the brand's gap prompts, not the one pitched first.
 2. Per prompt that cites the page: citations, engines, first and last date, and the brand's named share on that prompt over 28 days per engine (engines that answer without web search excluded).
-3. Verdict: cited on prompts where the brand is weak (named in 20% of answers or fewer) and cited in the last 7 days: worth up to about 3 times its tier. Cited only on prompts the brand already wins (named 40%+): its tier, no more. Cited by one engine only, last cited over a week ago, or first cited days ago: say it plainly; a "lifetime" offer on a page cited for days is a bet.
+3. Prioritize recent citations on prompts where the brand is weak. Keep every quote within the original page and workspace limits.
 4. Position is part of the price: AI answers quote the first entries and the opening line of each entry. Ask for a top-5 spot, or a numbered entry rather than an intro sentence; pay a little more for it when the price difference is small. A bottom slot on a list of 30+ is worth little.
 5. Link type: AI reads the entry's text, not its rel. For a page bought for search value, ask for a "permanent followed link". For a page bought only for AI citations, don't name a rel: ask for "a normal entry with a link, like the other entries", and a guaranteed term. Accept a sponsored label only if the policy's `neverPayFor` doesn't list `sponsored`.
 
-The read sets your private ceiling and never goes into the email. Show the user a table (prompt, citations, engines, last cited, named share), a verdict and the most it justifies.
+Use the citation analysis to prioritize options within the limit. Show the user the prompts, citations, engines, dates and named share. Keep this analysis private.
 
 ## 5. The counter that works
 
@@ -61,7 +59,7 @@ For a counter below their number:
 1. A thanks line.
 2. One or two facts that push the price down, checked today and verifiable by them: the page's weak search numbers, citations that faded ("cited often in October, about once in the last two weeks"), a nofollow or sponsored label. Only facts that lower the price; strong numbers stay out.
 3. "So $X is more than it's worth to us right now. We can do $Y one-time for <exact scope>, linking to <target>."
-4. The invoice details and "once it's live, please send the invoice and we're happy to pay".
+4. Request an invoice after verification. Apply the billing disclosure rule in the parent `SKILL.md` before including any billing fields.
 5. A plain walk-away line: "If not, no problem, and thanks anyway."
 
 Other shapes: a cheap short term now with a top-up in writing ("$X for 6 months; if it works, $Y more and it stays permanently"); a numbered list position with "could you confirm the position and the term before we go ahead?" (count the list's entries first).
@@ -93,28 +91,28 @@ Check line by line; any hit, rewrite and check again.
 
 ## 8. Risk
 
-Paying for followed links is against Google's spam policies, which ask that paid links carry `rel="sponsored"`. The user carries that risk, and a price policy with `maxPerLink` 0 exists for users who don't want it. Keep it low: real editorial pages with a real audience, brand anchors, no link farms, networks or sitewide links, paid links a small share of all links won. Don't lecture a user who has decided; state the risk once at setup.
+Google treats paying for followed links as link spam. Explain the ranking risk at setup or when a price first comes up. The default policy excludes sponsored placements. To avoid the risk, the user can set `maxPerLink` to zero or explicitly allow sponsored placements by removing `sponsored` from `neverPayFor` and requiring `rel="sponsored"` for paid links. Never change the policy yourself.
 
 ## Scripts
 
 These show the moves, not the words: write in the sender's voice.
 
-Their quote is high:
+Their quote is $300 and the limit is $140.
 
 ```text
 Hi Maya,
 
-Thanks, a permanent followed link works for us. For an insertion like this we usually pay around $130 one-time, which is what comparable links cost. If that works, I'll send the snippet for the "Billing" section.
+Thanks, a permanent link works for us. Would $120 one-time work? If so, I can send the snippet for the "Billing" section.
 
 Jane
 ```
 
-Monthly fee:
+Monthly fee of $80 with a $140 limit. Pass because $960 per year exceeds four times the limit.
 
 ```text
 Hi Maya,
 
-Thanks for the details. A monthly listing isn't something we'd pay for, but a permanent entry for $120 one-time would work. Is that possible?
+Thanks for sharing the rates. We'll pass on this listing.
 
 Jane
 ```

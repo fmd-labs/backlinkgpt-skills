@@ -59,7 +59,7 @@ Past no's and parked pages against fresh data:
 
 | History | Verdict |
 | --- | --- |
-| They named a price and the thread closed | Reopen in the same thread with a concrete offer at the walk-away tier, if the page is visible |
+| They named a price and the thread closed | For a visible page, propose reopening the thread under the counter and approval rules in `replies-and-deals`. Never open at the limit |
 | We won a link on one of their pages, and AI now cites a different page of theirs | Ask in the won thread: the cheapest win |
 | Contact left, or a team inbox never answered | A new named contact or channel |
 | Three touches, no reply | Stays a no, unless it is now a top gap page: one last try to a different person |

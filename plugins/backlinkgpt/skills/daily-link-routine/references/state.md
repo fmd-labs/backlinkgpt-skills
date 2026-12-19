@@ -19,14 +19,26 @@ Never keep in agent state what one of the other tools holds: two copies drift.
 
 | Key | Value |
 | --- | --- |
-| `run:<YYYY-MM-DD>:<mode>` | `{ "startedAt": "...", "status": "running" or "done", "spend": 1.84 }`. Written with `expectedVersion: 0`: the write that succeeds owns the run, a refused one means another run already has it |
+| `run:<YYYY-MM-DD>:<mode>:<HHmm>` | `{ "startedAt": "...", "status": "done", "spend": 1.84 }`. Claim each scheduled local time as `running` with `expectedVersion: 0`: the write that succeeds owns the run, a refused one means another run already has it |
 | `cursor` | the `list_events` cursor of the last run |
-| `needs-you` | `{ "reportDate": "...", "items": [{ "n": "LB1", "kind": "reply", "site": "...", "contact": "...", "engagementId": "...", "conversationId": "...", "attemptId": null, "proposedAction": "...", "draft": { "subject": "...", "body": "..." }, "status": "open" }] }` |
+| `needs-you` | `{ "reportDate": "...", "items": [{ "n": "LB1", "reportDate": "...", "kind": "reply", "site": "...", "contact": "...", "engagementId": "...", "conversationId": "...", "attemptId": null, "proposedAction": "...", "draft": { "subject": "...", "body": "..." }, "status": "open" }] }` |
 | `next-up` | a short list of what the next run must do first |
-| `sources` | per sourcing channel, the last 30 days: contacted, replied, won, spend. The weekly report updates it and sourcing follows it |
 | `verdicts` | park and close decisions with one-line reasons ("parked: only swaps with DR 60+"), so later runs don't argue them again |
 
-Always write with the `version` you read (`expectedVersion`), so two runs never overwrite each other. A refused write means someone changed it meanwhile: read again, merge, write again. One value holds at most 64 KB; split big lists by month (`sources:2026-12`). `list_agent_state_keys` shows the keys, `delete_agent_state` removes one.
+Always write with the version you read (`expectedVersion`). If a write conflicts, read again, merge and retry. Each value holds at most 64 KB. Split large lists by month (for example `verdicts:2026-12`). Inspect keys with `list_agent_state_keys` and remove one with `delete_agent_state`.
+
+For sourcing, use the rationale tags described in `find-link-targets`. The `manual` total in `get_source_report` combines several methods. Ignore legacy source totals in agent state.
+
+For a reply containing billing data, store both items together under `needs-you`. Keep the actual draft in the reply and the linked disclosure snapshot immutable for that revision. For example:
+
+```json
+{ "reportDate": "2026-12-20", "items": [
+  { "n": "LB3", "reportDate": "2026-12-18", "kind": "reply", "conversationId": "example", "recipient": "editor@example.org", "draft": { "subject": "Invoice correction", "body": "Please bill Example Ltd." }, "disclosure": "LB4", "status": "open" },
+  { "n": "LB4", "reportDate": "2026-12-18", "kind": "billing_disclosure", "for": "LB3", "recipient": "editor@example.org", "fields": { "company": "Example Ltd" }, "status": "open" }
+] }
+```
+
+Persist each approval independently as `approved`. Keep pending pairs together across runs with their original report date and numbers. The outer date is the latest report date. Skip carried numbers when numbering new items. Replacing either item invalidates both approvals. Follow `approval-by-number.md` before sending.
 
 ## What is true
 

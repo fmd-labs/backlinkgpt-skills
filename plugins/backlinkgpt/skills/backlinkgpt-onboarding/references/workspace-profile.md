@@ -51,10 +51,10 @@ Each is one sentence in the user's words, plus a scope. Good ones are narrow and
 - `outreach`: "New first pitches that pass every check go out without asking, up to the daily limit."
 - `outreach`: "Follow-up bumps and last touches on our own sequences go out without asking."
 - `replies`: "Answer link-detail requests (URL, anchor, snippet) on agreed deals without asking."
-- `deals`: "Accept a quote at or below the walk-away tier for a visible page."
+- `deals`: "Accept a quote within the lower of the page walk-away and workspace maximum for a visible page."
 - `swaps`: "Swaps from a section of a blog guide are fine; never from product or course pages."
 
-A standing approval never covers paying money (paying is always the user's own action), a new money commitment above the walk-away, or anything the brief says needs a yes. Read them back to the user after writing them.
+A standing approval never covers paying money (paying is always the user's own action), sharing billing details, a commitment above the price limit, or anything the brief says needs a yes. Read them back to the user after writing them.
 
 ## Snippets
 

@@ -2,8 +2,8 @@
 name: backlinkgpt-onboarding
 description: Set up BacklinkGPT so an agent can run link building for a site, end to end, and schedule the daily routine. Use when the user says "set me up", "connect BacklinkGPT", "start link building for my site", "get BacklinkGPT working in Claude, ChatGPT, Codex, Hermes or OpenClaw", or when get_workspace_status shows onboarding not done (onboarding.status not_started or in_progress). Verifies the connection, reads the site and the free first AI check, settles niche, competitors and target pages, writes the workspace profile (brief, standing approvals, price policy), snippets, connects Search Console and Bing with a one-time link, optional AI visibility, agrees what the agent does on its own and what waits for the user, schedules the daily-link-routine on the user's platform, and marks each step done.
 metadata:
-  version: "3.4.2"
-  updated: "2026-12-19"
+  version: "3.4.6"
+  updated: "2026-12-20"
 ---
 
 # BacklinkGPT onboarding
@@ -89,7 +89,7 @@ Recommend the strongest model the platform offers, with extended thinking on. Ju
 
 ## 12. Schedule the routine
 
-Use the bundled skills or the workspace's `get_skill` tool. Leave installation and account connections to the user. Agree on the jobs, time zone, permitted actions and report destination before scheduling anything. Offer the three jobs below and enable only the ones the user explicitly approves. See `references/scheduling.md` for platform guidance.
+Use the bundled skills or the workspace's `get_skill` tool. Leave installation and account connections to the user. Agree on the jobs, time zone, permitted actions and private report destination before scheduling anything. Offer the three jobs below and enable only the ones the user explicitly approves. See `references/scheduling.md` for platform guidance.
 
 | Job | When | Runs |
 | --- | --- | --- |

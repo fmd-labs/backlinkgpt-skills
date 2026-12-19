@@ -2,8 +2,8 @@
 name: judge-link-targets
 description: Decide whether a prospect page is worth a link pitch, what to ask for, and who to contact. Use after sourcing, when the user asks "is this a good link target", "review these prospects", "is this link seller worth it", "who should I email at this site", or in the daily routine before writing pitches. Judges the page, not the domain (the visibility rule, AI citations and their persistence, code gates, spam, language, duplicates, value times win odds), with read_page, get_site_metrics and list_site_keywords or your own data, records keep or drop with create_prospect and batch_set_prospect_verdicts, and picks and verifies one contact with find_contacts and verify_emails. BacklinkGPT never judges on its own, so every verdict is the agent's.
 metadata:
-  version: "3.2.0"
-  updated: "2026-12-18"
+  version: "3.2.1"
+  updated: "2026-12-20"
 ---
 
 # Judge link targets
@@ -46,11 +46,11 @@ A page that sells placements, or a reply with a rate card, is judged like any ot
 
 ## Record
 
-- **keep**: `create_prospect` with the URL and a rationale (free) for a page you researched yourself; `batch_set_prospect_verdicts` with `keep` for a page already in the ledger (one BacklinkGPT read for you, or one judged before). Either overrides an earlier verdict.
+- **keep**: Use `create_prospect` with the exact URL and tagged rationale for new and existing pages. It replaces the prior verdict and rationale for free. Preserve relevant evidence and confirm registration. Do not rewrite existing keeps just to add tags.
 - **drop**: `batch_set_prospect_verdicts` with `drop` for a page already in memory; a new page you drop needs no record.
 - **evaluate**: no verdict yet; the page becomes a numbered item with the one question the user must answer. Pages parked for a person: `list_parked_prospects`, settle with `review_prospect` after the user decides.
 
-The rationale carries the ask, the best target page, the source, and one to three notes the writer can quote: `List "12 Best Time Tracking Apps (2025)", 12 numbered entries, Toggl Track to Clockify. Ranks for 40 keywords; cited on 5 of 9 days.`
+Start the rationale with the known source tag from `find-link-targets`. Leave unknown sources unattributed. Include the ask, target page and supporting facts. Example: `serp "best time tracking apps" #7. Suggest adding our time tracker as entry 13 linking to /time-tracker. List "12 Best Time Tracking Apps (2025)", 12 numbered entries, Toggl Track to Clockify. Ranks for 40 keywords; cited on 5 of 9 days.`
 
 ## Contact (keeps only)
 

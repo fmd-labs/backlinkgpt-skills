@@ -1,9 +1,9 @@
 ---
 name: link-building-report
-description: Write a weekly or monthly link-building report from BacklinkGPT data. Use when the user asks "how is link building going", "weekly report", "what did we win", "what did we spend", "did our links help rankings or AI answers", "reply rate this month", or as the Monday job of the routine. Pulls get_outreach_kpis, list_backlinks, list_deals, get_authority_growth, get_source_report, Search Console and Bing (list_search_console_link_impacts), AI visibility (get_ai_visibility_overview, list_ai_visibility_link_impacts), then compares sources and sets next week's plan.
+description: Prepare a read-only report only for an explicit BacklinkGPT link-building report request or a scheduled BacklinkGPT link-building report. Compare backlinks, outreach, deal costs, search performance and AI visibility. Recommend a source mix without changing workspace state or budgets.
 metadata:
-  version: "3.1.0"
-  updated: "2026-12-18"
+  version: "3.1.5"
+  updated: "2026-12-20"
 ---
 
 # Link-building report
@@ -16,19 +16,18 @@ Default window: the last 7 days against the 7 before. Monthly: the last 28 days 
 
 Reading your own data is free.
 
-- `get_workspace_status`: the prospect pool and links won. `get_balance`: what the period's metered calls cost.
+- `get_workspace_status`: the prospect pool and links won. `get_balance`: current balance only. For scheduled routine spend, page through `list_agent_state_keys` with `namespace: "routine"` and `prefix: "run:"`. Read each distinct in-window `run:<YYYY-MM-DD>:<mode>:<HHmm>` key for every scheduled slot. Include legacy `run:<YYYY-MM-DD>:<mode>` records only for nonoverlapping runs. Read values with `get_agent_state` in that namespace. Sum numeric USD `spend` from completed runs only. If coverage is uncertain, a scheduled run is missing, unfinished or lacks a known charge, report "unmeasured". This excludes manual activity and other workspace spending.
 - `get_outreach_kpis` twice, once per window: messages sent, prospects contacted, replies, reply rate, bounces, engagements started, links won. LinkedIn adds invites sent and accepted; quote the accept rate as given.
 - `list_backlinks` with `view: "won"` and `sinceDays`: links won in the window; with `view: "won"` alone, every won link for the totals (DR, followed share, target page, price where recorded). Without a view it is the whole backlink profile, links the crawler found included.
 - `get_authority_growth`: domain rating, referring domains and organic traffic over the window, with the days won links went live.
-- `check_backlink` on links won in the window and on links not checked in the last 30 days. Report each as live, lost, or unreachable. Unreachable means the page could not be read (blocked); it is not a lost link.
-- `get_source_report`: per sourcing channel, the prospects kept, contacted, replied and won. Its channels are coarser than the sources you note in each rationale, so the source split below comes from your rationales and agent state.
+- Use the latest stored verification from `list_backlinks`. Mark missing or stale checks as unverified. Never run metered checks or infer a lost link from an unreachable page.
+- Read `get_source_report` with `days: 30` for context only. Compare tagged prospects in section 3.
 - `list_inbox_items` with the `inbox` view: anything still unanswered, with how long it has waited.
 - `list_deals`: every deal and its stage (negotiating, agreed, invoice received, paid, awaiting placement, live), with the agreed and paid amounts. Spend comes from here, never from summing stored backlink costs (they can be empty or placeholders). `unpaidOnly` and `placementPending` give what is owed each way.
 - With a sender connected: `list_engagements` for live sequences, and `get_outreach_history` for what went out.
 - Search Console and Bing, from the tools below (or an export the user shares when they aren't connected). Without either, leave the Search section out and say why.
 - The Search Console and Bing tools (free). Only the site as a whole compares two windows: `get_search_console_overview` and `get_bing_overview` with `days` set to the window return it and the window before (the default window ends on the last day Search Console has finalized, `finalThrough`, or on Bing's newest stored day, since both run a few days behind; a Search Console site without recent impressions reads zeros, not an old busy period, and when the Bing overview has a `note`, pass it on: Bing has reported nothing for weeks). Pages come as their current numbers only: `list_search_console_pages` with `pageUrl` per target page (the stored last 28 days) and `list_bing_pages`. `list_search_console_queries` and `list_bing_queries` are the site's queries, not split by page: never present them as a target page's queries or a page's trend. The one per-page before and after is `list_search_console_link_impacts`, for what each won link did to its target page. Quote its `reading` as given: `measured` and `baseline_clipped` (a shorter baseline that won't fill in) are settled, `partial` will still move, and `low_volume`, `not_enough_data`, `no_search_data`, `before_history`, `not_tracked` and `too_early` are not results. Not connected: they say so in `connection.message` or `note`; pass it on.
 - AI visibility, when set up: `get_ai_visibility_overview` for both windows (share of answers naming the brand, per engine, competitors' share), and `list_ai_visibility_link_impacts` for what won links did to the answers citing their pages. Quote its `reading` as given; `too_early` and `low_volume` are not results. Answers without a live web search are reported apart.
-- Agent state (`get_agent_state`, namespace `routine`, key `sources`): which source each contacted prospect came from, and spend per source.
 
 ## 2. Read the numbers honestly
 
@@ -39,14 +38,18 @@ Reading your own data is free.
 
 ## 3. Compare sources
 
-Group the prospects contacted in the last 30 days by their source (`ai_citation`, `competitor_intersection`, `serp`, `resource_search`, `unlinked_mention`, `nofollow_upgrade`, `search_console`, `user`). For each: contacted, replied, won, spend. The source with the most replies and wins per dollar spent gets more of next week's budget; a source with 20+ contacts and no replies gets less. Write the new mix back with `set_agent_state` (key `sources`).
+Use `get_source_report` for context only. The stored source can group several methods or predate an agent's verdict.
+
+1. Start with distinct `prospectUrl` values from `list_engagements` with a sent touch in the last 30 days. Look up only those pages using `list_prospects` with `query` set to the URL (use the domain for URLs over 120 characters and page to an exact URL match). Skip missing URLs and report coverage gaps. Group by recognized leading rationale tags from `find-link-targets` across all stored sources (for example `serp`, `competitor_intersection` or `search_console`). Show missing or ambiguous tags as unattributed by stored source, separate from rankings. Never infer a tag from source type alone.
+2. Reuse those engagements and use engagement or conversation IDs for `list_deals`. Count distinct prospects contacted in the last 30 days, those with subsequent replies and those with verified wins in that window. Use dated histories and won backlinks to confirm outcomes. A paid deal alone does not establish a win. Do not guess from a domain match or double-count multiple contacts.
+3. Flag tags with 20 or more contacts and no replies. Do not rank incomplete samples or tags with fewer than 10 contacts. Report cost per win only with attributable spend and actual wins. Mark unknowns unmeasured. Recommend changes without updating allocations.
 
 ## 4. Write the report
 
 ```markdown
 # Link building, <site>: week of <date>
 
-**Won**: <n> links (<n> followed), <n> live in total. **Replies**: <n> (<rate>% of <n> contacted, <up/down> from <rate>%). **Spent**: <links paid> on links, <metered> on data.
+**Won**: <n> links (<n> followed), <n> live in total. **Replies**: <n> (<rate>% of <n> contacted, <up/down> from <rate>%). **Spent**: <links paid> on links, <USD or unmeasured> on scheduled routine data.
 
 ## Wins
 | Page | DR | Site/mo | Page/mo | AI citations | Target page | Followed | How (paid, swap, earned) | Price |
@@ -81,4 +84,4 @@ Keep it under a page. Leave a section out when it has nothing in it. Numbers as 
 
 ## 5. Deliver
 
-In the chat, or by email to the user through their mail connector (only to the user, never to a third party). In a routine, the report is the run's summary. Save the source mix and the report date in agent state.
+Return the report in the current private chat by default. For scheduled reports, use only the private destination the user explicitly approved for that job (chat, Slack DM, Telegram DM or email to the user). If the recipient or permission is unclear, hold delivery and ask. Never send to third parties or shared channels. Leave agent state, report dates and budgets unchanged.

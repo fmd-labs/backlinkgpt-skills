@@ -2,8 +2,8 @@
 name: find-link-targets
 description: Find real pages that could link to the user's site and save them to BacklinkGPT's prospect memory. Use for "find link opportunities", "find backlink targets", "who links to my competitors but not me", "which pages do AI answers cite for my category", "find best X lists to get on", or as the sourcing step of the daily routine. Covers pages AI answers cite (list_ai_visibility_targets, or create_ai_overview_check for Google's AI Overviews), competitor link gaps (find_link_intersection, list_site_backlinks, list_site_top_pages), roundups and alternatives pages (research_keywords to pick the queries, search_serp), Search Console queries near page 1, unlinked mentions and nofollow upgrades, dedupe, and saving with create_prospect or import_prospects. Works with the user's own SEO data when the workspace runs no metered tools. BacklinkGPT never hunts on its own, so the pages come from the agent.
 metadata:
-  version: "3.2.0"
-  updated: "2026-12-18"
+  version: "3.2.4"
+  updated: "2026-12-20"
 ---
 
 # Find link targets
@@ -15,7 +15,7 @@ Goal: a short list of real pages, each with an editor who could add one entry or
 ## Before you start
 
 1. `get_workspace_profile` (spend budget, markets, never-contact notes), `list_target_pages`, `list_competitors`, `list_exclusions`.
-2. `get_agent_state` namespace `routine`, key `sources`: which sources produced replies and wins lately. Spend follows the winners; keep about 10% for the others.
+2. Start with prospects contacted in the last 30 days from `list_engagements`. Look up only those exact pages in `list_prospects` across all source types and compare their leading rationale tags and verified wins as in `link-building-report` section 3. Use `get_source_report` for context only. A competitor scan can retain `competitor_backlink` even after a keep. Group untagged rows by their stored source as unattributed and exclude them from rankings. Favor tags with wins and strong reply rates within budget only with at least 10 distinct contacted prospects per tag and complete attribution. Otherwise use the order below.
 3. Metered tools quote first; confirm with `confirm: true` while the quote fits the run's budget. Stop when it is spent.
 
 ## Sources, best first
@@ -47,9 +47,9 @@ For every candidate, before any paid read:
 Every verdict is yours:
 
 - **Judged yourself**: run `judge-link-targets` and save keeps with `create_prospect` (free, your verdict is final). A drop needs no record unless the page is already in memory (`batch_set_prospect_verdicts`).
-- **Read by BacklinkGPT first**: `import_prospects` (metered, per new page) or `research_prospect` (one page or domain, metered) reads each URL into the ledger and stores its facts, and `scan_competitor_gap` (metered) does the same for the top pages of a competitor gap. These three are refused on a workspace that pays per call: there, read with `read_page` and save with `create_prospect`. A read page waits for you: `get_prospect` shows `analysisStatus` completed with `verdict` null. Judge it with `judge-link-targets` and record the verdict with `batch_set_prospect_verdicts`.
+- **Read by BacklinkGPT first**: `import_prospects` (metered, per new page) or `research_prospect` (one page or domain, metered) reads each URL into the ledger and stores its facts, and `scan_competitor_gap` (metered) does the same for the top pages of a competitor gap. These three are refused on a workspace that pays per call: there, read with `read_page` and save with `create_prospect`. A read page waits for you: `get_prospect` shows `analysisStatus` completed with `verdict` null. Judge it with `judge-link-targets`. For a new keep, call `create_prospect` with the exact ledger URL and tagged rationale, even for an imported or scanned page. This replaces the verdict and rationale, so preserve relevant evidence and check that registration succeeded. Use `batch_set_prospect_verdicts` for drops only. It cannot write the source tag.
 
-Note in each rationale the source and how it was found, in one line, so the weekly report can compare sources: `ai_citation: cited on 6 of 9 days for "best invoicing app for freelancers"`, `serp "best time tracking apps" #7`, `competitor_intersection: links toggl.com, clockify.me`, `search_console: we rank #9 for "freelance time tracker"`, `unlinked_mention`, `nofollow_upgrade`, `user`.
+Start each rationale with the source tag and how it was found, in one line, so the weekly report can compare sources: `ai_citation: cited on 6 of 9 days for "best invoicing app for freelancers"`, `resource_search: curated directory`, `serp "best time tracking apps" #7`, `competitor_intersection: links toggl.com, clockify.me`, `search_console: we rank #9 for "freelance time tracker"`, `unlinked_mention`, `nofollow_upgrade`, `user`.
 
 ## Without metered tools
 

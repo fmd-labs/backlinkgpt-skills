@@ -26,7 +26,9 @@ The user's accountant has the last word on tax; say so once, don't block on it. 
 
 ## Ask for corrections in one message
 
-Fold every fix into one short reply, with the exact text to enter and the field it goes in (legal name, address, VAT id, the line item wording, the due date). End with: "We'll pay as soon as it's updated; just send it over." Never "we'll pay today" next to a correction ask.
+Apply the billing disclosure rule in the parent `SKILL.md` before including any billing fields.
+
+Draft one correction request listing only the necessary approved changes. Ask for the revised invoice without promising payment.
 
 Invoiced before going live, after promising live first: don't pay. "Not live yet: we have invoice #X and will pay as soon as the link is up; please send the URL." Automatic payment reminders don't change that.
 
