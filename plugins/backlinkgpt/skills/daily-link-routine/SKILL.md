@@ -2,7 +2,7 @@
 name: daily-link-routine
 description: Run the daily BacklinkGPT link-building routine only on an explicitly configured BacklinkGPT schedule or a request to run link-building outreach for this workspace. Generic requests to check replies or tasks do not qualify. Review replies, due follow-ups, deals, new pitches and link verification within approved limits, then report items requiring approval.
 metadata:
-  version: "3.2.9"
+  version: "3.2.10"
   updated: "2026-12-20"
 ---
 
@@ -63,7 +63,7 @@ Follow `replies-and-deals` for each thread in `list_conversations` (newest first
 
 For totals across all mailboxes use `get_inbox_counts` once. For the pipeline, count only first messages queued for the next 5 send days (`list_inbox_items` with `mailbox: "queue"`, paged with `cursor` until `hasMore` is false; a first message is `isFirstTouch`). Target: the brief's daily limit on every send day. Below it, refill, at most the daily limit per run:
 
-1. **Find**: `find-link-targets`, best sources first, until the shortfall is covered or the spend budget is used. One source running dry is no reason to stop; an empty pool after all sources is reported per day, never padded with weak pages.
+1. **Find**: `find-link-targets`, best sources first, until the shortfall is covered or the spend budget is used. Scheduled runs skip external lookups based on Search Console queries, exports or derived terms, including the Search Console step of the competitor gap. Consent is per interactive research run. Continue checking backlink overlaps for listed competitors and researching independent public topics. Report these lookups as skipped for privacy, without query text, and exclude them from exhausted sources. One source running dry is no reason to stop; an empty pool after all sources is reported per day, never padded with weak pages.
 2. **Judge**: `judge-link-targets` on every new page, and on every page read into the ledger that still waits for a verdict. Record every verdict.
 3. **Write**: `write-link-pitch` for the best keeps. One pitch per person and per site per run; no two pitches in a batch with the same first sentence.
 4. **Check and queue**: `batch_check_drafts` with `checks`, then, only with a connected sender and approval for those exact drafts, `batch_create_engagements` with `starts` (each with your own `firstMessage` including its `sendAt`, and its `followUpSteps`). Match results by `index`, inspect each refusal or error, and never replay a whole batch after partial success. Spread send times over the morning window, a few minutes apart, Monday to Thursday preferred.

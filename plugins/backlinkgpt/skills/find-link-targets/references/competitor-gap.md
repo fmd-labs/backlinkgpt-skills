@@ -10,7 +10,7 @@ Start from `list_competitors`. Every listed competitor can be mined whatever its
 
 Add the vendors that actually win the user's searches:
 
-- The target pages' Search Console queries (`list_search_console_queries`, free: the site's top queries over the last 28 days, not split by page; or an export from the user when Search Console isn't connected), then `search_serp` (metered) on the five most valuable queries. Vendors in the top 10 are competitors for links, even when the user did not list them. Propose new ones to the user before classifying them (`create_competitor`).
+- Privately rank site-wide queries from `list_search_console_queries` (last 28 days) or a user export. For up to five non-sensitive terms, apply the Search Console privacy rule in `SKILL.md` before any call. Show the exact terms privately and explain that `search_serp` sends them to an external search provider. Only look up explicitly approved terms. A spend budget alone grants no disclosure permission. Without approval, continue with listed competitors. Propose new vendors from the top 10 to the user before classifying them (`create_competitor`).
 
 Pick three to five per run:
 

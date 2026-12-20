@@ -2,7 +2,7 @@
 name: backlinkgpt-onboarding
 description: Set up BacklinkGPT so an agent can run link building for a site, end to end, and schedule the daily routine. Use when the user says "set me up", "connect BacklinkGPT", "start link building for my site", "get BacklinkGPT working in Claude, ChatGPT, Codex, Hermes or OpenClaw", or when get_workspace_status shows onboarding not done (onboarding.status not_started or in_progress). Verifies the connection, reads the site and any available AI results, settles niche, competitors and target pages, writes the workspace profile (brief, standing approvals, price policy), snippets, connects Search Console and Bing with a one-time link, optional AI visibility, agrees what the agent does on its own and what waits for the user, schedules the daily-link-routine on the user's platform, and marks each step done.
 metadata:
-  version: "3.4.8"
+  version: "3.4.9"
   updated: "2026-12-20"
 ---
 
@@ -73,7 +73,7 @@ They show which pages are close to ranking and, later, whether won links moved a
 
 ## 8. AI visibility (optional, metered)
 
-Tracks which AI answers name the brand and which pages they cite; those pages become the best link targets. Check for proposed prompts (`list_ai_visibility_prompts` status `proposed`): if none exist, propose buyer questions for review before setup. For a look at Google as well, `create_ai_overview_check` on three to five buyer searches shows whether Google's AI Overview cites the site and who it cites instead. Offer it with any results from step 1, and follow the `ai-visibility` skill when the user says yes: `estimate_ai_visibility_cost` first, approve prompts with `batch_update_ai_visibility_prompts`, then `update_ai_visibility_settings` with a monthly cap. Declined: `set_onboarding_step` `ai_visibility` done, "declined".
+Tracks which AI answers name the brand and which pages they cite; those pages become the best link targets. Check for proposed prompts (`list_ai_visibility_prompts` status `proposed`): if none exist, propose buyer questions for review before setup. Follow the privacy checks in `ai-visibility` before any external query or prompt change. Ask separately for one-off searches and recurring tracking of Search Console terms. For a look at Google as well, `create_ai_overview_check` on three to five buyer searches shows whether Google's AI Overview cites the site and who it cites instead. Offer it with any results from step 1, and follow the `ai-visibility` skill when the user says yes: `estimate_ai_visibility_cost` first, approve prompts with `batch_update_ai_visibility_prompts`, then `update_ai_visibility_settings` with a monthly cap. Declined: `set_onboarding_step` `ai_visibility` done, "declined".
 
 ## 9. Who does what
 

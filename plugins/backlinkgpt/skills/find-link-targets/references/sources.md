@@ -20,8 +20,8 @@ Without either: write 20 to 40 prompts a buyer would ask an assistant ("best <ca
 ## 2. Search Console near page 1
 
 1. `list_search_console_pages` and `list_search_console_queries` (free; the stored last 28 days, queries are site-wide, not per page). Keep non-brand queries in positions 4 to 20 with real impressions (about 200 a month or more). Group them into the 3 or 4 topics that matter.
-2. Match each topic to the target page that should rank. A page at position 70 on its head term, or indexed with no impressions while the top 10 is all videos or lists, is a content problem: links won't fix it.
-3. `search_serp` on 3 or more wordings of each topic. Articles on page 1 that list or cite tools like the user's are candidates.
+2. Match each topic to the target page that should rank. A page at position 70 on its head term may need content work. Assess the top 10 only from existing data or after the approvals in step 3. If all results are videos or lists and the indexed page has no impressions, links alone are unlikely to help.
+3. Prepare candidate wordings privately. Follow the Search Console privacy rule in `SKILL.md` for both connected data and exports. Show the exact non-sensitive wordings and explain that `search_serp` sends them to an external search provider. Before any call, obtain explicit permission for each wording and destination, separate from the budget. Search only approved variants. Without approval, skip to independently sourced public topics. Articles on page 1 that list or cite tools like the user's are candidates.
 4. Don't search a topic again within 14 days.
 
 ## 3. Roundups and alternatives
@@ -69,4 +69,4 @@ Reassess parked and declined pages for the shortlist only. Leave existing thread
 
 ## Briefing a helper agent
 
-When research runs through sub-agents, each brief is self-contained: the dedupe steps, the skip list, the spend cap, the exact fields to return, and "research only, send nothing". Re-check every candidate it returns yourself (`list_engagements` with `search`, the page date, noindex, sponsored labels).
+When research runs through sub-agents, keep private analytics out of helper briefs. Include only public research inputs, the dedupe steps, the skip list, the spend cap, the exact fields to return, and "research only, send nothing". Re-check every candidate it returns yourself (`list_engagements` with `search`, the page date, noindex, sponsored labels).
