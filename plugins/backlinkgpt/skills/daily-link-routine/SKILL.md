@@ -2,7 +2,7 @@
 name: daily-link-routine
 description: Run the daily BacklinkGPT link-building routine only on an explicitly configured BacklinkGPT schedule or a request to run link-building outreach for this workspace. Generic requests to check replies or tasks do not qualify. Review replies, due follow-ups, deals, new pitches and link verification within approved limits, then report items requiring approval.
 metadata:
-  version: "3.2.10"
+  version: "3.3.0"
   updated: "2026-12-20"
 ---
 
@@ -25,7 +25,10 @@ Check `list_message_threads` for newly synced publisher discussions. Use `list_m
    - If the slot is missing, contains unfilled placeholders, conflicts with the schedule or is ambiguous, take no action and report one blocker: "Check the job schedule. Use one job per time and add Scheduled slot: <days> at <HHmm> in <zone> to each prompt. See https://backlinkgpt.com/docs/routines#the-prompts for examples."
    - Before every scheduled claim, check the legacy `run:<YYYY-MM-DD>:<mode>` key in `routine` with `get_agent_state`. If it exists, skip that mode for that date to avoid repeating work. If the read fails, hold the run and report the error. Only when the key is absent, claim `run:<YYYY-MM-DD>:<mode>:<HHmm>` with `set_agent_state` in `routine`, `expectedVersion: 0`. On a version conflict another run owns the slot. For either skip, output exactly `[SILENT]`.
 4. `get_agent_state` namespace `routine`: `cursor` (for `list_events`), `needs-you` (the open items of the last report), `next-up` (what the last run left). State keys: `references/state.md`.
-5. Report blockers in one line and continue only the unaffected work:
+5. In daily mode, read `get_agent_state` in namespace `setup`, key `first-campaign`. If present, revisit pending Google and Bing syncs and queued AI answers with free reads. Use `get_ai_overview_check` for saved Google `checkId` values within seven days and `list_ai_visibility_answers` for hosted prompts. Report expired checks without replaying them. Use the search analysis and checklist in `backlinkgpt-onboarding` → `references/first-campaign.md`. Report new findings or one actionable blocker. Preserve unrelated progress and version-check updates. Never reuse the first-run allowance, restart setup, change settings, repeat declined offers or run new checks from that record. A missing record needs no action.
+   - For each revisited step update `status` (waiting, verified or blocked), `evidence` (provider and data window, answer IDs or checkId and outcome) and ISO `checkedAt`. An expired check is blocked with its ID and expiry. Do not retry expired checks.
+   - Report a result or blocker only when its status or evidence differs from that step's `lastReported`. Ignore changes to `checkedAt` alone. Carry unreported results forward even if verified or blocked. After including the finding in the private report, save `lastReported` as a snapshot of status and evidence using `expectedVersion`. If delivery is withheld, leave it unreported. On conflict reload and merge without overwriting newer evidence.
+6. Report blockers in one line and continue only the unaffected work:
    - the tools need a sign-in again: stop the run. Never complete a consent yourself or switch workspace
    - a sender the brief relies on is disconnected or needs a reconnect: no new sends; replies still run as drafts
    - in the last 7 days (`get_outreach_kpis`) more than 3% of sent emails bounced, or anyone complained: no new outreach
@@ -33,7 +36,7 @@ Check `list_message_threads` for newly synced publisher discussions. Use `list_m
 
 ## 1. The user's answers
 
-If the user answered the last report (`LB1 yes, LB2 skip, LB3 counter 80`), act on those first, exactly as `references/approval-by-number.md` says. Before executing any approved send, read the thread again: a message that arrived after the draft was written cancels the approval, and the item comes back redrafted.
+Draft-only restrictions override all execution steps below, including explicit numbered approvals. Hold those answers for an interactive chat as described in `references/approval-by-number.md`. Otherwise, if the user answered the last report (`LB1 yes, LB2 skip, LB3 counter 80`), act on those first, exactly as `references/approval-by-number.md` says. Before executing any approved send, read the thread again: a message that arrived after the draft was written cancels the approval, and the item comes back redrafted.
 
 ## 2. Replies
 
@@ -82,7 +85,7 @@ Every date the run creates becomes a reminder (`create_reminder` on the engageme
 
 ## 9. Report
 
-One report per run, in the format of `references/approval-by-number.md`: what needs the user first, numbered, each with full page metrics and the full draft; then what was done; then the numbers. Write the numbered items to agent state (`needs-you`), with ids, so the user's answer can be executed by any later run. Nothing needs the user and nothing broke: output exactly `[SILENT]`.
+One report per run, in the format of `references/approval-by-number.md`: what needs the user first, numbered, each with full page metrics and the full draft; then what was done; then the numbers. Write the numbered items to agent state (`needs-you`), with ids, so an authorized run can retrieve them. In draft-only mode carry forward answered items with their original numbers and show "Approved, waiting for a private chat run" for valid approvals. Tell the user to ask their agent in private chat to execute those items. In replies mode keep unchanged holds in state but omit them from repeat reports. Only new or changed holds need attention in that mode. Include newly available first-campaign findings in the private report even if no action is needed. Only when there are no new findings, nothing needs the user and nothing broke, output exactly `[SILENT]`.
 
 Before returning a report or staying silent, finish the run key only if you claimed one with `set_agent_state` and the version you read. Set `status: done` and record `spend` in USD from confirmed charges for completed calls. Record zero for no charges and null for uncertain cost. Report this amount against the approved budget. A balance change alone cannot identify this run's costs.
 

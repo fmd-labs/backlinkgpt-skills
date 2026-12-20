@@ -2,18 +2,18 @@
 
 The workspace profile is the routine's standing instructions, stored in BacklinkGPT so every run on every platform reads the same thing: `get_workspace_profile` at the start of each run, `update_workspace_profile` (admins and owners) when the user changes something. Keep it short; it is read every run.
 
-## Questions to ask
+## Inputs to collect as needed
 
-Ask these once, in this order, and write the answers back in the user's own words.
+Infer what the site and existing profile establish. Propose the missing defaults together. This is a lookup list, not an interview. Ask for the exact sender identity before sending. Defer billing until an invoice is due.
 
 1. **Who signs, and how?** The sender's name and their sign-off exactly as they write it. Translate a title literally in other languages, never invent one.
-2. **Voice.** Three to five emails the user wrote themselves (for tone only, never copied). If they have none, write two drafts, let them edit, and keep the edited versions' habits.
+2. **Voice.** Start with plain, concise language. If the user wants closer matching, offer to use examples they provide (for tone only, never copied). Learn from edits to the first draft.
 3. **Facts we may state.** Every first-person claim in outreach must come from this list: real numbers with what they measure and when ("4,000 paying freelancers, September"), customers the user allows naming, what the product does not do.
 4. **Language register.** Per language: German cold email usually "Sie" until the other side writes "du"; French "vous". Switch only when they do.
 5. **Money.** The most they pay for one link (0 means never), and whether to ask the publisher's price before naming one (recommended: yes). The walk-away ladder by page traffic (below). What they never pay for.
-6. **Limits.** New conversations per working day (start at 5 to 10), spend budget per run and per week for metered tools.
+6. **Limits.** Start with up to three drafts per working day, no automatic sends, spend budget per run and per week for metered tools.
 7. **What always needs their yes.** Default: any money, any price reply, swaps, universities, schools, hospitals, government bodies and charities, ask-first competitors, anything legal or angry, anything outside the profile.
-8. **What they approve once.** Anything they say "just do it" to becomes a standing approval.
+8. **What they approve once.** Save only an explicit ongoing instruction with a clear scope and limits. A one-time yes or "just do it" is not standing approval.
 9. **Billing details** for invoices: company, address, VAT id, invoice email, PayPal if used.
 
 ## What goes where
@@ -25,7 +25,7 @@ Ask these once, in this order, and write the answers back in the user's own word
 | Facts we may state | `brief.proofPoints` (up to 20, each with its meaning) |
 | Voice habits, register per language, sign-off | `brief.voice` |
 | Sender name, never-say list, limits, spend budget, where the report goes | `brief.notes` |
-| "Just do it" decisions | `standingApprovals.add: [{ text, scope }]` |
+| Explicit ongoing instructions with scope and limits | `standingApprovals.add: [{ text, scope }]` |
 | Money rules | `pricePolicy` |
 | The most the workspace pays for one link, as a band (`free_only`, `up_to_100`, `100_to_300`, `over_300`) | `linkBudget` |
 | The workspace's name and website | `workspace` |

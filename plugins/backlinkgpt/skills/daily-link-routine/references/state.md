@@ -29,6 +29,8 @@ Always write with the version you read (`expectedVersion`). If a write conflicts
 
 For sourcing, use the rationale tags described in `find-link-targets`. The `manual` total in `get_source_report` combines several methods. Ignore legacy source totals in agent state.
 
+For a valid approval held by a draft-only job, retain the original item and add `"status": "held", "approval": { "by": "<user ID>", "at": "<ISO time>", "reportDate": "<original report date>", "text": "LB1 yes" }`. Preserve linked disclosure items and recheck before execution.
+
 For a reply containing billing data, store both items together under `needs-you`. Keep the actual draft in the reply and the linked disclosure snapshot immutable for that revision. For example:
 
 ```json

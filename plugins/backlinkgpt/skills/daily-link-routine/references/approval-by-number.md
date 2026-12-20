@@ -40,12 +40,16 @@ Leave out an empty section. No items for the user: drop "Needs you" and the repl
 
 ## Rules
 
-- **Numbers.** One running count across the whole "Needs you" section, never restarting per group. Reserve the original numbers of pending pairs first and skip them when numbering new items. The `LB` prefix keeps the numbers distinct when several outputs land in one chat. Order: replies, then review-queue drafts, then follow-ups and new pitches, then payments.
+- **Numbers.** One running count across the whole "Needs you" section, never restarting per group. Reserve the original numbers of held chat approvals and pending pairs first and skip them when numbering new items. The `LB` prefix keeps the numbers distinct when several outputs land in one chat. Order: replies, then review-queue drafts, then follow-ups and new pitches, then payments.
 - **Every item carries full page metrics**, fetched fresh for this run, never copied from state: the domain's rating and organic traffic, the exact page's organic traffic (and keywords or linking sites when they matter), and the AI citations of that exact URL (total, last 7 days, days cited) when AI visibility is set up. A number you could not read is written as "not measured", never left out and never guessed. A page with no measured traffic is never called strong.
 - **Drafts in full**, in `>` quote blocks (code blocks do not wrap on phones), subject included. Never shorten an item to a one-line verdict: the user decides from the numbers and the draft.
 - **Names and gender** from the thread's own signature, never from memory.
 - **Length**: around 10,000 characters at most. Items and drafts always in full; shorten "Done" to counts and names first. If the items alone overflow, show the first ones in full and say how many more wait for the next run.
 - Under each priced draft, state whether it includes billing details. For any disclosure, including an invoice correction, show a separate numbered item in private to the user with the exact draft, recipient address and each billing field and value. Warn that the publisher will receive those details. Ask for the actual item number followed by `yes`. Link it to the reply item and send the reply once only after both approvals. Save the linked pair as shown in `state.md`.
+
+## Draft-only jobs
+
+These jobs never execute a send, even after a numbered yes. Keep each valid approval in `routine` / `needs-you` with its original number, report date, recipient, exact draft, linked items and approval evidence. Use the version read and carry it forward without reusing its number. Show "Approved, waiting for a private chat run" and tell the user to ask their agent in private chat to execute the dated items. Apply the disclosure rules below before treating any approval as valid. Only an authorized interactive run may act on these held approvals after all checks below. If the recipient, thread or draft changed, request fresh approval. Never treat a hold alone as permission.
 
 ## How the user answers
 
