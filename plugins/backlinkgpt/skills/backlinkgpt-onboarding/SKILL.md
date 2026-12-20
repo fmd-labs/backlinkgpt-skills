@@ -2,7 +2,7 @@
 name: backlinkgpt-onboarding
 description: Set up BacklinkGPT so an agent can run link building for a site, end to end, and schedule the daily routine. Use when the user says "set me up", "connect BacklinkGPT", "start link building for my site", "get BacklinkGPT working in Claude, ChatGPT, Codex, Hermes or OpenClaw", or when get_workspace_status shows onboarding not done (onboarding.status not_started or in_progress). Verifies the connection, reads the site and any available AI results, settles niche, competitors and target pages, writes the workspace profile (brief, standing approvals, price policy), snippets, connects Search Console and Bing with a one-time link, optional AI visibility, agrees what the agent does on its own and what waits for the user, schedules the daily-link-routine on the user's platform, and marks each step done.
 metadata:
-  version: "3.4.7"
+  version: "3.4.8"
   updated: "2026-12-20"
 ---
 
@@ -54,6 +54,7 @@ Ask once: "Which sites should we never contact?" (clients, partners, investors, 
 
 - **Brief**: summary, audience, proof points (facts outreach may state, each with what it measures), voice, notes (sender name and exact sign-off, language register, never-say list, daily limit of new conversations, spend budget per run).
 - **Standing approvals**: decisions the user makes once so the routine stops asking ("follow-up bumps go out without asking", "swaps from blog guides are fine"). Record one only in the user's own words, with a scope (`all`, `outreach`, `replies`, `deals`, `swaps`, `pricing`).
+- For scheduled deal checks, ask separately whether to review invoices and whether to record verified invoices. Both default to off. Save each explicit opt-in under `deals` with the deals it covers. Neither permits sharing billing details or paying.
 - **Price policy**: currency, `maxPerLink`, `walkAwayTiers` by page traffic, `neverPayFor` (nofollow, sponsored, ugc, rented, expiring), `askTheirPriceFirst`. A user who never pays sets `maxPerLink` to 0.
 - **Billing**: company, address, VAT id, invoice email, given to publishers only when an invoice is due. Never invent one.
 

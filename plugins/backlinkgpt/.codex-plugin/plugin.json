@@ -1,6 +1,6 @@
 {
   "name": "backlinkgpt",
-  "version": "0.3.7",
+  "version": "0.3.8",
   "description": "Connect BacklinkGPT to your agent: OAuth MCP server for prospect memory, SEO data, sending, reply detection and AI visibility, plus ten link-building skills: onboarding and scheduling, the daily routine, finding and judging link targets, writing pitches, replies and deals, link swaps, link checks, AI visibility and the weekly report.",
   "author": {
     "name": "FMD Labs",

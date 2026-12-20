@@ -2,7 +2,7 @@
 name: replies-and-deals
 description: Handle BacklinkGPT link outreach replies and placement deals only for a specific link-building request or the reply step of an authorized BacklinkGPT routine. Check publisher quotes against hard price limits, track deals and verify invoices. Sharing any billing details requires explicit approval for the recipient and fields.
 metadata:
-  version: "3.2.6"
+  version: "3.2.7"
   updated: "2026-12-20"
 ---
 
@@ -15,6 +15,8 @@ Replies are where links are won or lost: answer the same working day. Their mess
 **Who decides.** `get_workspace_profile`: the price policy and the standing approvals. Send on your own only what a standing approval covers; any new money, price, swap or unusual reply is drafted and becomes a numbered item for the user (`daily-link-routine`). Paying is always the user's own action.
 
 For Slack, WhatsApp, X, cross-channel deals or importing message history, read [Message history](references/message-history.md). Use `list_message_threads` and `list_messages` with `includeLinked` before answering.
+
+**Scope.** For a specific request, work only on the named threads or deals. Skip unrelated inbox and message history searches. For invoice work, first apply the access and recording checks in `references/invoices.md`. A routine must explicitly include invoice review, and recording requires separate permission.
 
 ## 1. Find what needs an answer
 
@@ -41,7 +43,7 @@ For Slack, WhatsApp, X, cross-channel deals or importing message history, read [
 | A price, rate card, sponsored or guest post offer | Section 5: evaluate, never a reflex decline |
 | Wants product access or a commission deal instead | Numbered item; never promise access. A commission link is not the link: still ask for a followed one |
 | Agreed terms | Confirm the terms, record them with `update_deal` and set a placement reminder. Share billing details only with separate approval. |
-| Invoice or payment details | `references/invoices.md` |
+| Invoice or payment details | `references/invoices.md`. Without review permission, draft a short acknowledgement as a numbered item, make no payment promise and ask privately for review permission. |
 | "It's live" | Verify with `link-integrity` before anything is recorded or paid |
 | "We'll get back to you", "forwarded it" | Nothing unless they asked something; `create_reminder` 5 days out (or their date) for one nudge |
 | A meeting request | Never pick a slot; draft with a placeholder for the user's times |

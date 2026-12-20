@@ -2,7 +2,7 @@
 name: daily-link-routine
 description: Run the daily BacklinkGPT link-building routine only on an explicitly configured BacklinkGPT schedule or a request to run link-building outreach for this workspace. Generic requests to check replies or tasks do not qualify. Review replies, due follow-ups, deals, new pitches and link verification within approved limits, then report items requiring approval.
 metadata:
-  version: "3.2.8"
+  version: "3.2.9"
   updated: "2026-12-20"
 ---
 
@@ -55,7 +55,8 @@ Follow `replies-and-deals` for each thread in `list_conversations` (newest first
 ## 5. Deals and reminders
 
 - `list_reminders` with `due: true`: do each one (a dated nudge, a placement check, a deferred follow-up), then `update_reminder` done or snoozed.
-- `list_deals` with `unpaidOnly: true` (what the user must pay or chase) and `placementPending: true` (paid, link not live yet). Invoices that arrived in threads: check them with `replies-and-deals` (`references/invoices.md`) and list them for the user.
+- In the daily routine, check stages and amounts with separate `list_deals` calls for unpaid deals (`unpaidOnly: true`) and paid placements still pending (`placementPending: true`). For a named deal only, use `get_deal` instead. Neither check authorizes opening invoices. Never open stored pay links. Omit pay links and invoice and payment references from routine summaries. Share them only in a private, authorized invoice report.
+- Skip invoice review unless explicitly authorized for the deal or routine. Follow `replies-and-deals` (`references/invoices.md`) only for those deals. Report privately and leave records unchanged unless recording was also approved.
 - A publisher said the link is live: verify it with `link-integrity` before anything is recorded or paid.
 
 ## 6. New pitches

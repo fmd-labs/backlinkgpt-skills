@@ -118,12 +118,12 @@ Record approved terms with `update_deal` and set a placement reminder. Apply the
 ```text
 Hi Maya,
 
-Thanks for the invoice. Would it work for you if we pay once the link is live? Send me the URL when it's up and I'll get it paid.
+Thanks for the invoice. Could you send the URL when the link is live?
 
 Jane
 ```
 
-The summary tells the user: invoice from Maya, $120, pay after the link is verified.
+Without review permission, offer this draft as a numbered item and report "invoice received from Maya, not reviewed" privately. Ask for review permission before checking the amount or terms.
 
 ### Institution asks for a fee
 

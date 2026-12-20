@@ -20,7 +20,7 @@ Reply with the numbers, e.g. `LB1 yes, LB2 skip, LB3 counter 80`.
 
 **LB2 ...**
 
-**To pay:** <publisher, amount and currency, link verified live on <date>, invoice: received / missing / needs a fix>
+**To pay:** <publisher, amount and currency, link verified live on <date>, invoice: received, not reviewed / verified / missing / needs a fix>
 
 ## Done
 - Replies answered: <who, one line each>
