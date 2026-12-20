@@ -2,7 +2,7 @@
 name: daily-link-routine
 description: Run the daily BacklinkGPT link-building routine only on an explicitly configured BacklinkGPT schedule or a request to run link-building outreach for this workspace. Generic requests to check replies or tasks do not qualify. Review replies, due follow-ups, deals, new pitches and link verification within approved limits, then report items requiring approval.
 metadata:
-  version: "3.2.7"
+  version: "3.2.8"
   updated: "2026-12-20"
 ---
 
@@ -19,17 +19,17 @@ Check `list_message_threads` for newly synced publisher discussions. Use `list_m
 ## 0. Health check
 
 1. `get_workspace_status`, `list_senders`, `get_balance`. Note the senders' state and today's usage, the balance.
-2. `get_workspace_profile`: the brief, standing approvals and price policy. This is the approval for everything the run does on its own.
+2. `get_workspace_profile`: the brief, standing approvals and price policy. Apply the brief and standing approvals before every action. In draft-only mode or without a sender, never approve, send, queue or schedule any touch, including replies and follow-ups. Return numbered drafts instead.
 3. Claim a scheduled run before acting. A manual chat run skips this claim.
    - Use the original scheduled occurrence in the approved time zone if the scheduler supplies it, including on retries. Otherwise use the fixed days, HHmm and zone from the prompt. Fall back to a saved schedule only if the scheduler supplies the running job's ID or unique name, the job matches this workspace and mode, and its schedule has exactly one time. Never infer the job from a list of schedules. Without an original date, use today only on an approved local day at or after that time when the run is known to belong to today. Never use the actual start minute or guess between slots. A 12:00 job starting at 12:07 and retrying at 12:25 claims `replies:1200` both times.
    - If the slot is missing, contains unfilled placeholders, conflicts with the schedule or is ambiguous, take no action and report one blocker: "Check the job schedule. Use one job per time and add Scheduled slot: <days> at <HHmm> in <zone> to each prompt. See https://backlinkgpt.com/docs/routines#the-prompts for examples."
    - Before every scheduled claim, check the legacy `run:<YYYY-MM-DD>:<mode>` key in `routine` with `get_agent_state`. If it exists, skip that mode for that date to avoid repeating work. If the read fails, hold the run and report the error. Only when the key is absent, claim `run:<YYYY-MM-DD>:<mode>:<HHmm>` with `set_agent_state` in `routine`, `expectedVersion: 0`. On a version conflict another run owns the slot. For either skip, output exactly `[SILENT]`.
 4. `get_agent_state` namespace `routine`: `cursor` (for `list_events`), `needs-you` (the open items of the last report), `next-up` (what the last run left). State keys: `references/state.md`.
-5. Stop and report a blocker (one line, what the user must do) when:
-   - the tools need a sign-in again: never complete a consent yourself or switch workspace
+5. Report blockers in one line and continue only the unaffected work:
+   - the tools need a sign-in again: stop the run. Never complete a consent yourself or switch workspace
    - a sender the brief relies on is disconnected or needs a reconnect: no new sends; replies still run as drafts
    - in the last 7 days (`get_outreach_kpis`) more than 3% of sent emails bounced, or anyone complained: no new outreach
-   - the balance cannot cover the run's spend budget: no metered calls; everything free still runs
+   - a spend budget is a ceiling. Compare each quote with both the remaining approved budget and the spendable balance. If either is unknown or short, do not confirm. Continue free work. A mid-run refusal is not a reason to replay a batch. After a balance change, read `get_balance`, quote the unfinished call again and recheck approval. Never infer approval from a refill.
 
 ## 1. The user's answers
 
@@ -46,7 +46,7 @@ Follow `replies-and-deals` for each thread in `list_conversations` (newest first
 
 ## 3. Follow-ups
 
-`list_engagements` with `dueForFollowUp: true`: engagements whose touch gap has passed and nothing is queued. Read full histories together with `batch_get_engagements` (up to 50 `engagementIds`, or `get_engagement` for one). Use actual send times and touch counts and follow the sequence in `write-link-pitch`: one bump after 4 to 5 days, one last touch about 10 days after the first message, then stop (`stop_engagement`). Steps queued earlier with `followUpSteps` or `set_follow_up_steps` send by themselves. An older engagement whose `followUpMode` still reads `autopilot` (from before BacklinkGPT stopped writing outreach) is taken over with `take_over_engagement` before you set its steps. Check every follow-up with `batch_check_drafts`, then `batch_queue_touches` (up to 25 at once). Covered by a standing approval: send. Otherwise: numbered items.
+`list_engagements` with `dueForFollowUp: true`: engagements whose touch gap has passed and nothing is queued. Read full histories together with `batch_get_engagements` (up to 50 `engagementIds`, or `get_engagement` for one). Use actual send times and touch counts and follow the sequence in `write-link-pitch`: one bump after 4 to 5 days, one last touch about 10 days after the first message, then stop (`stop_engagement`). Steps queued earlier with `followUpSteps` or `set_follow_up_steps` send by themselves. An older engagement whose `followUpMode` still reads `autopilot` (from before BacklinkGPT stopped writing outreach) is taken over with `take_over_engagement` before you set its steps. Check every follow-up with `batch_check_drafts`. Queue with `batch_queue_touches` only with a connected sender and approval covering those follow-ups. Otherwise return numbered drafts.
 
 ## 4. Review queue
 
@@ -65,7 +65,9 @@ For totals across all mailboxes use `get_inbox_counts` once. For the pipeline, c
 1. **Find**: `find-link-targets`, best sources first, until the shortfall is covered or the spend budget is used. One source running dry is no reason to stop; an empty pool after all sources is reported per day, never padded with weak pages.
 2. **Judge**: `judge-link-targets` on every new page, and on every page read into the ledger that still waits for a verdict. Record every verdict.
 3. **Write**: `write-link-pitch` for the best keeps. One pitch per person and per site per run; no two pitches in a batch with the same first sentence.
-4. **Check and queue**: `batch_check_drafts` with `checks`, then `batch_create_engagements` with `starts` (each with your own `firstMessage` including its `sendAt`, and its `followUpSteps`). Match results by `index`, inspect each refusal or error, and never replay a whole batch after partial success. Spread send times over the morning window, a few minutes apart, Monday to Thursday preferred.
+4. **Check and queue**: `batch_check_drafts` with `checks`, then, only with a connected sender and approval for those exact drafts, `batch_create_engagements` with `starts` (each with your own `firstMessage` including its `sendAt`, and its `followUpSteps`). Match results by `index`, inspect each refusal or error, and never replay a whole batch after partial success. Spread send times over the morning window, a few minutes apart, Monday to Thursday preferred.
+
+Without a sender, return checked drafts only. Never log a manual touch until the user confirms it was sent.
 
 New pitches go out on their own only when a standing approval says so; otherwise they are numbered items with the full draft. In the first week, always numbered items.
 
@@ -81,7 +83,7 @@ Every date the run creates becomes a reminder (`create_reminder` on the engageme
 
 One report per run, in the format of `references/approval-by-number.md`: what needs the user first, numbered, each with full page metrics and the full draft; then what was done; then the numbers. Write the numbered items to agent state (`needs-you`), with ids, so the user's answer can be executed by any later run. Nothing needs the user and nothing broke: output exactly `[SILENT]`.
 
-Before returning a report or staying silent, finish the run key you claimed with `set_agent_state` and the version you read. Set `status: done` and record `spend` in USD from confirmed charges for completed calls. Record zero for no charges and null for uncertain cost. Report this amount against the approved budget. A balance change alone cannot identify this run's costs.
+Before returning a report or staying silent, finish the run key only if you claimed one with `set_agent_state` and the version you read. Set `status: done` and record `spend` in USD from confirmed charges for completed calls. Record zero for no charges and null for uncertain cost. Report this amount against the approved budget. A balance change alone cannot identify this run's costs.
 
 ## Never on your own
 

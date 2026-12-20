@@ -2,7 +2,7 @@
 name: judge-link-targets
 description: Decide whether a prospect page is worth a link pitch, what to ask for, and who to contact. Use after sourcing, when the user asks "is this a good link target", "review these prospects", "is this link seller worth it", "who should I email at this site", or in the daily routine before writing pitches. Judges the page, not the domain (the visibility rule, AI citations and their persistence, code gates, spam, language, duplicates, value times win odds), with read_page, get_site_metrics and list_site_keywords or your own data, records keep or drop with create_prospect and batch_set_prospect_verdicts, and picks and verifies one contact with find_contacts and verify_emails. BacklinkGPT never judges on its own, so every verdict is the agent's.
 metadata:
-  version: "3.2.1"
+  version: "3.2.2"
   updated: "2026-12-20"
 ---
 
@@ -59,3 +59,7 @@ One person per page, route first: the byline author with an email (replied 27% i
 ## Before pitching an older keep
 
 Pages change. Right before the first message on a keep judged more than a few weeks ago, read it again: gone means drop; a followed link to the user that predates outreach means drop; a link that appeared after your first message is a win to verify (`link-integrity`); the anchor article older than about a year is a weak hook.
+
+## Missing evidence
+
+Search snippets are leads. Read the page before keeping it. Without metrics, mark visibility unknown and consider only free editorial asks. If no verified contact is available, record the public contact page for manual review. Never invent an address or submit a form. Keep a pending page in agent state if it is outside the ledger: `create_prospect` records a keep and can overwrite an earlier decision.

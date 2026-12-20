@@ -1,8 +1,8 @@
 ---
 name: backlinkgpt-onboarding
-description: Set up BacklinkGPT so an agent can run link building for a site, end to end, and schedule the daily routine. Use when the user says "set me up", "connect BacklinkGPT", "start link building for my site", "get BacklinkGPT working in Claude, ChatGPT, Codex, Hermes or OpenClaw", or when get_workspace_status shows onboarding not done (onboarding.status not_started or in_progress). Verifies the connection, reads the site and the free first AI check, settles niche, competitors and target pages, writes the workspace profile (brief, standing approvals, price policy), snippets, connects Search Console and Bing with a one-time link, optional AI visibility, agrees what the agent does on its own and what waits for the user, schedules the daily-link-routine on the user's platform, and marks each step done.
+description: Set up BacklinkGPT so an agent can run link building for a site, end to end, and schedule the daily routine. Use when the user says "set me up", "connect BacklinkGPT", "start link building for my site", "get BacklinkGPT working in Claude, ChatGPT, Codex, Hermes or OpenClaw", or when get_workspace_status shows onboarding not done (onboarding.status not_started or in_progress). Verifies the connection, reads the site and any available AI results, settles niche, competitors and target pages, writes the workspace profile (brief, standing approvals, price policy), snippets, connects Search Console and Bing with a one-time link, optional AI visibility, agrees what the agent does on its own and what waits for the user, schedules the daily-link-routine on the user's platform, and marks each step done.
 metadata:
-  version: "3.4.6"
+  version: "3.4.7"
   updated: "2026-12-20"
 ---
 
@@ -23,13 +23,13 @@ For Slack, WhatsApp, X or another app the agent can already read, offer to sync 
 1. Call `get_workspace_status`. If the tools are unavailable, ask the user to connect first. See `references/connect-clients.md` for sign-in steps and its linked setup guide for other clients and headless access.
 2. `get_balance`: what metered calls are paid from. `list_senders`: connected mailboxes and LinkedIn accounts, and whether any needs a reconnect.
 3. Read the status back in three lines: site, balance, senders.
-4. The free first AI check: setup asked ChatGPT, Google AI Overviews, AI Mode and Gemini ten questions the site's buyers ask, on the house. `get_ai_visibility_overview` (`totals.namedShare`, `shareOfVoice`, `foundBrands`) and `list_ai_visibility_targets` show what came back. Lead with it: how often the answers named the site, which brands they named instead, and how many of the pages they cite could link to it. That is why link building matters here. No answers yet: it is still running (about 15 minutes after setup), mention it and move on.
+4. Read `get_ai_visibility_overview` and `list_ai_visibility_targets`. If answers exist, report named share, competing brands and cited pages worth pitching. With zero answers, check setup and prompts. An unconfigured workspace with no prompts may never have started a check. Say no results are available and continue. Only say a run is pending if the tool confirms it.
 
 Each workspace represents one site. Never sign in or consent on the user's behalf. A connection defaults to the workspace chosen at consent. For a requested child site, an owner with child access enabled can use `list_organizations` on the parent. Pass the selected `organizationId` on every child call, including quotes and confirmations. Stop on denied access or ambiguity. Never retry against the parent. Only use `create_organization` after the owner approves the domain and understands that the child will use the parent's balance.
 
 ## 2. Read the site
 
-`list_target_pages` returns the stored site positioning. When it is empty or wrong, read the homepage and two or three main pages (your own fetch, or `read_page`, metered; `map_site`, metered, lists the site's URLs with titles when you need to find them) and write it with `update_site_positioning`: what it is (category named precisely, for whom), what it is not (two to six categories a careless reader would file it under: the exclusion filter for outreach), audience, up to five value props. `refresh_site_positioning` re-reads the live site instead (slow, three a day).
+`list_target_pages` returns the stored site positioning. When it is empty or wrong, read the homepage and two or three main pages (your own fetch, or `read_page`, metered; `map_site`, metered, lists the site's URLs with titles when you need to find them) and write it with `update_site_positioning`: for the first write send all eight fields together (`brandName`, `category`, `language`, `market`, `whatItIs`, `audience`, `valueProps`, `whatItIsNot`). Use two-letter codes for language and market (for example en and us). Ask about unknowns. Read back with `list_target_pages`. If blocked, save confirmed facts in the brief, report the gap and continue without claiming positioning was saved. For an existing description, `refresh_site_positioning` re-reads the live site instead (slow, three a day).
 
 Detect the real language and market from copy, TLD, currency and imprint. Tell the user honestly how linkable the site is: strong (data, tools, guides), workable (credible product pages: list additions still work), or not ready (nothing another publisher would cite). For a site that is not ready, name the one asset worth publishing first: outreach without it wastes the sender's reputation.
 
@@ -72,7 +72,7 @@ They show which pages are close to ranking and, later, whether won links moved a
 
 ## 8. AI visibility (optional, metered)
 
-Tracks which AI answers name the brand and which pages they cite; those pages become the best link targets. The first check (step 1) ran on proposed prompts that are still waiting for approval (`list_ai_visibility_prompts` status `proposed`): nothing runs again until the user approves some. For a look at Google as well, `create_ai_overview_check` on three to five buyer searches shows whether Google's AI Overview cites the site and who it cites instead. Offer it with the first check's numbers, and follow the `ai-visibility` skill when the user says yes: `estimate_ai_visibility_cost` first, approve prompts with `batch_update_ai_visibility_prompts`, then `update_ai_visibility_settings` with a monthly cap. Declined: `set_onboarding_step` `ai_visibility` done, "declined".
+Tracks which AI answers name the brand and which pages they cite; those pages become the best link targets. Check for proposed prompts (`list_ai_visibility_prompts` status `proposed`): if none exist, propose buyer questions for review before setup. For a look at Google as well, `create_ai_overview_check` on three to five buyer searches shows whether Google's AI Overview cites the site and who it cites instead. Offer it with any results from step 1, and follow the `ai-visibility` skill when the user says yes: `estimate_ai_visibility_cost` first, approve prompts with `batch_update_ai_visibility_prompts`, then `update_ai_visibility_settings` with a monthly cap. Declined: `set_onboarding_step` `ai_visibility` done, "declined".
 
 ## 9. Who does what
 
@@ -99,7 +99,7 @@ Use the bundled skills or the workspace's `get_skill` tool. Leave installation a
 
 Keep the platform's permission prompts enabled. If a scheduled task needs an unavailable permission, leave the action pending for the user. Never request a secret in chat.
 
-Only mark `schedule` done with `set_onboarding_step` after the user confirms the selected jobs are active. Record where they run and when.
+If the user explicitly chooses manual runs only, mark `schedule` done with the note "Manual only, no jobs active". Silence or a failed setup is not a decline. For scheduled runs, only mark `schedule` done with `set_onboarding_step` after the user confirms the selected jobs are active. Record where they run and when.
 
 ## 13. First run with the user watching
 
@@ -109,7 +109,7 @@ Run `daily-link-routine` once live. Show every draft, queue nothing until the us
 
 `get_workspace_status` shows `onboarding.status: done`, and:
 
-- [ ] `get_workspace_status` shows the right site; balance and senders read back; the first AI check read back
+- [ ] `get_workspace_status` shows the right site; balance and senders read back; AI results reported if available, otherwise their absence noted
 - [ ] Site positioning confirmed; one to four target pages, one per language
 - [ ] Competitors classified, exclusions added
 - [ ] Workspace profile written: brief, standing approvals, price policy, billing (or the user knows it is empty)
@@ -117,4 +117,4 @@ Run `daily-link-routine` once live. Show every draft, queue nothing until the us
 - [ ] Search Console and Bing connected (`create_search_connect_link`), or the user chose not to (marked); AI visibility on or declined (marked)
 - [ ] What the agent does on its own agreed: standing approvals, daily limit and spend budget in the brief
 - [ ] Competitors with none to classify marked done; the competitors, target pages and profile steps otherwise read `state`
-- [ ] Skills installed or reachable with `get_skill`; approved jobs active and `schedule` marked; first batch reviewed by the user
+- [ ] Skills installed or reachable with `get_skill`; approved jobs active or manual only chosen, and `schedule` marked; first batch reviewed by the user

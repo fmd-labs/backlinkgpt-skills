@@ -2,8 +2,8 @@
 name: write-link-pitch
 description: Write the first outreach message and follow-ups for a backlink request, check them, and queue or hand them to the user. Use when drafting a link pitch, an "add us to your list" email, a resource page or link insertion request, a nofollow upgrade, a data pitch to a journalist, a follow-up sequence, a LinkedIn note, or as the writing step of the daily routine. One checkable fact from their page as the opener, one ask, short plain text, no links in the first touch, no em dashes, a different skeleton for every message, snippets for reusable lines, check_draft or batch_check_drafts before anything is queued, create_engagement or batch_create_engagements with follow-up steps. BacklinkGPT never drafts, so every message is the agent's.
 metadata:
-  version: "3.1.0"
-  updated: "2026-12-18"
+  version: "3.1.1"
+  updated: "2026-12-20"
 ---
 
 # Write a link pitch
@@ -57,7 +57,7 @@ Email first: prospects contacted on LinkedIn first won a link 0.2% of the time a
 
 1. **Claims.** Every statement about their page must be on the page you read. No absence claims in any language (missing, lacks, doesn't include, fehlt, manque): owners know their pages, and most such claims we audited were false. A named section must exist as a heading. Facts about the target page must match it. A failing claim: rewrite once with nothing beyond their title and topic; still failing: hold it for the user.
 2. **Style.** Now load `references/style-check.md` and check the draft against it (not before: reading banned phrases while writing primes them). Fix and check again, up to three rounds.
-3. **`check_draft`** (free, nothing stored) on the first message and the follow-ups, with `prospectUrl`, `targetPageUrl` and the contact; `batch_check_drafts` for up to 25 at once. Fix every error; weigh the warnings. `asQueued` is the text exactly as it would go out, snippets filled in. Links allowed: the user's own pages, the prospect's own page, booking links; anything else is held.
+3. **`check_draft`** (free, nothing stored) on the first message and the follow-ups, with `prospectUrl`, `targetPageUrl` and the contact; `batch_check_drafts` for up to 25 at once. Inspect `pageCheck`. With `no_stored_read` or `no_prospect_page`, even a pass leaves the facts unchecked. Verify against the live text or hold. Remove unsupported comparisons, ratings and placeholders before presenting a sendable draft. Fix every error; weigh the warnings. `asQueued` is the text exactly as it would go out, snippets filled in. Links allowed: the user's own pages, the prospect's own page, booking links; anything else is held.
 
 ## 4. Follow-ups
 
