@@ -59,7 +59,7 @@ Read the anchor and the sentence around it (`read_page`, metered, for the promis
 | Sponsorship or conference page    | sponsor logos                              | Paid sponsorship, not outreach                                          |
 | Directory submission              | submit-your-tool sites                     | A submission task for the user (check it is editorial, not a link farm) |
 
-Write the user's tasks into the run's summary; only outreach rows go on.
+Write the user's tasks into the run's summary; only prospect rows go on.
 
 ## 5. Read the domains that matter
 
@@ -75,7 +75,7 @@ Inflated and sketchy domains are worth a free ask at most, never money. A clean 
 ## 6. Judge, dedupe, record
 
 1. `list_prospects` by URL and domain. Skip anything already in memory.
-2. Judge each outreach row with `judge-link-targets`. Links to competitors raise placement and win odds in the score (each competitor linked with a followed link, up to three).
+2. Judge each prospect row with `judge-link-targets`. Links to competitors raise placement and win odds in the score (each competitor linked with a followed link, up to three).
 3. Record keeps with `create_prospect`: source `competitor_intersection` and notes in the rationale, naming the competitors linked and the mechanism, for example `links toggl.com, harvestapp.com (followed) in "Best time trackers" list, entry format: name + one line`.
 
 ## 7. Mine by yield
@@ -87,11 +87,11 @@ Keep a small table in agent state (`set_agent_state`, namespace `routine`, key `
 
 Each run, mine the competitor whose pages kept and replied best per page, shrunk toward the average when it has few pages (a competitor with 2 kept pages out of 3 is not yet better than one with 20 of 60). Explore never-mined competitors first while nothing proven beats them. Rest a competitor for a few weeks after a run that produced no keeps.
 
-## 8. Pitch angle
+## 8. Evidence for the shortlist
 
-A page that links to several competitors is a list. Pitch it as one: name its entries, offer the user's entry in the same format. Never write "you link to my competitors but not me": it is an absence claim, and it reads as a complaint.
+For a list linking to several competitors, record the entries, their format and how the user's product fits. Avoid claims that the page omits the user unless verified.
 
-**Dead competitor links.** If a competitor on the page shut down, was acquired, or its link now errors (check with your own fetch), that is a strong, checkable opener: "The link to <competitor> in your list now goes to a 404." Offer the user's entry as a replacement. Verify the dead link yourself the same day you send.
+**Dead competitor links.** Check the URL yourself. Record the observed error, date and a possible replacement page in the prospect's tagged `rationale`. Flag the link for a fresh check before any separately authorized outreach.
 
 ## Budget
 
@@ -99,6 +99,6 @@ A typical run: 500 rows of intersection, 30 page reads and 15 metrics lookups fo
 
 ## Output
 
-1. Outreach targets with verdict, ask, competitors linked, mechanism.
+1. Prospects with verdict, suggested change, competitors linked, mechanism.
 2. Tasks for the user: profiles, directories, PR, integrations, assets worth creating (with the competitor link that shows why).
 3. The updated yield table.

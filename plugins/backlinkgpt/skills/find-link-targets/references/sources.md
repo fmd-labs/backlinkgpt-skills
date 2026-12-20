@@ -5,7 +5,7 @@
 Needs AI visibility running (`ai-visibility` skill). `list_ai_visibility_targets` lists pages AI answers cite for prompts that rarely name the brand (named in 10% of answers or fewer over the last 7 days), that don't name the brand themselves, aren't home pages, and are cited by at least 2 such answers on several days. Reading it costs nothing.
 
 - **Class first.** `publisher` is the realistic ask. `rival` is a competitor's own roundup: never a normal pitch (an ask-first competitor may trade, see `link-swaps`). `skip`: docs, support, government. Open the homepage before deciding: a site that sells a competing product, or runs its own program for the same buyer, is a rival. Expect most cited gap pages to be rivals' content; a few real publishers a week is normal.
-- **Persistence.** Sources churn daily: "best X" citations swap most of their pages from one day to the next. Pitch pages cited on at least 4 of the last 9 days. With less history, require 3 or more gap answers or 2 or more engines. A page with a big total and nothing in the last 9 days has gone cold.
+- **Persistence.** Sources churn daily: "best X" citations swap most of their pages from one day to the next. With at least 9 days of history, keep only pages cited on at least 4 of the last 9 days. With less history, require 3 or more gap answers or 2 or more engines. A page with a big total and nothing in the last 9 days has gone cold.
 - **Rank** by citations on gap prompts, not by all citations, and not by DR: the most-cited lists are often small sites. A page cited 50 times on prompts the brand already wins is worth less than one cited 20 times on a gap prompt.
 - **Already listed?** Fetch the page and search it for the brand. A tiny response means a bot wall: mark it unknown, not missing.
 - **Own pages first when the theme is empty.** Answers that cite one of the user's own pages name the brand far more often (typically 80 to 100% against 5 to 20%). If no own page is cited for a gap theme, the fix is content on the user's site, not more links: say so.
@@ -40,14 +40,14 @@ Where a competitor's traffic comes from: `list_site_top_pages` (metered) lists i
 
 One competitor's whole profile: `get_site_backlink_profile` for the totals, then `list_site_backlinks` (`followedOnly: true` for followed links), `list_site_referring_domains`, `list_site_anchors`, page by page with `nextCursor`. These are any site's links from the link index, not the user's won links (`list_backlinks`). The method for reading why each link exists: `competitor-gap.md`.
 
-A dead competitor link on a page (the competitor shut down, or its link errors) is a strong opener: verify it yourself the day you send.
+For a dead competitor link, verify the error and record it with the date in the prospect's tagged `rationale`. Flag it for a fresh check before any separately authorized outreach. See `competitor-gap.md` section 8.
 
 ## 5. Unlinked mentions and nofollow upgrades
 
-- Search for the brand without the user's own site (`"<brand>" -site:<domain>`) and keep pages that name it without linking. Ask: link the existing mention.
-- `list_backlinks` (the user's own profile): links with nofollow from a page an editor controls. Ask: make it a normal link.
+- Search for the brand without the user's own site (`"<brand>" -site:<domain>`) and keep pages that name it without linking. Record the mention and the suggested destination URL.
+- `list_backlinks` (the user's own profile): links with nofollow from a page an editor controls. Note the existing link and whether an editorial change looks possible.
 - Skip platforms where nofollow is sitewide policy: Medium, Reddit, GitHub, YouTube, LinkedIn, X, Substack, Wikipedia, Quora, Product Hunt, review sites and similar.
-- Every run, search once for new pages that mention the brand or one of its assets; a mention without a link gets a two-line request.
+- Every run, search once for new pages that mention the brand or one of its assets. Save qualifying unlinked mentions for review without contacting the publisher.
 
 ## 6. Resource pages
 
@@ -55,14 +55,14 @@ On a prospect site worth working, `map_site` (metered, one call per site, `searc
 
 ## Revisit pass (monthly)
 
-Past no's and parked pages against fresh data:
+Reassess parked and declined pages for the shortlist only. Leave existing threads and engagement states unchanged.
 
 | History | Verdict |
 | --- | --- |
-| They named a price and the thread closed | For a visible page, propose reopening the thread under the counter and approval rules in `replies-and-deals`. Never open at the limit |
-| We won a link on one of their pages, and AI now cites a different page of theirs | Ask in the won thread: the cheapest win |
-| Contact left, or a team inbox never answered | A new named contact or channel |
-| Three touches, no reply | Stays a no, unless it is now a top gap page: one last try to a different person |
+| They named a price and the thread closed | Note any visible page for separate price review |
+| We won a link on one of their pages, and AI now cites a different page of theirs | Note the new page and the existing relationship |
+| Contact left, or a team inbox never answered | Note a new named contact or channel for separate review |
+| Three touches, no reply | Stays a no, unless it is now a top gap page: flag the gap for separate review |
 | They declined, or the domain is a rival | Stays a no |
 
 `customer_rejected` as a stop reason means we stopped it ourselves; only `prospect_declined` or their own "no" is a decline. Read the thread before calling anything a decline.
