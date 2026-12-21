@@ -2,8 +2,8 @@
 name: write-link-pitch
 description: Write the first outreach message and follow-ups for a backlink request, check them, and queue or hand them to the user. Use when drafting a link pitch, an "add us to your list" email, a resource page or link insertion request, a nofollow upgrade, a data pitch to a journalist, a follow-up sequence, a LinkedIn note, or as the writing step of the daily routine. One checkable fact from their page as the opener, one ask, short plain text, no links in the first touch, no em dashes, a different skeleton for every message, snippets for reusable lines, check_draft or batch_check_drafts before anything is queued, create_engagement or batch_create_engagements with follow-up steps. BacklinkGPT never drafts, so every message is the agent's.
 metadata:
-  version: "3.1.1"
-  updated: "2026-12-20"
+  version: "3.1.2"
+  updated: "2026-12-21"
 ---
 
 # Write a link pitch
@@ -71,7 +71,7 @@ Write them now, as one sequence on the same thread; a human reply cancels every 
 
 **Sender connected**: `create_engagement` (or `batch_create_engagements`, up to 25) with `prospectUrl`, `targetPageUrl`, the contact, `firstMessage` (subject, body and its own `sendAt`, which goes inside `firstMessage`) and `followUpSteps`. Spread send times across the morning send window a few minutes apart; Monday to Thursday first. A refusal is an answer (do-not-contact, competitor, already engaged, cap, check findings): read the note and move on, never retry the same contact the same day. Queued means approved: in a chat show the exact text first; in a scheduled run only a standing approval in the workspace profile covers it, otherwise it is a numbered item.
 
-Later: `set_follow_up_steps` to rewrite pending steps, `queue_touch` / `batch_queue_touches` for one more message (an email follow-up replies in the thread: leave the subject out), `update_attempt` to fix a queued text or time, `reschedule_attempt`, `cancel_attempt`, `stop_engagement`.
+Later: `set_follow_up_steps` to rewrite pending steps, `queue_touch` / `batch_queue_touches` for one more message (an email follow-up replies in the thread: leave the subject out; for a sequence that ended without a reply, one approved last email in its thread with `reopenStopped: true`, at least 60 days after its last touch, never a new `create_engagement` to the same person), `update_attempt` to fix a queued text or time, `reschedule_attempt`, `cancel_attempt`, `stop_engagement`.
 
 **No sender**: give the user the text (or a draft in their mailbox if your connector can), and once sent, log it with `log_manual_touch` (the contact must exist: `create_contact`). Put the follow-up date in a reminder (`create_reminder`).
 

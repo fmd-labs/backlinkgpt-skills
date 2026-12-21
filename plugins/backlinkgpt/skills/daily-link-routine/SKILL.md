@@ -2,8 +2,8 @@
 name: daily-link-routine
 description: Run the daily BacklinkGPT link-building routine only on an explicitly configured BacklinkGPT schedule or a request to run link-building outreach for this workspace. Generic requests to check replies or tasks do not qualify. Review replies, due follow-ups, deals, new pitches and link verification within approved limits, then report items requiring approval.
 metadata:
-  version: "3.3.0"
-  updated: "2026-12-20"
+  version: "3.3.1"
+  updated: "2026-12-21"
 ---
 
 # Daily link routine
@@ -97,4 +97,4 @@ Before returning a report or staying silent, finish the run key only if you clai
 - Change settings: target pages, competitors, exclusions, cadence, the workspace profile.
 - Grant product access, promise features, or create keys or invites.
 - Retry a send that errored: it may have gone out. Read the thread, then report.
-- Re-pitch a stopped engagement, or treat a stale note as truth: `get_engagement` and the thread win over state.
+- Re-pitch a stopped engagement, or treat a stale note as truth: `get_engagement` and the thread win over state. The one exception is a single reopen the user approved word for word: one email in the existing thread with `queue_touch` and `reopenStopped: true`, only on an engagement whose sequence ended without a reply, at least 60 days after its last touch, to a person who never replied, opted out or bounced. It works once per engagement (an email that never went out doesn't count), even past the max touches, and nothing follows it; any refusal stands.
