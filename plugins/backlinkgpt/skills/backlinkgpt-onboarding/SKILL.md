@@ -2,8 +2,8 @@
 name: backlinkgpt-onboarding
 description: Guide a new or returning BacklinkGPT user from a website to their first backlink prospects, checked draft and working routine. Use when a user wants to start building backlinks for a site, connect BacklinkGPT, finish BacklinkGPT setup or diagnose an inactive BacklinkGPT routine, or get_workspace_status shows incomplete onboarding. Turn search data and one buyer question into ranked publishers and pitches. Guide Google Search Console, Bing and email setup. Resume unfinished work across sessions.
 metadata:
-  version: "3.6.0"
-  updated: "2026-12-20"
+  version: "3.7.0"
+  updated: "2026-12-21"
 ---
 
 # BacklinkGPT onboarding
@@ -111,14 +111,16 @@ Follow the privacy checks in `ai-visibility` before any external query or prompt
 
 ## 9. Who does what
 
-The user's agent researches and drafts. BacklinkGPT stores the work and delivers approved messages through connected senders. Keep the agreed draft limit and research budget in the brief. If asked for more autonomy, propose precise actions and limits. Keep everything else subject to review. Only save explicit ongoing permissions as standing approvals.
+The user's agent researches and drafts. BacklinkGPT stores the work and delivers approved messages through connected senders. Without one, approved emails can go out from the user's own mailbox in a chat (step 10). Keep the agreed draft limit and research budget in the brief. If asked for more autonomy, propose precise actions and limits. Keep everything else subject to review. Only save explicit ongoing permissions as standing approvals.
 
 ## 10. Sending
 
-Recommend one email inbox first. If missing or disconnected, give the verified workspace’s `get_workspace_status` → `senders.appUrl`. Explain that an owner or admin handles the connection and should review any recurring sender fee before continuing. Ask them to choose email, finish authorization and return here. Verify the intended inbox with `list_senders` and check its health. If the link is missing, direct them to Connected Accounts in that workspace. Never invent a URL or treat an opened link as connected.
+There are two ways to send, and a connected sender is optional. Tell a user without one about both as soon as the first draft is ready, in plain words. For example: "When you like a pitch, I can send it from your own Gmail once you say yes, and note it in BacklinkGPT, so I can always see who you already wrote to. I then remind you about follow-ups, they don't go out by themselves. For regular outreach I recommend connecting an inbox to BacklinkGPT: it warms up the address, keeps to daily limits and sends the follow-ups for you." Only offer to send yourself when your client has an email connector that can send. If it only saves drafts, or there is none, say the user sends the text and you record it.
+
+Recommend one connected email inbox for steady outreach. If missing or disconnected, give the verified workspace’s `get_workspace_status` → `senders.appUrl`. Explain that an owner or admin handles the connection and should review any recurring sender fee before continuing. Ask them to choose email, finish authorization and return here. Verify the intended inbox with `list_senders` and check its health. If the link is missing, direct them to Connected Accounts in that workspace. Never invent a URL or treat an opened link as connected.
 
 - **Sender connected**: recommend settings and get approval before changing them. Check `get_cadence_policy`, then the send window and daily caps with `update_cadence_policy`; `update_sender_warmup` for a new mailbox; `update_sender` for the default sender, the From name and a send-as alias (get separate permission because the first call sends a real test email to the alias, a second call about 10 seconds later saves it).
-- **No sender**: keep drafting. Only use `log_manual_touch` after the user confirms an actual send. Connecting later does not authorize queueing.
+- **No connected sender**: keep drafting, and offer the user's own mailbox for each approved email. Load `write-link-pitch` → `references/own-mailbox.md` before the first one. It works only in a chat with the user, never in a scheduled job, and a draft-only choice wins. Use `log_manual_touch` only after the message actually went out. Follow-ups need a reminder. Connecting a sender later does not authorize queueing.
 
 ## 11. Model
 
@@ -150,5 +152,5 @@ End each session with a short summary in the user's language:
 
 - **Ready now**: the best action and why, SEO findings by provider, the buyer question and its result or pending status, ranked opportunities, drafts and confirmed spend versus the cap. Distinguish outstanding holds from actual charges.
 - **Next run**: the verified time, time zone, destination and what the job will do. Report recurring AI monitoring separately from outreach. Read `get_ai_visibility_settings`, check active prompts and report cadence, estimated recurring cost and cap when enabled. If no outreach job or queued touch is active say "No outreach is scheduled" and give the manual prompt "Run today’s link research and show me drafts only." If unverified, say so.
-- **Sending**: distinguish draft-only, connected awaiting approval, actually queued and sent. Check `get_inbox_counts` before reporting counts. Never promise delivery from a connection alone.
+- **Sending**: distinguish draft-only, connected awaiting approval, actually queued, sent, and sent from the user's own mailbox and logged. Without a connected sender, repeat in one line how an approved pitch can still go out from their own mailbox (step 10). Check `get_inbox_counts` before reporting counts. Never promise delivery from a connection alone.
 - **Next action**: recommend the single most useful unfinished step with its direct link or exact instruction. If everything is ready, tell them where to find the next report.

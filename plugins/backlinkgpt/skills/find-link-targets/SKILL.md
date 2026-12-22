@@ -2,8 +2,8 @@
 name: find-link-targets
 description: Find real pages that could link to the user's site and save them to BacklinkGPT's prospect memory. Use for "find link opportunities", "find backlink targets", "who links to my competitors but not me", "which pages do AI answers cite for my category", "find best X lists to get on", or as the sourcing step of the daily routine. Covers pages AI answers cite (list_ai_visibility_targets, or create_ai_overview_check for Google's AI Overviews), competitor link gaps (find_link_intersection, list_site_backlinks, list_site_top_pages), roundups and alternatives pages (research_keywords to pick the queries, search_serp), Search Console queries near page 1, unlinked mentions and nofollow upgrades, dedupe, and saving with create_prospect or import_prospects. Works with the user's own SEO data when the workspace runs no metered tools. BacklinkGPT never hunts on its own, so the pages come from the agent.
 metadata:
-  version: "3.2.6"
-  updated: "2026-12-20"
+  version: "3.2.7"
+  updated: "2026-12-21"
 ---
 
 # Find link targets
@@ -42,7 +42,7 @@ A caution from our own data: pages mined from competitor backlinks were mostly i
 For every candidate, before any paid read:
 
 1. Normalize the URL: https, no `www.`, no tracking parameters, no trailing slash, no fragment.
-2. `list_prospects` by URL and domain, and `list_engagements` with `search: <domain>`. Skip anything with a verdict, a live or stopped engagement, or a thread. One thread per company: sister sites and microsites count as the same company.
+2. `list_prospects` by URL and domain, `list_engagements` with `search: <domain>`, and `list_inbox_items` with `mailbox: "sent"` and `searchQuery: <domain>` (pitches sent from the user's own mailbox have no engagement). That search only matches names, addresses and message text: for a site already in the list, also check its contacts' threads (`list_contacts` with `prospectUrl`, then `list_message_threads`). Skip anything with a verdict, a live or stopped engagement, or a thread. One thread per company: sister sites and microsites count as the same company.
 3. Skip excluded domains, `no_contact` competitors, the user's own sites, community platforms (Reddit, Quora, YouTube, forums: no editor to pitch), review-site category pages (they need a vendor profile, not a pitch), job boards and course marketplaces.
 4. One page per domain per run unless two pages are clearly different asks.
 

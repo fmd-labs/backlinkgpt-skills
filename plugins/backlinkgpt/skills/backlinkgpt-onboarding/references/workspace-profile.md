@@ -50,6 +50,7 @@ Each is one sentence in the user's words, plus a scope. Good ones are narrow and
 
 - `outreach`: "New first pitches that pass every check go out without asking, up to the daily limit."
 - `outreach`: "Follow-up bumps and last touches on our own sequences go out without asking."
+- `outreach`: "In our chats, send first pitches that pass every check from my own Gmail without asking, up to three a day." Approvals that don't name the user's own mailbox cover connected senders only, and this one never applies to a scheduled run.
 - `replies`: "Answer link-detail requests (URL, anchor, snippet) on agreed deals without asking."
 - `deals`: "Accept a quote within the lower of the page walk-away and workspace maximum for a visible page."
 - `deals`: "Review invoices for all unpaid link deals in the daily routine."

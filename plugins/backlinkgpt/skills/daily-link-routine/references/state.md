@@ -46,4 +46,4 @@ Persist each approval independently as `approved`. Keep pending pairs together a
 
 - `get_engagement` (real send times, touch count, conversation ids) and `get_conversation` beat any note. A held draft may already have gone out through the app.
 - A "waiting on them" item is never carried forward from state: read the newest message date on the thread every run.
-- A thread the user answered from their own mailbox only exists in BacklinkGPT once logged (`log_manual_touch`), or pulled with `sync_mailbox_thread` when that mailbox is connected.
+- A message sent or received in the user's own mailbox only exists in BacklinkGPT once logged (`log_manual_touch`), or pulled with `sync_mailbox_thread` when that mailbox is connected. A pitch logged this way has a conversation but no engagement: find it with `list_message_threads` or in `list_inbox_items` with `mailbox: "sent"`, never in `list_engagements`.

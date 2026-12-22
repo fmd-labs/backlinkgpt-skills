@@ -2,7 +2,7 @@
 name: write-link-pitch
 description: Write the first outreach message and follow-ups for a backlink request, check them, and queue or hand them to the user. Use when drafting a link pitch, an "add us to your list" email, a resource page or link insertion request, a nofollow upgrade, a data pitch to a journalist, a follow-up sequence, a LinkedIn note, or as the writing step of the daily routine. One checkable fact from their page as the opener, one ask, short plain text, no links in the first touch, no em dashes, a different skeleton for every message, snippets for reusable lines, check_draft or batch_check_drafts before anything is queued, create_engagement or batch_create_engagements with follow-up steps. BacklinkGPT never drafts, so every message is the agent's.
 metadata:
-  version: "3.1.2"
+  version: "3.2.0"
   updated: "2026-12-21"
 ---
 
@@ -20,7 +20,7 @@ Email first: prospects contacted on LinkedIn first won a link 0.2% of the time a
 - Their page, read today if the notes are thin or old (`read_page` or your own fetch). You may only state what the page shows.
 - The target page and the site positioning (`list_target_pages`). Describe it only from what it shows.
 - The contact (`get_contact`): byline author or not, a real first name or a role word.
-- History with this person (`get_outreach_history`, `get_conversation`): never pitch twice, honor what they said before.
+- History with this person: `get_contact` (engagements), `list_message_threads` with the `contactId` (every thread, also emails logged from the user's own mailbox, which have no engagement), then `get_conversation`. An imported read-only thread is read with `list_messages` instead. Never pitch twice, honor what they said before.
 - `get_workspace_profile`: sender, sign-off, voice, proof points, register per language, money rules. `list_snippets` for reusable lines.
 
 **Skip gate.** No specific, checkable fact about their page, no message. List the page as evaluate with the reason and move on.
@@ -73,7 +73,7 @@ Write them now, as one sequence on the same thread; a human reply cancels every 
 
 Later: `set_follow_up_steps` to rewrite pending steps, `queue_touch` / `batch_queue_touches` for one more message (an email follow-up replies in the thread: leave the subject out; for a sequence that ended without a reply, one approved last email in its thread with `reopenStopped: true`, at least 60 days after its last touch, never a new `create_engagement` to the same person), `update_attempt` to fix a queued text or time, `reschedule_attempt`, `cancel_attempt`, `stop_engagement`.
 
-**No sender**: give the user the text (or a draft in their mailbox if your connector can), and once sent, log it with `log_manual_touch` (the contact must exist: `create_contact`). Put the follow-up date in a reminder (`create_reminder`).
+**No connected sender**: approved emails can still go out from the user's own mailbox, through your client's email connector or by hand. Load `references/own-mailbox.md` first and follow it: only in a chat with the user, only a message they approved, history and exclusions checked by you, sent once, then logged with `log_manual_touch`. Follow-ups are not queued there, so each one gets a reminder (`create_reminder`). In a scheduled run or in draft-only mode, return the text instead.
 
 **LinkedIn**: the invite note never pitches: no ask, no link, no mention of the email, at most 200 characters (300 on a paid LinkedIn account). After they accept: "Thanks for connecting." without the name, then straight to the point with the page title, the ready-to-paste line and the ask.
 

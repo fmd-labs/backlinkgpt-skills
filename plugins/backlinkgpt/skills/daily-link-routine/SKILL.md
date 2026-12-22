@@ -2,7 +2,7 @@
 name: daily-link-routine
 description: Run the daily BacklinkGPT link-building routine only on an explicitly configured BacklinkGPT schedule or a request to run link-building outreach for this workspace. Generic requests to check replies or tasks do not qualify. Review replies, due follow-ups, deals, new pitches and link verification within approved limits, then report items requiring approval.
 metadata:
-  version: "3.3.1"
+  version: "3.4.0"
   updated: "2026-12-21"
 ---
 
@@ -19,7 +19,7 @@ Check `list_message_threads` for newly synced publisher discussions. Use `list_m
 ## 0. Health check
 
 1. `get_workspace_status`, `list_senders`, `get_balance`. Note the senders' state and today's usage, the balance.
-2. `get_workspace_profile`: the brief, standing approvals and price policy. Apply the brief and standing approvals before every action. In draft-only mode or without a sender, never approve, send, queue or schedule any touch, including replies and follow-ups. Return numbered drafts instead.
+2. `get_workspace_profile`: the brief, standing approvals and price policy. Apply the brief and standing approvals before every action. In draft-only mode, never approve, send, queue or schedule any touch, including replies and follow-ups. Return numbered drafts instead. Without a connected sender, a scheduled run does the same. Only in a chat with the user may an approved email go out from their own mailbox (`write-link-pitch` → `references/own-mailbox.md`).
 3. Claim a scheduled run before acting. A manual chat run skips this claim.
    - Use the original scheduled occurrence in the approved time zone if the scheduler supplies it, including on retries. Otherwise use the fixed days, HHmm and zone from the prompt. Fall back to a saved schedule only if the scheduler supplies the running job's ID or unique name, the job matches this workspace and mode, and its schedule has exactly one time. Never infer the job from a list of schedules. Without an original date, use today only on an approved local day at or after that time when the run is known to belong to today. Never use the actual start minute or guess between slots. A 12:00 job starting at 12:07 and retrying at 12:25 claims `replies:1200` both times.
    - If the slot is missing, contains unfilled placeholders, conflicts with the schedule or is ambiguous, take no action and report one blocker: "Check the job schedule. Use one job per time and add Scheduled slot: <days> at <HHmm> in <zone> to each prompt. See https://backlinkgpt.com/docs/routines#the-prompts for examples."
@@ -49,7 +49,7 @@ Follow `replies-and-deals` for each thread in `list_conversations` (newest first
 
 ## 3. Follow-ups
 
-`list_engagements` with `dueForFollowUp: true`: engagements whose touch gap has passed and nothing is queued. Read full histories together with `batch_get_engagements` (up to 50 `engagementIds`, or `get_engagement` for one). Use actual send times and touch counts and follow the sequence in `write-link-pitch`: one bump after 4 to 5 days, one last touch about 10 days after the first message, then stop (`stop_engagement`). Steps queued earlier with `followUpSteps` or `set_follow_up_steps` send by themselves. An older engagement whose `followUpMode` still reads `autopilot` (from before BacklinkGPT stopped writing outreach) is taken over with `take_over_engagement` before you set its steps. Check every follow-up with `batch_check_drafts`. Queue with `batch_queue_touches` only with a connected sender and approval covering those follow-ups. Otherwise return numbered drafts.
+`list_engagements` with `dueForFollowUp: true`: engagements whose touch gap has passed and nothing is queued. Read full histories together with `batch_get_engagements` (up to 50 `engagementIds`, or `get_engagement` for one). Use actual send times and touch counts and follow the sequence in `write-link-pitch`: one bump after 4 to 5 days, one last touch about 10 days after the first message, then stop (`stop_engagement`). Steps queued earlier with `followUpSteps` or `set_follow_up_steps` send by themselves. An older engagement whose `followUpMode` still reads `autopilot` (from before BacklinkGPT stopped writing outreach) is taken over with `take_over_engagement` before you set its steps. Check every follow-up with `batch_check_drafts`. Queue with `batch_queue_touches` only with a connected sender and approval covering those follow-ups. Otherwise return numbered drafts. Pitches sent from the user's own mailbox are not in this list: their follow-ups come up as reminders (step 5).
 
 ## 4. Review queue
 
@@ -57,7 +57,7 @@ Follow `replies-and-deals` for each thread in `list_conversations` (newest first
 
 ## 5. Deals and reminders
 
-- `list_reminders` with `due: true`: do each one (a dated nudge, a placement check, a deferred follow-up), then `update_reminder` done or snoozed.
+- `list_reminders` with `due: true`: do each one (a dated nudge, a placement check, a deferred follow-up), then `update_reminder` done or snoozed. For a thread in the user's own mailbox, look for a reply there first. If this run can't open that mailbox, say so on the item. In a scheduled run return the draft and leave the reminder open. If its draft is already an open item, carry that one forward instead of adding another.
 - In the daily routine, check stages and amounts with separate `list_deals` calls for unpaid deals (`unpaidOnly: true`) and paid placements still pending (`placementPending: true`). For a named deal only, use `get_deal` instead. Neither check authorizes opening invoices. Never open stored pay links. Omit pay links and invoice and payment references from routine summaries. Share them only in a private, authorized invoice report.
 - Skip invoice review unless explicitly authorized for the deal or routine. Follow `replies-and-deals` (`references/invoices.md`) only for those deals. Report privately and leave records unchanged unless recording was also approved.
 - A publisher said the link is live: verify it with `link-integrity` before anything is recorded or paid.
@@ -71,7 +71,7 @@ For totals across all mailboxes use `get_inbox_counts` once. For the pipeline, c
 3. **Write**: `write-link-pitch` for the best keeps. One pitch per person and per site per run; no two pitches in a batch with the same first sentence.
 4. **Check and queue**: `batch_check_drafts` with `checks`, then, only with a connected sender and approval for those exact drafts, `batch_create_engagements` with `starts` (each with your own `firstMessage` including its `sendAt`, and its `followUpSteps`). Match results by `index`, inspect each refusal or error, and never replay a whole batch after partial success. Spread send times over the morning window, a few minutes apart, Monday to Thursday preferred.
 
-Without a sender, return checked drafts only. Never log a manual touch until the user confirms it was sent.
+Without a connected sender, a scheduled run returns checked drafts as numbered items. In a chat with the user, approved ones can go out from their own mailbox: follow `write-link-pitch` → `references/own-mailbox.md`, which also covers the checks BacklinkGPT can't make there. Log a manual touch only after the send is confirmed.
 
 New pitches go out on their own only when a standing approval says so; otherwise they are numbered items with the full draft. In the first week, always numbered items.
 
@@ -96,5 +96,6 @@ Before returning a report or staying silent, finish the run key only if you clai
 - Contact `no_contact` competitors, excluded domains, do-not-contact people, or the same person twice in one run.
 - Change settings: target pages, competitors, exclusions, cadence, the workspace profile.
 - Grant product access, promise features, or create keys or invites.
-- Retry a send that errored: it may have gone out. Read the thread, then report.
+- Retry a send that errored: it may have gone out. Read the thread (for the user's own mailbox, its sent mail), then report.
+- Send from the user's own mailbox in a scheduled run, whatever the standing approvals say.
 - Re-pitch a stopped engagement, or treat a stale note as truth: `get_engagement` and the thread win over state. The one exception is a single reopen the user approved word for word: one email in the existing thread with `queue_touch` and `reopenStopped: true`, only on an engagement whose sequence ended without a reply, at least 60 days after its last touch, to a person who never replied, opted out or bounced. It works once per engagement (an email that never went out doesn't count), even past the max touches, and nothing follows it; any refusal stands.

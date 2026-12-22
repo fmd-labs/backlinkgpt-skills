@@ -2,7 +2,7 @@
 name: judge-link-targets
 description: Decide whether a prospect page is worth a link pitch, what to ask for, and who to contact. Use after sourcing, when the user asks "is this a good link target", "review these prospects", "is this link seller worth it", "who should I email at this site", or in the daily routine before writing pitches. Judges the page, not the domain (the visibility rule, AI citations and their persistence, code gates, spam, language, duplicates, value times win odds), with read_page, get_site_metrics and list_site_keywords or your own data, records keep or drop with create_prospect and batch_set_prospect_verdicts, and picks and verifies one contact with find_contacts and verify_emails. BacklinkGPT never judges on its own, so every verdict is the agent's.
 metadata:
-  version: "3.2.3"
+  version: "3.2.4"
   updated: "2026-12-21"
 ---
 
@@ -32,7 +32,7 @@ So: visible pages go first; invisible pages may get a free pitch only to fill an
 
 ## Order: cheapest first
 
-1. **URL gates (free).** Drop community and social platforms, excluded domains, `no_contact` competitors, the user's own sites, and anything already in memory (`list_prospects`) or already worked (`list_engagements` with `search`).
+1. **URL gates (free).** Drop community and social platforms, excluded domains, `no_contact` competitors, the user's own sites, and anything already in memory (`list_prospects`) or already worked (`list_engagements` with `search`, and `list_inbox_items` with `mailbox: "sent"` and `searchQuery` for pitches sent from the user's own mailbox).
 2. **Read the page.** `read_page` (metered) or your own fetch: canonical, noindex, language, links to the user (followed or not), outbound links followed or not, sponsored or advertorial labels, the publish or update date. A bot-challenge page carrying noindex is not the page's noindex: read it again another way, or mark it unknown. Unreadable is evaluate, never drop.
 3. **Content gates.** Gone (404, 410, not-found page, redirect home): drop. Already links to the user, followed, indexed: drop (note the link). Thin, a copy (staging host, foreign canonical, syndication notice), page spam (sells engagement, leaked AI text, gambling or adult density), a language no target page has (try its hreflang alternate first): drop. Nofollow link to the user: ask `follow_upgrade`. Brand named without a link: ask `link_existing_mention`.
 4. **Judge.** Page type, a real list or not, publisher type, direct competitor or not, editorial quality, quality flags, the one best target page and its fit, win likelihood, the ask. Definitions in the rubric.

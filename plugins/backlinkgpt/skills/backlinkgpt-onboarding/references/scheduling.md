@@ -18,7 +18,7 @@ For daily and reply checks, create one job per approved time. Replace `<days>`, 
 
 When upgrading older jobs, inspect their schedules first. Keep jobs with reliable occurrence metadata or a complete fixed slot in the prompt. A saved schedule alone is enough only when the scheduler identifies the running job by ID or unique name, the workspace and mode match, and the agent can read its days, single time and zone. Otherwise show the user the replacement prompts below and get approval before changing the schedule. Pause the old job before enabling its replacements. Start on the next scheduled day if the old job already ran today. Keep the existing days, time zone, permissions and private destination.
 
-These templates default to draft-only. Only replace that restriction when the user explicitly authorizes other actions for this job. Write the precise scope and limits in the prompt and verify them after saving.
+These templates default to draft-only. Only replace that restriction when the user explicitly authorizes other actions for this job. Write the precise scope and limits in the prompt and verify them after saving. Sending in a job needs a connected sender. No job sends from the user's own mailbox: it returns drafts to approve in chat.
 
 Daily:
 
