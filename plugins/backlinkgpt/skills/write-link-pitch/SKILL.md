@@ -2,8 +2,8 @@
 name: write-link-pitch
 description: Write the first outreach message and follow-ups for a backlink request, check them, and queue or hand them to the user. Use when drafting a link pitch, an "add us to your list" email, a resource page or link insertion request, a nofollow upgrade, a data pitch to a journalist, a follow-up sequence, a LinkedIn note, or as the writing step of the daily routine. One checkable fact from their page as the opener, one ask, short plain text, no links in the first touch, no em dashes, a different skeleton for every message, snippets for reusable lines, check_draft or batch_check_drafts before anything is queued, create_engagement or batch_create_engagements with follow-up steps. BacklinkGPT never drafts, so every message is the agent's.
 metadata:
-  version: "3.2.0"
-  updated: "2026-12-21"
+  version: "3.2.1"
+  updated: "2026-12-26"
 ---
 
 # Write a link pitch

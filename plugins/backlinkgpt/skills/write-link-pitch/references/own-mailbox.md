@@ -34,7 +34,7 @@ All of these, or return the text as a draft:
 
 **The send errored or you can't tell.** Never retry. Look in the mailbox's sent mail for that recipient and subject. Found: log it. Not found, or you can't look: log nothing, tell the user, and send again only after they checked and said yes. If it was a numbered item, set its status to `unclear`: the old yes is used up.
 
-**The log errored.** The email is out, so never send it again. Look for it with `list_message_threads` and the `contactId` before logging again: a second log is stored as a second message. If it still fails, tell the user which email is not recorded.
+**The log errored.** The email is out, so never send it again. Log it again with the same `occurredAt`, subject and body: a message that was stored after all is not stored twice (`alreadyLogged`). With another time, subject or text it is a second message. If it still fails, tell the user which email is not recorded.
 
 **The connector only saves drafts, or there is none.** Make the same checks, then give the user the text, or save it as a draft in their mailbox if they want that. They send it. Log it once they confirm it went out, with the text they actually sent. Until then, set a reminder to ask: an unconfirmed message is neither sent nor free to send again.
 
