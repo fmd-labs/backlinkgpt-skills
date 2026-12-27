@@ -22,6 +22,8 @@ Never keep in agent state what one of the other tools holds: two copies drift.
 | `run:<YYYY-MM-DD>:<mode>:<HHmm>` | `{ "startedAt": "...", "status": "done", "spend": 1.84 }`. Claim each scheduled local time as `running` with `expectedVersion: 0`: the write that succeeds owns the run, a refused one means another run already has it |
 | `cursor` | the `list_events` cursor of the last run |
 | `needs-you` | `{ "reportDate": "...", "items": [{ "n": "LB1", "reportDate": "...", "kind": "reply", "site": "...", "contact": "...", "engagementId": "...", "conversationId": "...", "attemptId": null, "proposedAction": "...", "draft": { "subject": "...", "body": "..." }, "status": "open" }] }` |
+| `run-mode` | `{ "mode": "run", "reason": null }` or `{ "mode": "drafts", "reason": "..." }`. Only the switch-on in `backlinkgpt-onboarding` → `references/run-mode.md` writes `run` |
+| `run-mode-failures` | how many scheduled runs in a row did not finish, a number |
 | `next-up` | a short list of what the next run must do first |
 | `verdicts` | park and close decisions with one-line reasons ("parked: only swaps with DR 60+"), so later runs don't argue them again |
 

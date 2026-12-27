@@ -22,15 +22,17 @@ Should I send the link and a screenshot?
 Jane
 ```
 
-About 55 words. With a paid line (budget above $0, a normal site):
+About 55 words. With the full deal (the profile allows swaps and a budget above $0, a normal site), which is the usual first pitch:
 
 ```text
 ...made for freelancers who work alone.
 
-If additions to the page are paid, we're open to that.
+In return I can add your list to the "Getting paid" section of our invoicing guide. {{stats_line}} If a swap doesn't suit you, we're also open to a paid inclusion.
 
 Should I send the link and a screenshot?
 ```
+
+Budget above $0 but no swap to offer: "If additions to the page are paid, we're open to that." instead of that paragraph.
 
 ## resource_link
 

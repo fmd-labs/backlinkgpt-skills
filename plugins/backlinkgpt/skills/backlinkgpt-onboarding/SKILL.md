@@ -2,8 +2,8 @@
 name: backlinkgpt-onboarding
 description: Guide a new or returning BacklinkGPT user from a website to their first backlink prospects, checked draft and working routine. Use when a user wants to start building backlinks for a site, connect BacklinkGPT, finish BacklinkGPT setup or diagnose an inactive BacklinkGPT routine, or get_workspace_status shows incomplete onboarding. Turn search data and one buyer question into ranked publishers and pitches. Guide Google Search Console, Bing and email setup. Resume unfinished work across sessions.
 metadata:
-  version: "3.7.0"
-  updated: "2026-12-21"
+  version: "3.8.0"
+  updated: "2026-12-27"
 ---
 
 # BacklinkGPT onboarding
@@ -47,7 +47,7 @@ Use `find-link-targets`, `judge-link-targets` and `write-link-pitch` in preview 
 1. Choose one destination and say why. For a product with few resources, look for a relevant independent comparison or resource list. For original research, find articles where the data supports a specific claim.
 2. Open each candidate. Show up to three distinct publishers with a clickable page, the specific section or fact you checked and the edit that would help readers. Rank the strongest first. Label unknown traffic or contact details. Skip weak pages. If nothing fits, give a concrete asset outline and the next search to try instead of inventing an opportunity.
 3. Write one short email for the best fit. Use a verifiable opener and one free editorial ask. Run `check_draft` with both page URLs when available. Resolve findings. Verify claims yourself even on a pass. If checks, identity or contact are missing, label it a draft for review. Never invent a sender, endorsement or recipient.
-4. Propose the strongest target, audience, tone, exclusions and buyer question. Recommend up to three drafts per working day, approval before outreach, no swaps and no publisher payments by default. Separate any credible paid opportunities for review. Ask about clients and partners to exclude.
+4. Propose the strongest target, audience, tone, exclusions and buyer question. Recommend up to three drafts per working day and approval before outreach. Recommend the first-pitch offer that gets answers: a link swap from one of the user's guides and one line that they are open to a paid inclusion, with no price in it. Ask for it as one question together with the most they would ever pay for one link, and say in the same breath that every price and payment stays their decision and that Google treats paid followed links as link spam. A no to either part is saved as a no. Ask about clients and partners to exclude.
 5. Present one compact proposal with explicit scope. For example, "Shall I save these settings and use up to $X of your available balance once to check this AI question, research search rankings and competitors, discover and evaluate pages, and find and verify contacts? I’ll bring back the five strongest matches and up to three drafts if enough qualify. No automatic renewals, messages or publisher payments." Replace $X with the verified one-time amount, at most $1 for the starter campaign. For credit wallets use the approved credit units instead. Show the exact public buyer question, destination engine and market. Ask separately before disclosing any private search-derived terms or variants, even for one lookup. Offer a no-spend path. A yes covers only what was shown. Never assume a new allowance on return.
 
 ## After approval
@@ -76,6 +76,7 @@ Include clients, partners, investors and other owned sites in the exclusion chec
 - **Brief**: summary, audience, proof points (facts outreach may state, each with what it measures), voice, notes (sender name and exact sign-off, language register, never-say list, daily limit of new conversations, spend budget per run).
 - **Standing approvals**: decisions the user makes once so the routine stops asking ("follow-up bumps go out without asking", "swaps from blog guides are fine"). Record one only in the user's own words, with a scope (`all`, `outreach`, `replies`, `deals`, `swaps`, `pricing`).
 - For scheduled deal checks, ask separately whether to review invoices and whether to record verified invoices. Both default to off. Save each explicit opt-in under `deals` with the deals it covers. Neither permits sharing billing details or paying.
+- **First-pitch offer** (in `brief.notes`): whether first emails may offer a swap, and whether they may say the user is open to a paid inclusion. Permission to offer, never to agree or pay. A no here wins over the price policy.
 - **Price policy**: currency, `maxPerLink`, `walkAwayTiers` by page traffic, `neverPayFor` (nofollow, sponsored, ugc, rented, expiring), `askTheirPriceFirst`. A user who never pays sets `maxPerLink` to 0.
 - **Billing**: company, address, VAT id, invoice email, given to publishers only when an invoice is due. Never invent one.
 
@@ -91,7 +92,7 @@ After the first result, lead with the next useful action. The sections below are
 
 1. Present the strongest result. Lead with the most useful missing connection. If both search providers are absent, recommend Google first and explain how Bing can import the verified site. For outreach, guide email setup (step 10). Never wait on a connection to do authorized research.
 2. Review the first campaign drafts. Count them toward today’s limit. Use step 13 only for remaining work.
-3. Propose weekday delivery of drafts (step 12). Give a concrete time and destination. Ask for the missing time zone and approval together. Do not silently choose manual mode.
+3. Propose the routine (step 12): how much should run on its own, at which time, delivered where. Ask for the missing time zone and approval together. Do not silently choose manual mode.
 4. Return to each unfinished search provider, then optional ongoing AI monitoring. Never hide Bing because Google is connected, or vice versa. Give one clear next action and keep the rest visible in a short pending list.
 
 Offer one connection at a time, explain its benefit and cost, provide the exact next click and verify it on return. Continue unrelated work if a connection stalls. Recheck status after interruptions. Do not ask the user to repeat earlier answers.
@@ -111,7 +112,7 @@ Follow the privacy checks in `ai-visibility` before any external query or prompt
 
 ## 9. Who does what
 
-The user's agent researches and drafts. BacklinkGPT stores the work and delivers approved messages through connected senders. Without one, approved emails can go out from the user's own mailbox in a chat (step 10). Keep the agreed draft limit and research budget in the brief. If asked for more autonomy, propose precise actions and limits. Keep everything else subject to review. Only save explicit ongoing permissions as standing approvals.
+The user's agent researches and drafts. BacklinkGPT stores the work and delivers approved messages through connected senders. Without one, approved emails can go out from the user's own mailbox in a chat (step 10). Keep the agreed draft limit and research budget in the brief. For more autonomy, use the run mode in step 12, with its precise actions and limits. Keep everything else subject to review. Only save explicit ongoing permissions as standing approvals.
 
 ## 10. Sending
 
@@ -128,6 +129,16 @@ Recommend the strongest model the platform offers, with extended thinking on. Ju
 
 ## 12. Schedule the routine
 
+Ask one question first: **"How much should I run on my own?"**
+
+| Mode | What happens | When to recommend |
+| --- | --- | --- |
+| **Run it, ask me about money** | Finds pages, sends first pitches and follow-ups within a daily limit, answers simple replies, checks links. Prices, payments, swaps to agree and anything unusual come back as numbered items. | A sender is connected and the user approved the first pitches |
+| **Drafts only** | The same research, but every message waits for a yes. | No sender yet, or the user wants to read everything first |
+| **Manual** | Nothing runs until the user asks. | Only when the user picks it |
+
+Say that the first mode is the goal and drafts are the way there. It needs an explicit choice after the user has seen what it covers: load `references/run-mode.md` for the preconditions, the exact approvals to save, the test and the prompts. Silence, "sounds good" about a draft, or a yes to setup never switches it on.
+
 Use the bundled skills or the workspace's `get_skill` tool. Leave installation and account connections to the user. Agree on the jobs, time zone, permitted actions and private report destination before scheduling anything. Recommend weekday drafts at 07:00 in the user’s confirmed time zone, delivered to a private destination. Offer reply checks when a sender is ready and the weekly report on Monday. Enable only explicitly approved jobs. Check existing jobs before creating any. For draft-only jobs, save the explicit draft-only restriction in the prompt itself, including replies and follow-ups. Verify each saved prompt, schedule, destination, next run and permissions. If scheduling is unavailable, supply the ready-to-use prompt and leave the step open. See `references/scheduling.md` for platform guidance.
 
 | Job | When | Runs |
@@ -142,7 +153,7 @@ If the user explicitly chooses manual runs only, mark `schedule` done with the n
 
 ## 13. First run with the user watching
 
-Offer to run `daily-link-routine` now in draft-only mode. Once agreed, reuse the preview research, recheck eligibility and show the drafts. Explicitly prohibit sending, queueing, approving and scheduling touches during this run, even if an older standing approval permits them. Keep the agreed limit across the preview and run. Queue nothing without separate approval of the exact messages. If the user later authorizes a job to queue outreach, list every message it queues in its daily report for the first week of that permission.
+Offer to run `daily-link-routine` now in draft-only mode. Once agreed, reuse the preview research, recheck eligibility and show the drafts. Explicitly prohibit sending, queueing, approving and scheduling touches during this run, even if an older standing approval permits them. Keep the agreed limit across the preview and run. Queue nothing without separate approval of the exact messages. These drafts are also the check before the run mode: once the user has approved the first ones, offer it (step 12). In its first week the daily report lists every message it sent or queued, in full.
 
 ## Finish with a verified handoff
 

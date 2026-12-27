@@ -10,11 +10,12 @@ Infer what the site and existing profile establish. Propose the missing defaults
 2. **Voice.** Start with plain, concise language. If the user wants closer matching, offer to use examples they provide (for tone only, never copied). Learn from edits to the first draft.
 3. **Facts we may state.** Every first-person claim in outreach must come from this list: real numbers with what they measure and when ("4,000 paying freelancers, September"), customers the user allows naming, what the product does not do.
 4. **Language register.** Per language: German cold email usually "Sie" until the other side writes "du"; French "vous". Switch only when they do.
-5. **Money.** The most they pay for one link (0 means never), and whether to ask the publisher's price before naming one (recommended: yes). The walk-away ladder by page traffic (below). What they never pay for.
-6. **Limits.** Start with up to three drafts per working day, no automatic sends, spend budget per run and per week for metered tools.
-7. **What always needs their yes.** Default: any money, any price reply, swaps, universities, schools, hospitals, government bodies and charities, ask-first competitors, anything legal or angry, anything outside the profile.
-8. **What they approve once.** Save only an explicit ongoing instruction with a clear scope and limits. A one-time yes or "just do it" is not standing approval.
-9. **Billing details** for invoices: company, address, VAT id, invoice email, PayPal if used.
+5. **The first-pitch offer.** May first emails offer a link swap, and may they say the user is open to a paid inclusion? Save both answers. Recommend yes to both, with no price named. An offer agrees to nothing.
+6. **Money.** The most they pay for one link (0 means never), and whether to ask the publisher's price before naming one (recommended: yes). The walk-away ladder by page traffic (below). What they never pay for.
+7. **Limits.** Start with up to three drafts per working day, no automatic sends, spend budget per run and per week for metered tools.
+8. **What always needs their yes.** Default: any price, any payment, agreeing a swap, universities, schools, hospitals, government bodies and charities, ask-first competitors, anything legal or angry, anything outside the profile.
+9. **What they approve once.** Save only an explicit ongoing instruction with a clear scope and limits. A one-time yes or "just do it" is not standing approval.
+10. **Billing details** for invoices: company, address, VAT id, invoice email, PayPal if used.
 
 ## What goes where
 
@@ -24,7 +25,7 @@ Infer what the site and existing profile establish. Propose the missing defaults
 | Who it serves | `brief.audience` |
 | Facts we may state | `brief.proofPoints` (up to 20, each with its meaning) |
 | Voice habits, register per language, sign-off | `brief.voice` |
-| Sender name, never-say list, limits, spend budget, where the report goes | `brief.notes` |
+| Sender name, never-say list, limits, spend budget, the first-pitch offer (swap yes or no, open to paid yes or no), where the report goes | `brief.notes` |
 | Explicit ongoing instructions with scope and limits | `standingApprovals.add: [{ text, scope }]` |
 | Money rules | `pricePolicy` |
 | The most the workspace pays for one link, as a band (`free_only`, `up_to_100`, `100_to_300`, `over_300`) | `linkBudget` |
@@ -46,7 +47,7 @@ Infer what the site and existing profile establish. Propose the missing defaults
 
 ## Standing approvals
 
-Each is one sentence in the user's words, plus a scope. Good ones are narrow and checkable:
+Each is one sentence in the user's words, plus a scope. Good ones are narrow and checkable. The set for "Run it, ask me about money" is in `run-mode.md`. Others:
 
 - `outreach`: "New first pitches that pass every check go out without asking, up to the daily limit."
 - `outreach`: "Follow-up bumps and last touches on our own sequences go out without asking."

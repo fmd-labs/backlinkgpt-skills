@@ -1,9 +1,9 @@
 ---
 name: write-link-pitch
-description: Write the first outreach message and follow-ups for a backlink request, check them, and queue or hand them to the user. Use when drafting a link pitch, an "add us to your list" email, a resource page or link insertion request, a nofollow upgrade, a data pitch to a journalist, a follow-up sequence, a LinkedIn note, or as the writing step of the daily routine. One checkable fact from their page as the opener, one ask, short plain text, no links in the first touch, no em dashes, a different skeleton for every message, snippets for reusable lines, check_draft or batch_check_drafts before anything is queued, create_engagement or batch_create_engagements with follow-up steps. BacklinkGPT never drafts, so every message is the agent's.
+description: Write the first outreach message and follow-ups for a backlink request, check them, and queue or hand them to the user. Use when drafting a link pitch, an "add us to your list" email, a resource page or link insertion request, a nofollow upgrade, a data pitch to a journalist, a follow-up sequence, a LinkedIn note, or as the writing step of the daily routine. One checkable fact from their page as the opener, one ask, the deal in plain words (a swap, or open to a paid inclusion), short plain text, no links in the first touch, no em dashes, a different skeleton for every message, snippets for reusable lines, check_draft or batch_check_drafts before anything is queued, create_engagement or batch_create_engagements with follow-up steps. BacklinkGPT never drafts, so every message is the agent's.
 metadata:
-  version: "3.2.1"
-  updated: "2026-12-26"
+  version: "3.3.0"
+  updated: "2026-12-27"
 ---
 
 # Write a link pitch
@@ -31,14 +31,28 @@ Email first: prospects contacted on LinkedIn first won a link 0.2% of the time a
 
 **Offer** in their format after one short lead-in tied to their page: on a list, the brand plus one factual line shaped like their other entries; on an article, one or two ready-to-paste sentences in its style. Every fact comes from the target page or the profile's proof points.
 
-**What they get** (only what the profile allows; one or two at most):
-- a link swap from a named section of one of the user's own guides (`link-swaps` rules apply)
-- the stats line, as a snippet: `{{stats_line}}` (`set_snippet`), so a refreshed number updates every waiting message
-- a paid line, when the profile's `maxPerLink` is above 0 and the site is not an institution, an ask-first competitor or an invisible page: one plain sentence, no amount ("If additions to the page are paid, we're open to that.")
+**The deal**: say in the first message what they get, so they see a serious offer and not a favor. This is how our own daily outreach is written. Use every part the profile allows (the first-pitch offer in `brief.notes`, `pricePolicy`), in two or three short sentences:
+1. **Swap**: a link back from a named section of one of the user's own guides (`link-swaps` rules apply).
+2. **Stats line**, next to the swap: what the site linking back is worth, as a snippet: `{{stats_line}}` (`set_snippet`), so a refreshed number updates every waiting message.
+3. **Paid line**, when the saved offer says yes to it. A saved no, or `maxPerLink` 0, always wins: "If a swap doesn't suit you, we're also open to a paid inclusion." With no swap to offer: "If additions to the page are paid, we're open to that." Once per message and never with an amount. It opens a talk about money and agrees to nothing: every price they name goes through `replies-and-deals`.
+
+What the page rules out, for the first message and every follow-up:
+
+| Page | Swap | Paid line |
+| --- | --- | --- |
+| University, school, hospital, public body, charity | no | never |
+| Journalist, news desk, data-only pitch | no | never |
+| Links to the user already, or names them without a link | no | no |
+| Ask-first competitor (`seed_only`), link agency | yes | never |
+| `no_contact` competitor | no pitch at all | no pitch at all |
+| A rival nobody classified yet | no pitch: ask the user how to treat it, as a numbered item | no pitch |
+| Invisible page (no search traffic, not cited by AI) | no | no: usually not worth a pitch |
+
+Neither a swap nor money decided in the profile: in a chat, ask once ("May first emails offer a link swap and say you're open to a paid inclusion? You still decide every price. What is the most you'd ever pay for one link?") and save the answers. In a scheduled run, leave the deal out and list the question as an item.
 
 **One ask**: one question, or none when the offer is the ask.
 
-**Shape**: 25 to 80 words in the body, 120 at most; short paragraphs; plain text; no links in the first touch (name the brand; the URL comes when they answer or in the follow-up). Greet by first name; with no real name, greet the site's team by name. Sign off exactly as the profile says. Subject: plain and specific, naming their list or section the way the page does, with the brand; never "Quick", a question hook or an emoji.
+**Shape**: 25 to 80 words in the body, up to 120 with the deal; short paragraphs; plain text; no links in the first touch (name the brand; the URL comes when they answer or in the follow-up). Greet by first name; with no real name, greet the site's team by name. Sign off exactly as the profile says. Subject: plain and specific, naming their list or section the way the page does, with the brand; never "Quick", a question hook or an emoji.
 
 **Language and register**: the page's language, written the way that market writes. German cold email: "Sie" and "Hallo Frau <Nachname>" until they write "du"; then "du" and the first name. Never mix them.
 
@@ -63,8 +77,8 @@ Email first: prospects contacted on LinkedIn first won a link 0.2% of the time a
 
 Write them now, as one sequence on the same thread; a human reply cancels every pending step.
 
-- **Bump**, 4 to 5 working days later: two sentences with one new element (a sharper reason it fits, the target URL now, a refreshed figure). Never "just following up". A plain closing question works: "Swap, paid spot, or not interested? Any answer is fine."
-- **Last touch**, about 10 days after the first message, only for a visible page: ask their price openly if the profile allows paying ("would you consider a paid spot for <brand> in "<title>"? If so, what would you charge?"), or a short exit line otherwise. Big brands and data pitches: no third touch.
+- **Bump**, 4 to 5 working days later: two sentences with one new element (a sharper reason it fits, the target URL now, a refreshed figure). Never "just following up". A plain closing question works. Name only what the first message offered: "Swap, paid spot, or not interested? Any answer is fine.", or "Worth adding, or not a fit? Any answer is fine."
+- **Last touch**, about 10 days after the first message, only for a visible page: ask their price openly if the first message carried the paid line ("would you consider a paid spot for <brand> in "<title>"? If so, what would you charge?"), or a short exit line otherwise. Big brands and data pitches: no third touch.
 - Shorter than the first message. Same register, same sign-off.
 
 ## 5. Queue or hand over
