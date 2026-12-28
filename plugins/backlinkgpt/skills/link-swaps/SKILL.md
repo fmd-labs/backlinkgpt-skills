@@ -1,9 +1,9 @@
 ---
 name: link-swaps
-description: Offer, agree and complete link swaps (reciprocal links) safely, with both legs verified live. Use when a publisher asks for a link in return, proposes an exchange, when the user wants to offer a swap in a pitch, when an ask-first competitor answers, or when an agreed swap is still open. Picks what the user's own pages can offer (list_link_swaps), weighs both sides page by page, records the swap with create_link_swap so BacklinkGPT checks both links daily, and keeps swaps rare and topical.
+description: Use when the user asks BacklinkGPT to offer, agree or check a link swap (reciprocal links), or when a publisher in a BacklinkGPT conversation asks for a link in return, an ask-first competitor answers there, or an agreed swap is still open. General questions about reciprocal links do not qualify. Picks what the user's own pages can offer (list_link_swaps), weighs both sides page by page, records the swap with create_link_swap so BacklinkGPT checks both links daily, and keeps swaps rare and topical.
 metadata:
-  version: "1.2.0"
-  updated: "2026-12-27"
+  version: "1.2.1"
+  updated: "2026-12-28"
 ---
 
 # Link swaps

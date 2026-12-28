@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "backlinkgpt",
-  "version": "0.6.0",
-  "description": "Ten link-building skills for Hermes. Connect the BacklinkGPT server separately with hermes mcp add and OAuth.",
+  "version": "0.7.0",
+  "description": "Link building with your BacklinkGPT workspace: ten skills plus the hosted BacklinkGPT MCP server. OAuth sign-in, no API key. BacklinkGPT is a paid service run by FMD Labs, free to start and pay per use.",
   "author": {
     "name": "FMD Labs",
     "url": "https://backlinkgpt.com"
@@ -18,5 +18,12 @@
     "seo",
     "outreach",
     "search-console"
-  ]
+  ],
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "servers": {
+        "backlinkgpt": { "trust": "untrusted" }
+      }
+    }
+  }
 }

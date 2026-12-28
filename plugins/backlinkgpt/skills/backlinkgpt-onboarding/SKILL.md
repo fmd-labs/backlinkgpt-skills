@@ -1,9 +1,9 @@
 ---
 name: backlinkgpt-onboarding
-description: Guide a new or returning BacklinkGPT user from a website to their first backlink prospects, checked draft and working routine. Use when a user wants to start building backlinks for a site, connect BacklinkGPT, finish BacklinkGPT setup or diagnose an inactive BacklinkGPT routine, or get_workspace_status shows incomplete onboarding. Turn search data and one buyer question into ranked publishers and pitches. Guide Google Search Console, Bing and email setup. Resume unfinished work across sessions.
+description: Use when the user asks BacklinkGPT to set up link building for a site, wants to connect BacklinkGPT, finish its setup or diagnose an inactive BacklinkGPT routine, or when get_workspace_status shows incomplete onboarding. General questions about building backlinks do not qualify. Guides a new or returning BacklinkGPT user from a website to their first backlink prospects, checked draft and working routine. Turns search data and one buyer question into ranked publishers and pitches. Guides Google Search Console, Bing and email setup. Resumes unfinished work across sessions.
 metadata:
-  version: "3.8.0"
-  updated: "2026-12-27"
+  version: "3.9.0"
+  updated: "2026-12-28"
 ---
 
 # BacklinkGPT onboarding
@@ -137,9 +137,9 @@ Ask one question first: **"How much should I run on my own?"**
 | **Drafts only** | The same research, but every message waits for a yes. | No sender yet, or the user wants to read everything first |
 | **Manual** | Nothing runs until the user asks. | Only when the user picks it |
 
-Say that the first mode is the goal and drafts are the way there. It needs an explicit choice after the user has seen what it covers: load `references/run-mode.md` for the preconditions, the exact approvals to save, the test and the prompts. Silence, "sounds good" about a draft, or a yes to setup never switches it on.
+Say that the first mode is the goal and drafts are the way there. It needs an explicit choice after the user has seen what it covers: load `references/run-mode.md` for the preconditions, the exact approvals to save, the test and the prompts. Silence, "sounds good" about a draft, or a yes to setup never switches it on. In Hermes with the BacklinkGPT plugin (its skills are named `backlinkgpt:<skill>`), scheduled runs can't send, so offer drafts only there (`references/scheduling.md`, Hermes).
 
-Use the bundled skills or the workspace's `get_skill` tool. Leave installation and account connections to the user. Agree on the jobs, time zone, permitted actions and private report destination before scheduling anything. Recommend weekday drafts at 07:00 in the user’s confirmed time zone, delivered to a private destination. Offer reply checks when a sender is ready and the weekly report on Monday. Enable only explicitly approved jobs. Check existing jobs before creating any. For draft-only jobs, save the explicit draft-only restriction in the prompt itself, including replies and follow-ups. Verify each saved prompt, schedule, destination, next run and permissions. If scheduling is unavailable, supply the ready-to-use prompt and leave the step open. See `references/scheduling.md` for platform guidance.
+The jobs use the skills bundled with this one. Leave installation and account connections to the user. Agree on the jobs, time zone, permitted actions and private report destination before scheduling anything. Recommend weekday drafts at 07:00 in the user’s confirmed time zone, delivered to a private destination. Offer reply checks when a sender is ready and the weekly report on Monday. Enable only explicitly approved jobs. Check existing jobs before creating any. For draft-only jobs, save the explicit draft-only restriction in the prompt itself, including replies and follow-ups. Verify each saved prompt, schedule, destination, next run and permissions. If scheduling is unavailable, supply the ready-to-use prompt and leave the step open. See `references/scheduling.md` for platform guidance.
 
 | Job | When | Runs |
 | --- | --- | --- |

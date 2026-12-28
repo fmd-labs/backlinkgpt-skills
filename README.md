@@ -101,17 +101,16 @@ On desktop, open **Connect apps**, choose **Add a custom connector**, then **Rem
 
 ### Hermes
 
-Install the ten skills as a portable Hermes plugin, then connect the server through Hermes OAuth. Skip the plugin install if you already installed these skills with the skills CLI. Skip the server setup if this profile already has BacklinkGPT.
+The plugin brings the ten skills and the server. Install it, then sign in (Hermes 1.0 or newer):
 
 ```bash
 hermes plugins install https://github.com/fmd-labs/backlinkgpt-skills/tree/main/plugins/backlinkgpt --enable
-hermes mcp add backlinkgpt --url https://backlinkgpt.com/api/mcp --auth oauth
 hermes mcp login backlinkgpt
 ```
 
-Start a new session in that profile and ask for the workspace status. The portable plugin contains skills only. Hermes manages the OAuth connection separately.
+If the plugin is already installed, run `hermes plugins update backlinkgpt` instead of the first command. Then start a new session in that profile and ask for the BacklinkGPT workspace status. If you installed these skills with the skills CLI before, remove those copies, or Hermes has each skill twice. You don't need `hermes mcp add`. An entry you added that way before stays in use and takes over the plugin's trust setting, unless it sets its own.
 
-See the [scheduling guide](plugins/backlinkgpt/skills/backlinkgpt-onboarding/references/scheduling.md) for prompts and example times. Confirm the profile and time zone before enabling a job.
+The plugin marks the server as untrusted: Hermes asks before every BacklinkGPT tool call, reads included, with Once, Session or Always per tool. In a scheduled run nobody can answer, so Hermes refuses every tool you haven't allowed with Always. See the [plugin README](plugins/backlinkgpt/README.md#hermes) for what to expect and the [scheduling guide](plugins/backlinkgpt/skills/backlinkgpt-onboarding/references/scheduling.md) for prompts, approvals and example times. Confirm the profile and time zone before enabling a job.
 
 ### OpenClaw
 
@@ -127,7 +126,7 @@ Use the [scheduling guide](plugins/backlinkgpt/skills/backlinkgpt-onboarding/ref
 - **A workspace API key** is the credential for an agent that runs on a schedule: it keeps working until you pause or delete it (or until the expiry date you gave it). Owners and admins create keys at [backlinkgpt.com/app/api/keys](https://backlinkgpt.com/app/api/keys). Send it as `Authorization: Bearer <key>` or `x-api-key: <key>` to the MCP URL, or call the REST API directly. Keep the key in the agent's secret store, never in a prompt or a repo.
 - **auth.md** signs the user up, or reaches a workspace, without a browser on the agent's side (no account or key needed yet): point the agent at `https://backlinkgpt.com/auth.md`. It registers with the user's email and shows them a link and a 6-digit code; the user signs in (or creates the account), enters the code and picks or creates the workspace, and the agent receives its own token for the MCP server. That token lasts 60 minutes with no refresh token (the agent exchanges its identity assertion for a new one), and the assertion expires after 30 days (then the user claims again), so it does not belong in a static config header: once the workspace is set up, switch the routine to an API key. The connection shows up under Settings, Security, MCP Clients and is revoked there.
 
-For local skills, copy the folders from `plugins/backlinkgpt/skills/` into the agent's skills directory. Skill folders per platform: Claude Code `~/.claude/skills`, Codex `~/.agents/skills`, Hermes `~/.hermes/skills`, OpenClaw `~/.openclaw/skills`, Gemini CLI `~/.gemini/skills`, Cursor `~/.cursor/skills`.
+For local skills, copy the folders from `plugins/backlinkgpt/skills/` into the agent's skills directory. Skill folders per platform: Claude Code `~/.claude/skills`, Codex `~/.agents/skills`, OpenClaw `~/.openclaw/skills`, Gemini CLI `~/.gemini/skills`, Cursor `~/.cursor/skills`.
 
 ### Any other MCP client
 
@@ -196,11 +195,12 @@ Reading and writing your own data (Search Console and Bing included), `check_dra
 | --- | --- |
 | `.claude-plugin/marketplace.json` | Claude Code marketplace catalog for this repo |
 | `.agents/plugins/marketplace.json` | Codex marketplace catalog for this repo |
-| `plugins/backlinkgpt/` | The BacklinkGPT plugin: shared MCP server config and the ten skills, with manifests for Claude Code, Codex and Hermes (skills only) |
+| `plugins/backlinkgpt/` | The BacklinkGPT plugin: the MCP server config and the ten skills, with manifests for Claude Code, Codex and Hermes |
 | `plugins/backlinkgpt/README.md` | Installation, permissions and examples |
 | `plugins/backlinkgpt/LICENSE` | MIT license included in the plugin |
 | `plugins/backlinkgpt/.claude-plugin/icon.png` | Claude directory icon |
-| `plugins/backlinkgpt/.mcp.json` | The MCP server (`https://backlinkgpt.com/api/mcp`) |
+| `plugins/backlinkgpt/.mcp.json` | The MCP server (`https://backlinkgpt.com/api/mcp`) for Claude Code and Codex |
+| `plugins/backlinkgpt/plugin.json`, `plugins/backlinkgpt/mcp.json` | The Hermes manifest, which marks the server as untrusted, and the same MCP server for Hermes |
 | `plugins/backlinkgpt/skills/<skill>/SKILL.md` | One skill per folder, `name` and `description` in frontmatter |
 | `plugins/backlinkgpt/skills/<skill>/references/` | Longer material a skill loads when it needs it |
 

@@ -1,9 +1,9 @@
 ---
 name: judge-link-targets
-description: Decide whether a prospect page is worth a link pitch, what to ask for, and who to contact. Use after sourcing, when the user asks "is this a good link target", "review these prospects", "is this link seller worth it", "who should I email at this site", or in the daily routine before writing pitches. Judges the page, not the domain (the visibility rule, AI citations and their persistence, code gates, spam, language, duplicates, value times win odds), with read_page, get_site_metrics and list_site_keywords or your own data, records keep or drop with create_prospect and batch_set_prospect_verdicts, and picks and verifies one contact with find_contacts and verify_emails. BacklinkGPT never judges on its own, so every verdict is the agent's.
+description: Use when the user asks BacklinkGPT to judge or review prospect pages or link sellers, or to pick who to contact at a site, and in the BacklinkGPT onboarding or daily routine before pitches are written. General questions about a page, a domain or a link offer that do not involve BacklinkGPT do not qualify. Judges the page, not the domain (the visibility rule, AI citations and their persistence, code gates, spam, language, duplicates, value times win odds), with read_page, get_site_metrics and list_site_keywords or your own data, records keep or drop with create_prospect and batch_set_prospect_verdicts, and picks and verifies one contact with find_contacts and verify_emails. BacklinkGPT never judges on its own, so every verdict is the agent's.
 metadata:
-  version: "3.2.4"
-  updated: "2026-12-21"
+  version: "3.2.5"
+  updated: "2026-12-28"
 ---
 
 # Judge link targets
