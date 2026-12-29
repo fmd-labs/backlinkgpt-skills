@@ -2,7 +2,7 @@
 name: daily-link-routine
 description: Run the daily BacklinkGPT link-building routine only on an explicitly configured BacklinkGPT schedule or a request to run link-building outreach for this BacklinkGPT workspace. Generic requests to check replies or tasks do not qualify. Review replies, due follow-ups, deals, new pitches and link verification within approved limits, then report items requiring approval.
 metadata:
-  version: "3.6.1"
+  version: "3.7.0"
   updated: "2026-12-29"
 ---
 
