@@ -1,9 +1,9 @@
 ---
 name: write-link-pitch
-description: Use when the user asks BacklinkGPT to write, check or queue a link pitch or its follow-ups, or as the writing step of the BacklinkGPT onboarding or daily routine. General email or outreach writing that does not involve BacklinkGPT does not qualify. Covers list additions, resource pages, link insertions, nofollow upgrades, data pitches to journalists and LinkedIn notes. One checkable fact from their page as the opener, one ask, the deal in plain words (a swap, or open to a paid inclusion), short plain text, no links in the first touch, no em dashes, a different skeleton for every message, snippets for reusable lines, check_draft or batch_check_drafts before anything is queued, create_engagement or batch_create_engagements with follow-up steps. BacklinkGPT never drafts, so every message is the agent's.
+description: Use when the user asks BacklinkGPT to write, check or queue a link pitch or its follow-ups, or as the writing step of the BacklinkGPT onboarding or daily routine. General email or outreach writing that does not involve BacklinkGPT does not qualify. Covers list additions, resource pages, link insertions, nofollow upgrades, data pitches to journalists, podcast and interview pitches, and LinkedIn notes. One checkable fact from their page as the opener, one ask, the deal in plain words (a swap, or open to a paid inclusion), short plain text, no links in the first touch, no em dashes, a different skeleton for every message, snippets for reusable lines, check_draft or batch_check_drafts before anything is queued, create_engagement or batch_create_engagements with follow-up steps. BacklinkGPT never drafts, so every message is the agent's.
 metadata:
-  version: "3.3.1"
-  updated: "2026-12-28"
+  version: "3.4.0"
+  updated: "2026-12-29"
 ---
 
 # Write a link pitch
@@ -42,6 +42,7 @@ What the page rules out, for the first message and every follow-up:
 | --- | --- | --- |
 | University, school, hospital, public body, charity | no | never |
 | Journalist, news desk, data-only pitch | no | never |
+| Podcast or interview series | no: the guest is the offer | no |
 | Links to the user already, or names them without a link | no | no |
 | Ask-first competitor (`seed_only`), link agency | yes | never |
 | `no_contact` competitor | no pitch at all | no pitch at all |
@@ -65,6 +66,8 @@ Neither a swap nor money decided in the profile: in a chat, ask once ("May first
 - **follow_upgrade**: thank them for the specific link, ask once whether it could be a normal followed link, offer a small give-back, say the thanks stands either way. No paid line.
 - **link_existing_mention**: quote the mention and ask whether the name could link to the site.
 - **resource_link**, **editorial_mention_link**, **guest_contribution**, referral, earlier thread: `references/pitch-examples.md`.
+- **Podcast or interview** (`guest_contribution`): name one recent episode or interview, who would speak, what they can bring to it, and one or two topics. Speaker and topics come from the entry `guest-slots` the user answered (`find-link-targets`, source 8); none of the topics fits the show, no pitch. Never say the show hasn't covered something. No link request: once a recording is agreed, ask for the link in the show notes and set a reminder to check it.
+- **Fresh figure** for an article that quotes an older one (`data_refresh`): quote their figure with its year, then the user's with its date and who was measured, and ask whether they'd add it with the report as the source. It is a second data point, never a correction. The deal follows the table above.
 - **Data-only pitch** for journalists, news desks, public bodies and big media that never sell or "add a link": offer the user's data (report, dataset, statistics page) as free material for their reporting, with the figures exactly as published and their as-of date. No link request, no money, no ask to edit an old article. A link that follows is earned attribution. Follow-up: a narrower cut of the same data or a refreshed figure, never "bumping this".
 
 ## 3. Check before anything is queued

@@ -2,8 +2,8 @@
 name: replies-and-deals
 description: Handle BacklinkGPT link outreach replies and placement deals only for a specific link-building request or the reply step of an authorized BacklinkGPT routine. Check publisher quotes against hard price limits, track deals and verify invoices. Sharing any billing details requires explicit approval for the recipient and fields.
 metadata:
-  version: "3.3.0"
-  updated: "2026-12-21"
+  version: "3.4.0"
+  updated: "2026-12-29"
 ---
 
 # Replies and deals
@@ -47,6 +47,8 @@ For Slack, WhatsApp, X, cross-channel deals or importing message history, read [
 | "It's live" | Verify with `link-integrity` before anything is recorded or paid |
 | "We'll get back to you", "forwarded it" | Nothing unless they asked something; `create_reminder` 5 days out (or their date) for one nudge |
 | A meeting request | Never pick a slot; draft with a placeholder for the user's times |
+| A podcast or interview host says yes | Numbered item: a draft with a placeholder for the speaker's times. Once a date is agreed, ask for a link in the show notes and `create_reminder` for after the episode airs |
+| A host wants a fee for the guest slot | Numbered item, never section 5 and never covered by a standing approval: recommend passing |
 | LinkedIn "thanks for connecting" | The planned first message |
 
 After our own decline, a reply that only thanks us needs no answer. Detailed moves and example replies: `references/reply-playbook.md`.
@@ -64,7 +66,7 @@ Full rules, counter math, the seller and AI-citation reads and scripts: `referen
 3. **Never pay for** what the policy's `neverPayFor` lists (by default nofollow, sponsored, ugc, rented and expiring links). One payment for a permanent followed link; answer a monthly fee with a one-time price, or pass.
 4. **Evaluate sellers.** Check visibility and citations for the exact page. These signals can help prioritize a placement within the cap. They never increase the cap.
 5. **Terms complete** only when their own messages confirm the price (one-time), the link type (followed, or the label the policy accepts), the duration (permanent or a stated term), and the exact page and position. Before that, ask only for what is missing, and say yes to nothing.
-6. **No money ever** for universities, schools, libraries, hospitals, government bodies, charities, or ask-first competitors (`seed_only`: trade only).
+6. **No money ever** for universities, schools, libraries, hospitals, government bodies, charities, or ask-first competitors (`seed_only`: trade only). A guest slot on a podcast or interview series only with the user's yes to that one fee.
 7. Every amount in a reply is their quote, your counter, or a number both sides named. Never say a price was agreed that they didn't accept, never say when a payment happens, never quote their DR or traffic back to them (one exception: numbers that push a price down, in a counter the user approved).
 
 **Price limit.** Use the lower of the page walk-away and the workspace maximum. After currency conversion and rounding, no counter, acceptance or offer may exceed this limit. If either cap is zero, ask for a free mention or pass, even after earlier offers. If the cap or exchange rate is uncertain, ask before quoting. Apply this rule to every example and standing approval. Keep the limit private.

@@ -25,6 +25,7 @@ Never keep in agent state what one of the other tools holds: two copies drift.
 | `run-mode` | `{ "mode": "run", "reason": null }` or `{ "mode": "drafts", "reason": "..." }`. Only the switch-on in `backlinkgpt-onboarding` → `references/run-mode.md` writes `run` |
 | `run-mode-failures` | how many scheduled runs in a row did not finish, a number |
 | `next-up` | a short list of what the next run must do first |
+| `guest-slots` | the user's answer about podcasts and interviews: `{ "asked": "...", "appear": true, "speaker": "...", "topics": ["..."] }`. Asked and written only in a chat with the user (`find-link-targets` → `references/sources.md`, section 8) |
 | `verdicts` | park and close decisions with one-line reasons ("parked: only swaps with DR 60+"), so later runs don't argue them again |
 
 Always write with the version you read (`expectedVersion`). If a write conflicts, read again, merge and retry. Each value holds at most 64 KB. Split large lists by month (for example `verdicts:2026-12`). Inspect keys with `list_agent_state_keys` and remove one with `delete_agent_state`.
