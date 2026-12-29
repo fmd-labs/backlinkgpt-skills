@@ -8,9 +8,7 @@ Connect Claude, Codex or Hermes to your BacklinkGPT workspace to research link o
 
 ### Claude
 
-This is the full integration. The separate Claude Directory edition provides read-only reports and two reporting skills.
-
-In Claude Code, use the [BacklinkGPT setup guide](https://backlinkgpt.com/docs/mcp-server) to choose your installation method. If you already have this plugin, open `/mcp`, choose BacklinkGPT and sign in. The plugin includes the remote server and all ten skills. Adding the same server twice can duplicate tools.
+Add BacklinkGPT, connect it, sign in and choose one workspace. In Claude Code, open `/mcp`, choose BacklinkGPT and sign in. The [setup guide](https://backlinkgpt.com/docs/mcp-server) covers other ways to connect. The plugin includes the remote server and all ten skills. Adding the same server twice can duplicate tools.
 
 ### Hermes
 
@@ -40,9 +38,19 @@ The [scheduling guide](skills/backlinkgpt-onboarding/references/scheduling.md) h
 - Which prospects did we keep most recently in BacklinkGPT, and why?
 - Summarize the pending BacklinkGPT drafts without sending anything.
 
-## Permissions and costs
+## What the tools can do in your name
 
-Access follows your workspace permissions. The full server can change sending policies and workspace access, create and delete records, import conversations, and queue and send email and LinkedIn messages through connected accounts. Sending and scheduling can reach real people through connected accounts. Metered research uses your workspace balance or credits. Review the tool’s quote before confirming paid work.
+Claude, Codex or Hermes can call these tools once you connect and approve access. Tools that send, delete or overwrite are marked as destructive, so your client can ask you first. Keep its permission prompts on.
+
+- **Send email and LinkedIn messages.** `create_engagement`, `batch_create_engagements`, `queue_touch`, `batch_queue_touches` and `set_follow_up_steps` queue messages that go out as written, without another review in BacklinkGPT. `approve_attempt` and `send_attempt` release a waiting message. `update_attempt`, `reschedule_attempt` and `set_snippet` change messages that are about to go out. `reply_to_conversation` sends a reply at once or at a set time. `create_link_swap` can save a reply that goes out once both links are live, also when `check_link_swap` or `agree_link_swap` finds them live. `update_sender` sends a test email to check a new sender address. Sent messages can't be recalled.
+- **LinkedIn runs through your own account.** If you connect a LinkedIn profile in the BacklinkGPT app, invitations and messages are sent from it through an account-connection provider, not through LinkedIn's official API. This is optional. Without a connected profile nothing is sent there.
+- **Limits on sending.** Daily limits per sender, warm-up, a minimum time between messages and send windows apply to queued messages. Replies from `reply_to_conversation`, sent at once or at a set time, skip these four. Do-not-contact lists and a check of the text apply to both.
+- **Stop and delete.** `stop_engagement`, `stop_outreach`, `reject_attempt`, `cancel_attempt` and `cancel_link_swap` end outreach, a message or a swap. So can `set_reply_state` (marking a thread done), `take_over_engagement` (it voids unsent drafts), `review_prospect` and `batch_set_prospect_verdicts` (dropping a page), `update_target_page` (turning a page off), and `create_competitor` and `update_competitor` (blocking one). `delete_contact`, `delete_backlink`, `delete_competitor`, `delete_exclusion`, `delete_engagement_note`, `delete_snippet`, `delete_agent_state` and `delete_event_subscription` delete records. `set_search_property` deletes the old property's stored search history when you switch. Marking someone as do not contact with `update_contact` or `stop_outreach` is permanent.
+- **Change settings and access.** `update_cadence_policy` changes send limits and whether drafts wait for approval. `update_sender_warmup` can skip the warm-up, so senders go straight to their full daily limit. `update_workspace_profile` saves your standing approvals. `create_organization` adds a child workspace. `create_event_subscription` sends workspace events, contact details included, to a web address you name. `update_event_subscription` can resume that, and `test_event_subscription` and `redeliver_event_subscription` send an event right away.
+- **Spend money.** Research tools and AI visibility runs are paid from your BacklinkGPT balance, or in credits on an older subscription. Backlink checks cost money on a pay-as-you-go workspace. They quote a price and run only when called again with `confirm: true`. `update_ai_visibility_settings` can turn on paid scheduled runs. `create_topup_checkout`, where the client has it, makes a checkout link: nothing is charged until you pay there yourself. `update_deal` records payments to publishers and never makes them.
+- **Work on a schedule, only if you set it up.** The plugin creates no jobs by itself. If you ask for scheduled runs, they start as drafts only. A separate run mode can send pitches and follow-ups within limits you approve beforehand. It is off until you switch it on, and your client's permission prompts still apply.
+
+The ten skills are files in this plugin.
 
 ## Business contacts and removal requests
 
