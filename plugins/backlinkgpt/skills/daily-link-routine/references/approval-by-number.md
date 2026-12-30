@@ -11,7 +11,7 @@ The run's output is the only thing the user reads. Everything they need to decid
 ## Needs you
 Reply with the numbers, e.g. `LB1 yes, LB2 skip, LB3 counter 80`.
 
-**LB1 <contact name>** · `<domain>` · DR <n> · site <n>/mo · page <n>/mo · AI <n> citations (<n> last 7 days, cited <d> of 9 days)
+**LB1 <contact name>** · `<domain>` · DR <n> · site <n>/mo · page <n>/mo · AI <n> citations (<n> last 7 days, cited <d> of 9 days, or <r> of the last 4 weekly runs)
 "<page title>" <page URL> · <contact email, and whether it is personal, a team inbox or unverified> · <from: the address, when it would go out from the user's own mailbox>
 - They wrote (<date>): <2 to 4 bullets: what they ask, their price, their conditions>
 - We last sent (<date>): <one line>
