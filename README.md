@@ -18,7 +18,7 @@ BacklinkGPT never finds, judges, writes or answers on its own, so the quality of
 
 | Skill | What it does |
 | --- | --- |
-| [`backlinkgpt-onboarding`](plugins/backlinkgpt/skills/backlinkgpt-onboarding/SKILL.md) | "Set me up": connect and verify, read the site, target pages, competitors, the workspace profile (brief, standing approvals, price policy), snippets, Search Console and Bing, AI visibility, then schedule the daily routine on your platform. |
+| [`backlinkgpt-onboarding`](plugins/backlinkgpt/skills/backlinkgpt-onboarding/SKILL.md) | "Set me up": connect and verify, read the site, find three opportunities and send the first pitch once you say yes to it, then target pages, competitors, the workspace profile (brief, standing approvals, price policy), snippets, Search Console and Bing, AI visibility, then schedule the daily routine on your platform. |
 | [`daily-link-routine`](plugins/backlinkgpt/skills/daily-link-routine/SKILL.md) | The daily run: health check, replies first, due follow-ups, review queue, deals and reminders, new pitches within budget, link checks, and one report you answer by number (`LB1 yes, LB2 skip`). State lives in BacklinkGPT, so it runs anywhere. |
 | [`find-link-targets`](plugins/backlinkgpt/skills/find-link-targets/SKILL.md) | Sourcing: pages AI answers cite, Search Console queries near page 1, roundups, competitor link gaps, unlinked mentions, articles your data can refresh, podcasts. Dedupe and save. |
 | [`judge-link-targets`](plugins/backlinkgpt/skills/judge-link-targets/SKILL.md) | Judge the page, not the domain: the visibility rule, AI citations, gates, spam, value x win odds, link sellers, and the right contact. |

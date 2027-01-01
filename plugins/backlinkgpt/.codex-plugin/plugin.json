@@ -1,6 +1,6 @@
 {
   "name": "backlinkgpt",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "Connect BacklinkGPT to your agent: OAuth MCP server for prospect memory, SEO data, sending, reply detection and AI visibility, plus ten link-building skills: onboarding and scheduling, the daily routine, finding and judging link targets, writing pitches, replies and deals, link swaps, link checks, AI visibility and the weekly report.",
   "author": {
     "name": "FMD Labs",
@@ -29,9 +29,9 @@
     "privacyPolicyURL": "https://backlinkgpt.com/legal/privacy",
     "termsOfServiceURL": "https://backlinkgpt.com/legal/terms",
     "defaultPrompt": [
-      "Use the BacklinkGPT onboarding skill to set up link building for my site",
+      "Use the BacklinkGPT onboarding skill to find sites that could link to mine and send the first pitch",
       "Run my BacklinkGPT daily link routine",
-      "Ask BacklinkGPT to find ten link targets for my site and judge them"
+      "Use the BacklinkGPT onboarding skill to set up link building for my site"
     ]
   }
 }
