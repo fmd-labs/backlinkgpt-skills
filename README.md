@@ -203,6 +203,7 @@ Reading and writing your own data (Search Console and Bing included), `check_dra
 | `plugins/backlinkgpt/plugin.json`, `plugins/backlinkgpt/mcp.json` | The Hermes manifest, which marks the server as untrusted, and the same MCP server for Hermes |
 | `plugins/backlinkgpt/skills/<skill>/SKILL.md` | One skill per folder, `name` and `description` in frontmatter |
 | `plugins/backlinkgpt/skills/<skill>/references/` | Longer material a skill loads when it needs it |
+| `agents/link-building-manager/` | Link Building Manager, a ready-made Hermes agent: judges link offers, finds sites to pitch and checks won links. Works without an account; the plugin is optional |
 
 ## Contributing
 
