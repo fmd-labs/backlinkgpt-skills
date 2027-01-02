@@ -1,11 +1,10 @@
 name: link-building-manager
-version: "1.0.0"
+version: "1.1.0"
 description: "Judge link offers, find sites worth pitching and check won links. Paid data is optional."
 author: FMD Labs
 license: MIT
 plugins:
   - name: backlinkgpt
-    ref: "928168021da997edfee641b9346c52c7041f1dfc"
     required: false
 marketplace:
   title: Link Building Manager
