@@ -1,9 +1,9 @@
 ---
 name: link-integrity
-description: Use when the user asks BacklinkGPT to verify, record or re-check a won link, when a publisher in a BacklinkGPT conversation says the link is live, before verify_link_placement or any payment for a placement, or for the weekly sweep of a BacklinkGPT routine. General link or website checks that do not involve BacklinkGPT do not qualify. Reads the exact page for a followed link to the target, records with verify_link_placement or create_backlink, re-checks with check_backlink, reads monitoring with list_backlinks, and reports links that were lost, removed or turned nofollow with what was paid for them.
+description: Use when the user asks BacklinkGPT to verify, record or re-check a won link, when a publisher in a BacklinkGPT conversation says the link is live, before verify_link_placement or any payment for a placement, or for the weekly sweep of a BacklinkGPT routine. General link or website checks that do not involve BacklinkGPT do not qualify. Reads the exact page for a followed link to the target, records with verify_link_placement or create_backlink, re-checks with check_backlink, logs what a browser shows with log_backlink_checks when BacklinkGPT can't read a page, reads monitoring with list_backlinks, and reports links that were lost, removed or turned nofollow with what was paid for them.
 metadata:
-  version: "1.1.4"
-  updated: "2026-12-28"
+  version: "1.2.0"
+  updated: "2027-01-02"
 ---
 
 # Link integrity
@@ -25,10 +25,21 @@ Only after this is an invoice for the link ready to pay (`replies-and-deals`).
 ## Weekly sweep (Mondays)
 
 1. `list_backlinks` with `view: "won"`: every won link and its daily live status (live, rechecking, lost, unreachable). `view: "lost"` for the lost ones.
-2. Group links won in the last week, paid links and links not checked in 30 days. Use `batch_check_backlinks` with up to 100 distinct `ids` from the ledger. Match results by `index`. Use `check_backlink` for one link. The batch reads each page once without rendering JavaScript. Recheck every `missing` result with `check_backlink` before reporting a removal or drafting a restore request. If the recheck is outside budget or inconclusive, leave the link unverified and take no action. Record the start time before sending a batch. If it times out, do not retry automatically. Wait at least a minute, then use `list_backlinks` to skip links with `lastLiveCheckAt` at or after the start time. The daily monitor also updates this field, and the original batch may still be running. For stale or empty timestamps, ask for approval before risking a second charge. Omit `confirm` first. A free check runs immediately. For a metered check, review the quote and confirm only within the approved budget. `unreachable` means the page could not be read: not lost, never reported as lost.
+2. Group links won in the last week, paid links and links not checked in 30 days. Use `batch_check_backlinks` with up to 100 distinct `ids` from the ledger. Match results by `index`. Use `check_backlink` for one link. The batch reads each page once without rendering JavaScript. Recheck every `missing` result with `check_backlink` before reporting a removal or drafting a restore request. If the recheck is outside budget or inconclusive, leave the link unverified and take no action. Record the start time before sending a batch. If it times out, do not retry automatically. Wait at least a minute, then use `list_backlinks` to skip links with `lastLiveCheckAt` at or after the start time. The daily monitor also updates this field, and the original batch may still be running. For stale or empty timestamps, ask for approval before risking a second charge. Omit `confirm` first. A free check runs immediately. For a metered check, review the quote and confirm only within the approved budget. `unreachable` means the page could not be read: not lost, never reported as lost. With a browser, look yourself and log it (next section).
 3. Also check the pages of agreed but unpaid deals (`list_deals`) and open swaps (`list_link_swaps`).
 4. Classify each: OK, NOFOLLOW (where followed was agreed), MISSING, GONE (the page is 404 or 410 in a real read), BLOCKED.
 5. Report only what changed since last week, plus who owes what. Nothing new: nothing to report.
+
+## When BacklinkGPT can't read a page
+
+Run `check_backlink` first. If it comes back `unreachable`, or its result doesn't fit what you know (missing on a page that loads its text late, noindex on a page that ranks), and you have a browser:
+
+1. Open the page the way the user would. If it only opens by solving a challenge, signing in or getting around a block, stop: that is `unreadable`.
+2. Wait until it has loaded, scroll to the end and read the rendered page, not the source: every `<a href>` to the target with its `rel` and text, the address you ended up on, and the page's own robots meta. One that only stands in a script or in an embedded frame is not the page's.
+3. Send it with `log_backlink_checks`, up to 100 links a call, free: what you saw (`found`, `missing`, `gone`, `unreadable`), when, and a short snippet copied from the page. Log only what you saw on the page in this run, never what a publisher says or an earlier result.
+4. Read each result. A rejected entry says why and stored nothing. `countsAsWon` and `notWonBecause` say whether the link counts. One `missing` is one miss: a second look on another day makes the link lost.
+
+The link then shows as checked by the user's agent until BacklinkGPT reads the page itself. Say so in the report too: "checked in the browser", not "verified by BacklinkGPT". In a scheduled run that may not change records, list the links under pending instead.
 
 ## A lost or changed link
 
