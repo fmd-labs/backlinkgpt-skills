@@ -53,7 +53,7 @@ Every scheduled run saves its claim first, drafts only included. Some platforms 
 
 Use the scheduler the user already has. Check that the selected workspace is available in that environment. The approved package counts as the approval of each job it names.
 
-- In **Claude Code and Claude desktop**, scheduled tasks can run locally or in the cloud. A local task depends on the machine being available. Cloud tasks need a connector on the account even when a local connection works.
+- In **Claude Code and Claude desktop**, scheduled tasks can run locally or in the cloud. A local task depends on the machine being available. Cloud tasks work only when BacklinkGPT is connected to the user's Claude account, even when a local connection works.
 - In **Codex**, use Automations. Choose the correct project and check the next run time.
 - In **ChatGPT**, create the scheduled tasks from the chat with BacklinkGPT switched on, one per time, and check them on the Scheduled page. If BacklinkGPT isn't available in a task, keep a reminder to run the prompt manually.
 - In **Hermes**, use the built-in scheduler in the profile that owns the connection, after the approvals in the Hermes section below.

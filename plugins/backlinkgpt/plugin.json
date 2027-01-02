@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "backlinkgpt",
-  "version": "0.11.0",
-  "description": "Link building with your BacklinkGPT workspace: ten skills plus the hosted BacklinkGPT MCP server. OAuth sign-in, no API key. BacklinkGPT is a paid service run by FMD Labs, free to start and pay per use.",
+  "version": "0.11.1",
+  "description": "Link building with your BacklinkGPT workspace: ten skills plus the hosted BacklinkGPT MCP server. OAuth sign-in, no API key. BacklinkGPT is a paid service run by FMD Labs, free to start and pay per use. Its tools can send email and LinkedIn messages, spend your balance, and delete or overwrite workspace records.",
   "author": {
     "name": "FMD Labs",
     "url": "https://backlinkgpt.com"

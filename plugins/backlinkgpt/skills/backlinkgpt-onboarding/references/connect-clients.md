@@ -12,7 +12,7 @@ The user chooses the client and signs in directly. Never install another plugin,
 - In **Hermes with this plugin** (its skills are named `backlinkgpt:<skill>`), the plugin brings the server. The user runs `hermes mcp login backlinkgpt` in a terminal, in the profile that has the plugin, and starts a new session. Hermes then asks before every BacklinkGPT tool call, reads included.
 - In **Codex, OpenClaw, Hermes without the plugin and other remote MCP clients**, use the client's connection settings. The [setup guide](https://backlinkgpt.com/docs/mcp-server) covers other clients and headless setup.
 
-OAuth uses dynamic registration. For a manual connection, choose streamable HTTP and OAuth, leaving client ID and secret empty. The user selects a workspace and reviews the requested access on BacklinkGPT's consent screen. If the client lacks OAuth support, the workspace owner can review the alternatives in the guide.
+Sign-in uses OAuth with dynamic registration, so no client ID or secret is needed. The user selects a workspace and reviews the requested access on BacklinkGPT's consent screen. If the client lacks OAuth support, the workspace owner can review the alternatives in the guide.
 
 ## Check the connection
 

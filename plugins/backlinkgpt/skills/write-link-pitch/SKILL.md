@@ -1,16 +1,16 @@
 ---
 name: write-link-pitch
-description: Use when the user asks BacklinkGPT to write, check or queue a link pitch or its follow-ups, or as the writing step of the BacklinkGPT onboarding or daily routine. General email or outreach writing that does not involve BacklinkGPT does not qualify. Covers list additions, resource pages, link insertions, nofollow upgrades, data pitches to journalists, podcast and interview pitches, and LinkedIn notes. Approved messages are queued through the connected sender. With no sender connected, approved emails can go out from the user's own mailbox instead, sent by the agent through the client's email connector and then logged in the BacklinkGPT workspace with log_manual_touch, recipient and full text included. One checkable fact from their page as the opener, one ask, the deal in plain words (a swap, or open to a paid inclusion), short plain text, and a draft check before anything goes out. BacklinkGPT never drafts, so every message is the agent's.
+description: Use when the user asks BacklinkGPT to write, check or queue a link pitch or its follow-ups, or as the writing step of the BacklinkGPT onboarding or daily routine. General email or outreach writing that does not involve BacklinkGPT does not qualify. Covers list additions, resource pages, link insertions, nofollow upgrades, data pitches to journalists, podcast and interview pitches, and LinkedIn notes. Approved messages are queued through the connected sender. With no sender connected, approved emails can go out from the user's own mailbox instead, sent by the agent through the client's email connector and then logged in the BacklinkGPT workspace with log_manual_touch, recipient and full text included. One checkable fact from their page as the opener, one ask, the deal in plain words (a swap, or open to a paid inclusion), short plain text, and a draft check before anything goes out.
 metadata:
-  version: "3.5.1"
-  updated: "2027-01-01"
+  version: "3.5.2"
+  updated: "2027-01-02"
 ---
 
 # Write a link pitch
 
 The message that gets answered names something true and specific about their page, offers one thing that fits it, asks for one thing, and stops. In BacklinkGPT's outreach data, drafts with one concrete page detail, a plain paid line and short copy got replies from 14 to 27% of recipients; generic drafts got almost none.
 
-**Who writes.** You do. BacklinkGPT never drafts: `create_engagement` starts only with your own `firstMessage`, and the follow-ups are the `followUpSteps` you write. It checks, schedules and sends what you queue.
+**Who writes.** You do. Setup may have saved one draft pitch: check and rewrite it like your own. `create_engagement` starts only with your own `firstMessage`, and the follow-ups are the `followUpSteps` you write. It checks, schedules and sends what you queue.
 
 Email first: prospects contacted on LinkedIn first won a link 0.2% of the time against 2.0% for email. LinkedIn only when there is no email route, or as a second route after a team inbox.
 

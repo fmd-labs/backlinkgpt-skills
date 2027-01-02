@@ -1,9 +1,9 @@
 ---
 name: judge-link-targets
-description: Use when the user asks BacklinkGPT to judge or review prospect pages or link sellers, or to pick who to contact at a site, and in the BacklinkGPT onboarding or daily routine before pitches are written. General questions about a page, a domain or a link offer that do not involve BacklinkGPT do not qualify. Judges the page, not the domain (the visibility rule, AI citations and their persistence, code gates, spam, language, duplicates, value times win odds), with read_page, get_site_metrics and list_site_keywords or your own data, records keep or drop with create_prospect and batch_set_prospect_verdicts, and picks and verifies one contact with find_contacts and verify_emails. BacklinkGPT never judges on its own, so every verdict is the agent's.
+description: Use when the user asks BacklinkGPT to judge or review prospect pages or link sellers, or to pick who to contact at a site, and in the BacklinkGPT onboarding or daily routine before pitches are written. General questions about a page, a domain or a link offer that do not involve BacklinkGPT do not qualify. Judges the page, not the domain (the visibility rule, AI citations and their persistence, code gates, spam, language, duplicates, value times win odds), with read_page, get_site_metrics and list_site_keywords or your own data, records keep or drop with create_prospect and batch_set_prospect_verdicts, and picks and verifies one contact with find_contacts and verify_emails. The agent gives every verdict itself.
 metadata:
-  version: "3.2.7"
-  updated: "2026-12-30"
+  version: "3.2.8"
+  updated: "2027-01-02"
 ---
 
 # Judge link targets

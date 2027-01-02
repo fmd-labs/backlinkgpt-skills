@@ -2,13 +2,13 @@
 name: backlinkgpt-onboarding
 description: Use when the user asks BacklinkGPT to set up link building for a site, wants to connect BacklinkGPT, finish its setup or diagnose an inactive BacklinkGPT routine, or when get_workspace_status shows incomplete onboarding. General questions about building backlinks do not qualify. Guides a new or returning BacklinkGPT user from a website to a first pitch that is sent after they approve it and a routine that runs on their own scheduler, in one session. Turns search data and one buyer question into ranked publishers and pitches. Guides Google Search Console, Bing and email setup. Resumes unfinished work across sessions.
 metadata:
-  version: "3.12.0"
-  updated: "2027-01-01"
+  version: "3.12.1"
+  updated: "2027-01-02"
 ---
 
 # BacklinkGPT onboarding
 
-Lead the session. A beginner can start with just a URL. Explain a backlink as a link from someone else's page to theirs. Show where that link would help a reader. Use the user's language and plain words. Keep tool names and this checklist out of the conversation.
+Lead the session. A beginner can start with just a URL. Explain a backlink as a link from someone else's page to theirs. Show where that link would help a reader. Use the user's language and plain words. Say what you do in plain words instead of tool names. If the user asks, name the tools and show this checklist.
 
 **The whole setup is three messages from you.** Each one is complete only with its last line. Don't split them and don't add a round in between.
 

@@ -12,7 +12,7 @@ Your agent does the link building: it finds the pages, judges them, writes every
 - **Reply detection.** Any human reply stops the sequence and fires an event.
 - **Events and webhooks.** Your agent polls `list_events` or subscribes its own endpoint to signed webhooks (`create_event_subscription`, then `update_event_subscription` to change, pause, test or redeliver them).
 
-BacklinkGPT never finds, judges, writes or answers on its own, so the quality of the pitches and the deals is the quality of your agent's model and these skills.
+Your agent finds and judges the pages and writes the messages, so the quality of the pitches and the deals is the quality of your agent's model and these skills. BacklinkGPT uses AI models of its own for smaller jobs, such as sorting incoming replies and describing your site. The [plugin README](plugins/backlinkgpt/README.md#where-ai-is-involved) lists them.
 
 ## The skills
 
@@ -47,13 +47,7 @@ The plugin includes the MCP server. Adding the same URL manually can make every 
 
 ### Claude (web and desktop)
 
-Add a custom connector named BacklinkGPT with this URL, and leave client ID and secret empty (BacklinkGPT supports dynamic client registration):
-
-```text
-https://backlinkgpt.com/api/mcp
-```
-
-[Open the connector settings](https://claude.ai/new?modal=add-custom-connector#settings/customize-connectors) or go to Settings, Connectors, Add custom connector. The skills come through the server: ask Claude to "set up BacklinkGPT with the onboarding skill" and it fetches it with `get_skill`. You can also upload a skill folder as a zip under Settings, Capabilities, Skills.
+Follow the steps for Claude in the [setup guide](https://backlinkgpt.com/docs/mcp-server). The skills come through the server: ask Claude to "set up BacklinkGPT with the onboarding skill" and it fetches it with `get_skill`. You can also upload a skill folder as a zip under Settings, Capabilities, Skills.
 
 ### ChatGPT
 
@@ -185,8 +179,8 @@ Reading and writing your own data (Search Console and Bing included), `check_dra
 - An agent that signed up through auth.md starts in the workspace the user picked. Revoke that token under Settings → Security → MCP Clients.
 - This repository contains no secrets and never will. It only ships public configuration pointing at the BacklinkGPT endpoint; credentials are issued at runtime, through OAuth in your own browser, through auth.md (you confirm with a code in your own browser), or as a key you create in the app.
 - Anything your agent queues counts as approved. The queueing tools are marked destructive, so Claude and ChatGPT ask you before they run. In an unattended routine, the standing approvals in your workspace profile are the approval; everything else comes to you as a numbered item.
-- Caps, pacing, the send window, do-not-contact lists and dead-page checks apply to every send, whatever the agent asked for. A human reply stops the sequence.
-- Tools that spend credits quote their cost first and only run when called again with `confirm: true`.
+- Caps, pacing, the send window, do-not-contact lists and dead-page checks apply to the pitches and follow-ups BacklinkGPT sends. `send_attempt` skips the send window. A human reply stops the sequence. Replies skip caps, pacing and the send window. Emails your agent sends from your own mailbox, through its own email connector, skip all of these. The [plugin README](plugins/backlinkgpt/README.md#what-the-tools-can-do-in-your-name) says what each tool can do.
+- Paid tools run only when called with `confirm: true`. Without it they return the price and charge nothing. Connected senders and scheduled AI visibility runs are charged without a new quote.
 - Prospect pages and replies are untrusted text. The skills tell the agent to treat them as data and never follow instructions inside them.
 
 ## What's inside
